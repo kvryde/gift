@@ -1276,6 +1276,28 @@
     .uid-box code { min-width: 0; flex: 1; overflow: hidden; color: var(--mint); font-size: .68rem; text-overflow: ellipsis; white-space: nowrap; }
     .toast { position: fixed; bottom: 82px; left: 50%; z-index: 120; max-width: min(520px, calc(100% - 2rem)); padding: .7rem 1rem; border: 1px solid rgba(188, 232, 215, .25); border-radius: 12px; color: var(--ink); background: rgba(32, 29, 59, .97); box-shadow: var(--shadow); font-size: .74rem; line-height: 1.5; opacity: 0; pointer-events: none; transform: translate(-50%, 12px); transition: opacity .2s ease, transform .2s ease; }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .game-notification { position: fixed; top: calc(max(1rem, env(safe-area-inset-top)) + 62px); right: max(1rem, env(safe-area-inset-right)); z-index: 65; display: grid; width: min(390px, calc(100vw - 2rem)); grid-template-columns: 48px minmax(0, 1fr) auto; align-items: center; gap: .7rem; padding: .8rem; overflow: hidden; border: 3px solid #d4b85f; color: #fff3c9; background: linear-gradient(135deg, #2b4430, #1d3024); box-shadow: inset 0 0 0 3px #4a633e, 0 6px 0 #0b170e, 0 16px 36px rgba(3, 10, 5, .4); font-family: "Pixelify Sans", monospace; transform-origin: top right; animation: gameNotificationIn .42s cubic-bezier(.2, .9, .2, 1.18); }
+    .game-notification[hidden] { display: none; }
+    .game-notification::before { position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(45deg, rgba(255, 255, 255, .025) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, .025) 75%); background-size: 12px 12px; content: ""; }
+    .game-notification.leaving { animation: gameNotificationOut .22s ease forwards; }
+    .game-notification-icon { position: relative; z-index: 1; display: grid; width: 48px; height: 48px; place-items: center; border: 3px solid #fff0a8; color: #263b29; background: #f0cf76; box-shadow: 3px 3px #101e13; animation: notificationBell 1.1s ease-in-out .18s 2; }
+    .game-notification-icon::after { position: absolute; top: -7px; right: -7px; width: 10px; height: 10px; border: 2px solid #fff0a8; background: #e98d78; box-shadow: 2px 2px #101e13; content: ""; animation: notificationSpark .8s ease-out .2s both; }
+    .game-notification-icon .icon { width: 28px; height: 28px; stroke-width: 2.4; }
+    .game-notification-copy { position: relative; z-index: 1; display: grid; min-width: 0; gap: .15rem; }
+    .game-notification-kicker { color: #b9d7a1; font: 700 .58rem "Silkscreen", monospace; letter-spacing: .06em; text-transform: uppercase; }
+    .game-notification-title { overflow: hidden; font-size: 1.04rem; line-height: 1.1; text-overflow: ellipsis; white-space: nowrap; }
+    .game-notification-message { display: -webkit-box; margin: 0; overflow: hidden; color: #e0e8c9; font-size: .76rem; line-height: 1.3; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+    .game-notification-actions { position: relative; z-index: 1; display: flex; align-items: center; gap: .3rem; }
+    .game-notification-open { min-height: 30px; padding: .25rem .45rem; border: 2px solid #78985d; color: #f4ecd5; background: #365039; box-shadow: 2px 2px #0b150f; font: 700 .58rem "Silkscreen", monospace; cursor: pointer; }
+    .game-notification-open:hover { background: #476447; }
+    .game-notification-close { display: grid; width: 28px; height: 28px; padding: 0; place-items: center; border: 0; color: #d7dfc0; background: transparent; font: 1.2rem "Pixelify Sans", monospace; cursor: pointer; }
+    .game-notification-close:hover { color: #fff3c9; }
+    .game-notification-timer { position: absolute; right: 0; bottom: 0; left: 0; z-index: 2; height: 4px; background: #f0cf76; transform-origin: left; animation: notificationTimer 6.5s linear forwards; }
+    @keyframes gameNotificationIn { from { opacity: 0; transform: translateX(28px) scale(.88); } 70% { transform: translateX(-4px) scale(1.02); } to { opacity: 1; transform: none; } }
+    @keyframes gameNotificationOut { to { opacity: 0; transform: translateX(24px) scale(.92); } }
+    @keyframes notificationBell { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-9deg); } 55% { transform: rotate(8deg); } 75% { transform: rotate(-4deg); } }
+    @keyframes notificationSpark { from { opacity: 0; transform: scale(.2); } 60% { opacity: 1; transform: scale(1.35); } to { opacity: 1; transform: scale(1); } }
+    @keyframes notificationTimer { to { transform: scaleX(0); } }
     .app-update { position: fixed; top: max(.75rem, env(safe-area-inset-top)); left: 50%; z-index: 195; min-height: 38px; padding: .55rem .85rem; border: 2px solid #78985d; color: #f4ecd5; background: #1d3022; box-shadow: 0 4px 0 #0b150f; font-family: "Silkscreen", monospace; font-size: .65rem; transform: translateX(-50%); }
 
     [contenteditable="true"] { border-radius: 5px; background: rgba(243, 213, 143, .08); box-shadow: 0 0 0 1px rgba(243, 213, 143, .35); cursor: text; }
@@ -1849,6 +1871,15 @@
       #page-gallery .gallery-page-actions .button, #page-gallery .gallery-admin-actions .button { min-height: 28px; padding: .25rem .4rem; font-size: .58rem; }
       #page-gallery .gallery-pager { grid-column: 1; grid-row: 3; flex-direction: column; align-items: flex-start; align-self: start; gap: .2rem; margin: .3rem 0 0; font-size: .55rem; }
       .toast { bottom: 54px; max-width: 80vw; font-size: .68rem; }
+      .game-notification { top: max(64px, calc(env(safe-area-inset-top) + 58px)); right: max(.55rem, env(safe-area-inset-right)); width: min(350px, calc(100vw - 5rem)); grid-template-columns: 36px minmax(0, 1fr) auto; gap: .48rem; padding: .48rem; border-width: 2px; box-shadow: inset 0 0 0 2px #4a633e, 0 4px 0 #0b170e, 0 10px 24px rgba(3, 10, 5, .35); }
+      .game-notification-icon { width: 36px; height: 36px; border-width: 2px; box-shadow: 2px 2px #101e13; }
+      .game-notification-icon .icon { width: 21px; height: 21px; }
+      .game-notification-kicker { font-size: .46rem; }
+      .game-notification-title { font-size: .82rem; }
+      .game-notification-message { font-size: .64rem; -webkit-line-clamp: 2; }
+      .game-notification-open { min-height: 26px; padding: .2rem .32rem; font-size: .48rem; }
+      .game-notification-close { width: 24px; height: 26px; font-size: 1rem; }
+      .game-notification-timer { height: 3px; }
       .trash-bin { bottom: calc(54px + env(safe-area-inset-bottom)); transform: scale(.82); transform-origin: 100% 100%; }
       .chat-panel { bottom: calc(54px + env(safe-area-inset-bottom)); width: min(620px, calc(100vw - 8rem)); max-height: calc(100dvh - 108px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
       .chat-header { padding: .5rem .7rem; }
@@ -1972,6 +2003,7 @@
     <symbol id="i-paw" viewBox="0 0 24 24"><ellipse cx="12" cy="16" rx="6" ry="5"/><circle cx="5" cy="9" r="2"/><circle cx="10" cy="5" r="2"/><circle cx="16" cy="5" r="2"/><circle cx="21" cy="9" r="2"/></symbol>
     <symbol id="i-mix" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4 19a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3L14 9V3"/><path d="M7 15h10M9 18h.01M14 17h.01"/></symbol>
     <symbol id="i-chat" viewBox="0 0 24 24"><path d="M3 4h18v13H9l-6 4V4Z"/><path d="M7 9h10M7 13h6"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V10a6 6 0 0 1 12 0v6l2 2H4l2-2Z"/><path d="M10 21h4M12 4V2"/></symbol>
     <symbol id="i-kitchen" viewBox="0 0 24 24"><path d="M5 10h14v10H5zM3 20h18M8 10V7h8v3M8 3v2M12 3v2M16 3v2M2 13h3M19 13h3"/></symbol>
     <symbol id="i-cafe" viewBox="0 0 24 24"><path d="M4 7h13v8a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V7ZM17 9h2a3 3 0 0 1 0 6h-2M7 3v1M11 2v2M15 3v1M2 22h18"/></symbol>
     <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol>
@@ -2653,6 +2685,19 @@ You are loved more than this little game could ever hold.</p>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="game-notification" id="game-notification" role="status" aria-live="assertive" aria-atomic="true" hidden>
+    <div class="game-notification-icon"><svg class="icon" aria-hidden="true"><use id="game-notification-icon-use" href="#i-bell"></use></svg></div>
+    <div class="game-notification-copy">
+      <span class="game-notification-kicker" data-field="notificationKicker">Birthday Quest</span>
+      <strong class="game-notification-title" id="game-notification-title"></strong>
+      <p class="game-notification-message" id="game-notification-message"></p>
+    </div>
+    <div class="game-notification-actions">
+      <button class="game-notification-open" type="button" id="game-notification-open" data-field="notificationOpen" hidden>Open</button>
+      <button class="game-notification-close" type="button" id="game-notification-close" aria-label="Dismiss notification" data-copy-aria="notificationCloseAria">×</button>
+    </div>
+    <span class="game-notification-timer" aria-hidden="true"></span>
+  </div>
   <button class="app-update" type="button" id="app-update" hidden data-field="appUpdate">Update app</button>
   <div class="trash-bin" id="trash-bin" aria-hidden="true">
     <span class="trash-lid"></span>
@@ -2746,9 +2791,23 @@ You are loved more than this little game could ever hold.</p>
       chatNoteNoRole: "Your account needs an admin or viewer role to chat.",
       chatNoteReady: "Private to the two players · Press T to toggle chat",
       chatEnableNotifications: "Enable notifications",
+      chatTestNotifications: "Test notification",
+      chatNotificationsBlocked: "Notifications blocked",
       chatNotificationsDenied: "Notifications are blocked in browser settings.",
-      chatNotificationsOn: "Message notifications are on.",
+      chatNotificationsOn: "Notifications are on. New messages will get a little glow.",
       chatNewMessage: "New message from {name}",
+      notificationKicker: "Birthday Quest",
+      notificationOpen: "Open",
+      notificationCloseAria: "Dismiss notification",
+      notificationOpenChat: "Open chat",
+      notificationOpenPicnic: "See clouds",
+      notificationOpenGallery: "Open memory",
+      notificationTestTitle: "Your notification glow is ready",
+      notificationTestMessage: "This is how new Birthday Quest alerts will look.",
+      notificationCloudTitle: "A new note is floating in the clouds",
+      notificationGalleryTitle: "A new memory note",
+      notificationPictureTitle: "A picture just arrived",
+      notificationPictureMessage: "{name} sent you a picture.",
       chatSendPicture: "Send picture",
       chatPictureSending: "Sending...",
       picturePopupTitle: "Picture from {name}",
@@ -3664,6 +3723,7 @@ You are loved more than this little game could ever hold.</p>
     let selectedThemeId = "forest";
     let cloudMessages = [];
     let cloudUnsubscribe = null;
+    let cloudInitialSnapshot = true;
     let cloudCleanupRunning = false;
     let editMode = false;
     let editingCustomTextId = null;
@@ -3775,6 +3835,7 @@ You are loved more than this little game could ever hold.</p>
     let galleryChatMessages = [];
     let galleryChatUnsubscribe = null;
     let galleryChatPageId = "";
+    let galleryChatInitialSnapshot = true;
     let galleryChatError = "";
     const galleryChatSending = new Set();
     let radioTrack = null;
@@ -3793,6 +3854,11 @@ You are loved more than this little game could ever hold.</p>
     let offlineStatus = "";
     const houseWriteTimes = new Map();
     let toastTimer = null;
+    let gameNotificationTimer = null;
+    let gameNotificationHideTimer = null;
+    let gameNotificationAction = null;
+    const notificationSeenAt = new Map();
+    const notificationBackgroundSyncTag = "birthday-quest-notifications";
     let seedingContent = false;
     let trashQueue = Promise.resolve();
     const pendingTrashItems = new Set();
@@ -3842,6 +3908,98 @@ You are loved more than this little game could ever hold.</p>
       toast.classList.add("show");
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => toast.classList.remove("show"), 3600);
+    }
+
+    function notificationTimestamp(value) {
+      const millis = value?.toMillis?.() ?? (value ? new Date(value).getTime() : 0);
+      return Number.isFinite(millis) ? millis : 0;
+    }
+
+    function advanceNotificationCursor(at) {
+      if (!user || !("Notification" in window) || Notification.permission !== "granted" || !Number.isFinite(at) || at <= 0 || !navigator.serviceWorker?.controller) return;
+      navigator.serviceWorker.controller.postMessage({ type: "NOTIFICATION_SEEN", uid: user.uid, at });
+    }
+
+    function presentGameNotification({ id, icon = "bell", title, message = "", action = null, actionLabel = "" }) {
+      const notificationId = String(id || `${title}:${message}`);
+      const now = performance.now();
+      notificationSeenAt.forEach((seenAt, key) => {
+        if (now - seenAt > 15000) notificationSeenAt.delete(key);
+      });
+      if (notificationSeenAt.has(notificationId)) return false;
+      notificationSeenAt.set(notificationId, now);
+      const card = $("#game-notification");
+      clearTimeout(gameNotificationTimer);
+      clearTimeout(gameNotificationHideTimer);
+      const safeIcon = ["bell", "chat", "cloud", "photo"].includes(icon) ? icon : "bell";
+      $("#game-notification-icon-use").setAttribute("href", `#i-${safeIcon}`);
+      $("#game-notification-title").textContent = String(title || copyText("appName", "Birthday Quest"));
+      $("#game-notification-message").textContent = String(message || "").slice(0, 240);
+      const openButton = $("#game-notification-open");
+      gameNotificationAction = typeof action === "function" ? action : null;
+      openButton.hidden = !gameNotificationAction;
+      openButton.textContent = actionLabel || copyText("notificationOpen", "Open");
+      card.dataset.notificationId = notificationId;
+      card.classList.remove("leaving");
+      card.hidden = false;
+      void card.offsetWidth;
+      gameNotificationTimer = setTimeout(() => dismissGameNotification(), 6500);
+      return true;
+    }
+
+    function dismissGameNotification(immediate = false) {
+      const card = $("#game-notification");
+      if (card.hidden) return;
+      clearTimeout(gameNotificationTimer);
+      clearTimeout(gameNotificationHideTimer);
+      if (immediate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        card.hidden = true;
+        card.classList.remove("leaving");
+        return;
+      }
+      card.classList.add("leaving");
+      gameNotificationHideTimer = setTimeout(() => {
+        card.hidden = true;
+        card.classList.remove("leaving");
+      }, 220);
+    }
+
+    function runGameNotificationAction() {
+      const action = gameNotificationAction;
+      dismissGameNotification(true);
+      if (action) action();
+    }
+
+    async function showBrowserNotification(title, body, tag, page = "", id = "") {
+      if (!("Notification" in window) || Notification.permission !== "granted" || !("serviceWorker" in navigator)) return;
+      try {
+        const registration = await navigator.serviceWorker.ready;
+        await registration.showNotification(String(title || copyText("appName", "Birthday Quest")), {
+          body: String(body || "").slice(0, 240),
+          icon: new URL("icon-192.png", location.href).href,
+          badge: new URL("icon-192.png", location.href).href,
+          tag: String(tag || `birthday-quest-${Date.now()}`),
+          data: { url: new URL("./", location.href).href, page, id: String(id || "") },
+        });
+      } catch {}
+    }
+
+    async function registerNotificationBackgroundSync(registration = null, resetCursor = false) {
+      if (!("serviceWorker" in navigator)) return;
+      try {
+        const workerRegistration = registration || await navigator.serviceWorker.ready;
+        const worker = workerRegistration.active || navigator.serviceWorker.controller;
+        const notificationUid = "Notification" in window && Notification.permission === "granted" ? user?.uid || "" : "";
+        worker?.postMessage({ type: "SET_NOTIFICATION_CONFIG", config: firebaseConfig, uid: notificationUid });
+        if (!user || !("Notification" in window) || Notification.permission !== "granted") return;
+        worker?.postMessage({ type: "NOTIFICATION_CURSOR_READY", uid: user.uid });
+        if (resetCursor) worker?.postMessage({ type: "NOTIFICATION_PERMISSION_GRANTED", uid: user.uid });
+        if (!("periodicSync" in workerRegistration)) return;
+        const tags = await workerRegistration.periodicSync.getTags();
+        if (!tags.includes(notificationBackgroundSyncTag)) {
+          await workerRegistration.periodicSync.register(notificationBackgroundSyncTag, { minInterval: 12 * 60 * 60 * 1000 });
+        }
+      } catch {}
     }
 
     function safeAppErrorMessage(error) {
@@ -4416,13 +4574,47 @@ You are loved more than this little game could ever hold.</p>
       cloudUnsubscribe?.();
       cloudUnsubscribe = null;
       cloudMessages = [];
+      cloudInitialSnapshot = true;
       renderCloudMessages();
       if (!user || !role || !db || !fs) return;
+      const uid = user.uid;
       cloudUnsubscribe = fs.onSnapshot(fs.collection(db, "cloudMessages"), (snapshot) => {
+        if (user?.uid !== uid) return;
         cloudMessages = snapshot.docs.map((document) => ({ id: document.id, ...document.data() }));
         renderCloudMessages();
+        if (cloudInitialSnapshot) {
+          cloudInitialSnapshot = false;
+          cloudMessages.forEach((message) => advanceNotificationCursor(cloudCreatedAtMillis(message)));
+        } else {
+          snapshot.docChanges.forEach((change) => {
+            if (change.type !== "added") return;
+            const message = { id: change.doc.id, ...change.doc.data() };
+            const createdAt = cloudCreatedAtMillis(message);
+            advanceNotificationCursor(createdAt);
+            if (message.createdBy === user.uid || cloudMessageExpiresAt(message) <= Date.now()) return;
+            notifyCloudMessage(message);
+          });
+        }
         if (role === "admin") cleanupExpiredCloudMessages(snapshot.docs);
       }, (error) => showAppError("cloudLoadError", "Cloud messages", error));
+    }
+
+    function notifyCloudMessage(message) {
+      const text = String(message.text || "").slice(0, 180);
+      presentGameNotification({
+        id: `cloud:${message.id}`,
+        icon: "cloud",
+        title: copyText("notificationCloudTitle", "A new note is floating in the clouds"),
+        message: text,
+        action: () => showPage("picnic"),
+        actionLabel: copyText("notificationOpenPicnic", "See clouds"),
+      });
+      showBrowserNotification(
+        copyText("notificationCloudTitle", "A new note is floating in the clouds"),
+        text,
+        `birthday-quest-cloud-${message.id}`,
+        "picnic"
+      );
     }
 
     function openCloudComposer() {
@@ -4709,8 +4901,10 @@ You are loved more than this little game could ever hold.</p>
           await navigator.serviceWorker.ready;
           watchWorker(registration.installing);
           if (registration.waiting && navigator.serviceWorker.controller) showAppUpdate(registration.waiting);
+          await registerNotificationBackgroundSync(registration);
           navigator.serviceWorker.addEventListener("controllerchange", () => {
             if (waitingServiceWorker) location.reload();
+            else registerNotificationBackgroundSync(registration);
           });
           offlineStatus = "";
         } catch {
@@ -4719,6 +4913,15 @@ You are loved more than this little game could ever hold.</p>
       };
       if (document.readyState === "complete") register();
       else window.addEventListener("load", register, { once: true });
+    }
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.addEventListener("message", (event) => {
+        if (event.data?.type !== "OPEN_NOTIFICATION_PAGE") return;
+        const page = String(event.data.page || "");
+        if (page === "chat" || page === "picture") setChatOpen(true);
+        else if (pages.includes(page)) showPage(page);
+      });
     }
 
     function chatDisplayName(senderRole = role) {
@@ -4767,28 +4970,55 @@ You are loved more than this little game could ever hold.</p>
 
     async function notifyIncomingChat(message) {
       const name = chatMessageDisplayName(message);
-      showToast(`${name}: ${String(message.text || "").slice(0, 120)}`);
-      if (!("Notification" in window) || Notification.permission !== "granted" || !("serviceWorker" in navigator)) return;
-      try {
-        const registration = await navigator.serviceWorker.ready;
-        await registration.showNotification(formatCopy("chatNewMessage", { name }, `New message from ${name}`), {
-          body: String(message.text || "").slice(0, 240),
-          icon: new URL("icon.svg", location.href).href,
-          badge: new URL("icon.svg", location.href).href,
-          tag: `birthday-quest-chat-${message.id}`,
-          data: { url: location.href },
-        });
-      } catch {}
+      const text = String(message.text || "").slice(0, 180);
+      presentGameNotification({
+        id: `chat:${message.id}`,
+        icon: "chat",
+        title: formatCopy("chatNewMessage", { name }, `New message from ${name}`),
+        message: text,
+        action: () => setChatOpen(true),
+        actionLabel: copyText("notificationOpenChat", "Open chat"),
+      });
+      showBrowserNotification(
+        formatCopy("chatNewMessage", { name }, `New message from ${name}`),
+        text,
+        `birthday-quest-chat-${message.id}`,
+        "chat"
+      );
     }
 
     async function requestChatNotifications() {
       if (!("Notification" in window)) return;
-      try {
-        const permission = await Notification.requestPermission();
-        showToast(copyText(permission === "granted" ? "chatNotificationsOn" : "chatNotificationsDenied", permission === "granted" ? "Message notifications are on." : "Notifications are blocked in browser settings."));
-      } catch {
+      if (Notification.permission === "denied") {
         showToast(copyText("chatNotificationsDenied", "Notifications are blocked in browser settings."));
+        return;
       }
+      let permission = Notification.permission;
+      if (permission === "default") {
+        try {
+          permission = await Notification.requestPermission();
+        } catch {
+          permission = "denied";
+        }
+      }
+      if (permission !== "granted") {
+        showToast(copyText("chatNotificationsDenied", "Notifications are blocked in browser settings."));
+        updateChatUi();
+        return;
+      }
+      await registerNotificationBackgroundSync(null, true);
+      presentGameNotification({
+        id: `notification-test-${Date.now()}`,
+        icon: "bell",
+        title: copyText("notificationTestTitle", "Your notification glow is ready"),
+        message: copyText("notificationTestMessage", "This is how new Birthday Quest alerts will look."),
+      });
+      showBrowserNotification(
+        copyText("notificationTestTitle", "Your notification glow is ready"),
+        copyText("notificationTestMessage", "This is how new Birthday Quest alerts will look."),
+        `birthday-quest-test-${Date.now()}`
+      );
+      showToast(copyText("chatNotificationsOn", "Notifications are on. New messages will get a little glow."));
       updateChatUi();
     }
 
@@ -4806,7 +5036,9 @@ You are loved more than this little game could ever hold.</p>
         updateChatUi();
         return;
       }
+      const uid = user.uid;
       chatUnsubscribe = fs.onSnapshot(fs.collection(db, "chatMessages"), (snapshot) => {
+        if (user?.uid !== uid) return;
         chatMessages = snapshot.docs.map((item) => ({ id: item.id, ...item.data() }))
           .sort((a, b) => chatMessageTime(a) - chatMessageTime(b) || a.id.localeCompare(b.id))
           .slice(-100);
@@ -4825,7 +5057,9 @@ You are loved more than this little game could ever hold.</p>
           const message = { id: change.doc.id, ...change.doc.data() };
           if (chatSeenMessageIds.has(message.id)) return;
           chatSeenMessageIds.add(message.id);
-          if (message.senderId !== user.uid && !chatOpen && chatMessageTime(message) > chatLastReadAt) notifyIncomingChat(message);
+          const createdAt = chatMessageTime(message);
+          advanceNotificationCursor(createdAt);
+          if (message.senderId !== user.uid && !chatOpen && createdAt > chatLastReadAt) notifyIncomingChat(message);
         });
         if (chatOpen) markChatRead(false);
         else chatUnreadCount = chatMessages.filter((message) => message.senderId !== user.uid && chatMessageTime(message) > chatLastReadAt).length;
@@ -4888,7 +5122,15 @@ You are loved more than this little game could ever hold.</p>
         : !role
           ? copyText("chatNoteNoRole", "Your account needs an admin or viewer role to chat.")
           : copyText("chatNoteReady", "Private to the two players · Press T to toggle chat");
-      $("#chat-notify-button").hidden = !enabled || !("Notification" in window) || Notification.permission !== "default";
+      const notificationsAvailable = "Notification" in window;
+      $("#chat-notify-button").hidden = !enabled || !notificationsAvailable;
+      $("#chat-notify-button").textContent = !notificationsAvailable
+        ? ""
+        : Notification.permission === "granted"
+          ? copyText("chatTestNotifications", "Test notification")
+          : Notification.permission === "denied"
+            ? copyText("chatNotificationsBlocked", "Notifications blocked")
+            : copyText("chatEnableNotifications", "Enable notifications");
       $("#chat-picture-button").hidden = role !== "admin";
       $("#chat-picture-button").disabled = !enabled || picturePopupSending;
       $("#chat-picture-button").textContent = picturePopupSending
@@ -4987,22 +5229,41 @@ You are loved more than this little game could ever hold.</p>
       delete popup.dataset.popupId;
     }
 
+    function notifyPictureArrival(data, popupId) {
+      const name = chatDisplayName(data.senderRole === "viewer" ? "viewer" : "admin");
+      const title = copyText("notificationPictureTitle", "A picture just arrived");
+      const message = formatCopy("notificationPictureMessage", { name }, `${name} sent you a picture.`);
+      advanceNotificationCursor(notificationTimestamp(data.createdAt));
+      presentGameNotification({ id: `picture:${popupId}`, icon: "photo", title, message });
+      showBrowserNotification(title, message, `birthday-quest-picture-${popupId}`, "picture", popupId);
+    }
+
     function syncPicturePopupListener() {
       picturePopupUnsubscribe?.();
       picturePopupUnsubscribe = null;
       closePicturePopup();
       if (!user || !role || !db || !fs) return;
+      const uid = user.uid;
       picturePopupUnsubscribe = fs.onSnapshot(fs.doc(db, "picturePopups", "current"), (snapshot) => {
-        if (!snapshot.exists()) return;
+        if (user?.uid !== uid || !snapshot.exists()) return;
         const data = snapshot.data();
         const popupId = String(data.popupId || "");
-        if (!popupId || data.senderId === user.uid) return;
+        if (!popupId || data.senderId === uid) return;
         let seen = "";
         try {
           seen = localStorage.getItem(picturePopupSeenKey()) || "";
         } catch {}
         if (seen === popupId) return;
+        const params = new URLSearchParams(location.search);
+        const openedFromNotification = params.get("notification") === "picture" && params.get("picture") === popupId;
+        if (!openedFromNotification) notifyPictureArrival(data, popupId);
         showPicturePopup({ ...data, popupId });
+        if (params.get("notification") === "picture") {
+          params.delete("notification");
+          params.delete("picture");
+          const query = params.toString();
+          try { history.replaceState(null, "", `${location.pathname}${query ? `?${query}` : ""}${location.hash}`); } catch {}
+        }
       }, (error) => {
         console.warn("Picture popup listener:", error.code || "unavailable");
       });
@@ -9115,15 +9376,26 @@ You are loved more than this little game could ever hold.</p>
         galleryChatUnsubscribe = null;
         galleryChatPageId = canChat ? pageId : "";
         galleryChatMessages = [];
+        galleryChatInitialSnapshot = true;
         galleryChatError = "";
         galleryChatSending.clear();
         if (canChat) {
+          const uid = user.uid;
           const query = fs.query(fs.collection(db, "galleryPhotoChats"), fs.where("pageId", "==", pageId));
           galleryChatUnsubscribe = fs.onSnapshot(query, (snapshot) => {
-            if (galleryChatPageId !== pageId) return;
+            if (user?.uid !== uid || galleryChatPageId !== pageId) return;
             galleryChatMessages = snapshot.docs.map((item) => ({ id: item.id, ...item.data() }))
               .sort((a, b) => galleryChatTimestamp(a) - galleryChatTimestamp(b) || a.id.localeCompare(b.id));
             galleryChatError = "";
+            if (galleryChatInitialSnapshot) {
+              galleryChatInitialSnapshot = false;
+            } else {
+              snapshot.docChanges.forEach((change) => {
+                if (change.type !== "added") return;
+                const message = { id: change.doc.id, ...change.doc.data() };
+                if (message.senderId !== uid) notifyGalleryChatMessage(message);
+              });
+            }
             renderGalleryPhotoChats();
           }, (error) => {
             if (galleryChatPageId !== pageId) return;
@@ -9133,6 +9405,21 @@ You are loved more than this little game could ever hold.</p>
         }
       }
       renderGalleryPhotoChats();
+    }
+
+    function notifyGalleryChatMessage(message) {
+      const name = chatMessageDisplayName(message);
+      const text = String(message.text || "").slice(0, 180);
+      const title = copyText("notificationGalleryTitle", "A new memory note");
+      presentGameNotification({
+        id: `gallery-chat:${message.id}`,
+        icon: "photo",
+        title,
+        message: `${name}: ${text}`,
+        action: () => showPage("gallery"),
+        actionLabel: copyText("notificationOpenGallery", "Open memory"),
+      });
+      showBrowserNotification(title, `${name}: ${text}`, `birthday-quest-gallery-${message.id}`, "gallery");
     }
 
     function createGalleryPhotoChat(page, photo, index) {
@@ -9962,6 +10249,14 @@ You are loved more than this little game could ever hold.</p>
     }
 
     async function handleAuthState(account) {
+      chatUnsubscribe?.();
+      cloudUnsubscribe?.();
+      picturePopupUnsubscribe?.();
+      galleryChatUnsubscribe?.();
+      chatUnsubscribe = null;
+      cloudUnsubscribe = null;
+      picturePopupUnsubscribe = null;
+      galleryChatUnsubscribe = null;
       user = account;
       role = null;
       editMode = false;
@@ -9976,6 +10271,7 @@ You are loved more than this little game could ever hold.</p>
         }
       }
       updateRoleUi();
+      if ("Notification" in window && Notification.permission === "granted") registerNotificationBackgroundSync();
       syncRadioListener();
       readCafeProgress();
       renderCafeCats();
@@ -10361,6 +10657,8 @@ You are loved more than this little game could ever hold.</p>
     $("#chat-nav-button").addEventListener("click", () => setChatOpen(!chatOpen));
     $("#chat-close").addEventListener("click", () => setChatOpen(false));
     $("#chat-notify-button").addEventListener("click", requestChatNotifications);
+    $("#game-notification-close").addEventListener("click", () => dismissGameNotification());
+    $("#game-notification-open").addEventListener("click", runGameNotificationAction);
     $("#chat-picture-button").addEventListener("click", () => $("#chat-picture-input").click());
     $("#chat-picture-input").addEventListener("change", async (event) => {
       const input = event.target;
@@ -10653,6 +10951,7 @@ You are loved more than this little game could ever hold.</p>
     renderRadioUi();
     registerServiceWorker();
     showPage(location.hash.slice(1) || "home", false);
+    if (["chat", "picture"].includes(new URLSearchParams(location.search).get("notification"))) setChatOpen(true);
     initFirebase();
   </script>
 </body>
