@@ -556,14 +556,22 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    function validRadioTrackId(trackId) {
+      return trackId is string
+        && trackId.size() >= 1
+        && trackId.size() <= 128;
+    }
+
+    function validRadioTitle(title) {
+      return title is string
+        && title.size() >= 1
+        && title.size() <= 120;
+    }
+
     function validRadioTrack(data) {
       return data.keys().hasOnly(['trackId', 'title', 'mime', 'size', 'chunkCount', 'createdBy', 'createdAt'])
-        && data.trackId is string
-        && data.trackId.size() >= 1
-        && data.trackId.size() <= 128
-        && data.title is string
-        && data.title.size() >= 1
-        && data.title.size() <= 120
+        && validRadioTrackId(data.trackId)
+        && validRadioTitle(data.title)
         && data.mime == 'audio/mpeg'
         && data.size is int
         && data.size > 0
@@ -575,11 +583,14 @@ service cloud.firestore {
         && data.createdAt == request.time;
     }
 
+    function validRadioSelection(data) {
+      return data.keys().hasOnly(['trackId'])
+        && validRadioTrackId(data.trackId);
+    }
+
     function validRadioChunk(data) {
       return data.keys().hasOnly(['trackId', 'index', 'data'])
-        && data.trackId is string
-        && data.trackId.size() >= 1
-        && data.trackId.size() <= 128
+        && validRadioTrackId(data.trackId)
         && data.index is int
         && data.index >= 0
         && data.index <= 19
@@ -588,9 +599,24 @@ service cloud.firestore {
         && data.data.size() <= 820000;
     }
 
+    match /radioTracks/{trackId} {
+      allow read: if isAdmin() || isViewer();
+      allow create: if isAdmin()
+        && trackId == request.resource.data.trackId
+        && validRadioTrack(request.resource.data);
+      allow update: if isAdmin()
+        && resource.data.trackId == request.resource.data.trackId
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['title'])
+        && validRadioTitle(request.resource.data.title);
+    }
+
     match /radio/current {
       allow read: if isAdmin() || isViewer();
-      allow create, update: if isAdmin() && validRadioTrack(request.resource.data);
+      allow create: if isAdmin() && validRadioSelection(request.resource.data);
+      allow update: if (isAdmin() && validRadioSelection(request.resource.data))
+        || ((isAdmin() || isViewer())
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['trackId'])
+          && validRadioTrackId(request.resource.data.trackId));
       allow delete: if isAdmin();
     }
 

@@ -594,9 +594,10 @@
     .install-preview strong { color: var(--gold); font-family: "Silkscreen", monospace; font-size: .72rem; }
     .install-preview div span { color: var(--muted); font-size: .65rem; }
 
-    .radio-modal { width: min(430px, calc(100vw - 2rem)); }
-    .radio-body { display: grid; justify-items: center; gap: .75rem; padding: 1rem; }
-    .radio-power { position: relative; width: min(270px, 100%); padding: 0; border: 0; color: #f4ecd5; background: transparent; cursor: pointer; }
+    .modal.radio-modal { width: min(560px, calc(100vw - 2rem)); }
+    .radio-body { display: grid; gap: .85rem; padding: 1rem; }
+    .radio-player { display: grid; width: 100%; justify-items: center; gap: .75rem; }
+    .radio-power { position: relative; width: min(250px, 100%); padding: 0; border: 0; color: #f4ecd5; background: transparent; cursor: pointer; }
     .radio-power svg { display: block; width: 100%; filter: drop-shadow(0 8px 0 #101b14); }
     .radio-power.playing .radio-speaker { animation: radioPulse .7s steps(2) infinite; transform-origin: center; }
     .radio-power:focus-visible { outline: 3px solid #f0cf76; outline-offset: 5px; }
@@ -605,9 +606,83 @@
     .radio-track span { display: block; margin-top: .25rem; color: #c7d3b7; font-size: .72rem; line-height: 1.35; }
     .radio-actions { display: flex; width: 100%; flex-wrap: wrap; justify-content: center; gap: .45rem; }
     .radio-actions .button { min-height: 40px; }
+    .radio-admin-tools { display: grid; width: 100%; gap: .45rem; padding: .55rem; border: 2px solid #526747; background: #182a1e; }
+    .radio-admin-tools .control-label { margin-bottom: .3rem; font-size: .6rem; }
+    .radio-admin-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; }
+    .radio-admin-buttons .button { min-height: 34px; font-size: .72rem; }
     .radio-progress { width: 100%; height: 12px; accent-color: #8fb36b; }
     .radio-status { min-height: 1.2em; margin: 0; color: #d7dfc8; font-size: .76rem; line-height: 1.35; text-align: center; }
+    .radio-library { display: grid; width: 100%; min-width: 0; gap: .45rem; }
+    .radio-library-heading { display: flex; align-items: baseline; justify-content: space-between; gap: .6rem; }
+    .radio-library-heading strong { color: #f0cf76; font-family: "Silkscreen", monospace; font-size: .78rem; }
+    .radio-song-count { color: #c7d3b7; font-size: .66rem; }
+    .radio-song-list { display: grid; max-height: 245px; gap: .4rem; overflow-y: auto; padding: .35rem; border: 2px solid #40573c; background: #142219; scrollbar-width: thin; scrollbar-color: #78985d #142219; }
+    .radio-song { display: flex; min-width: 0; align-items: center; gap: .35rem; border: 2px solid #40573c; background: #203326; }
+    .radio-song.selected { border-color: #d2b35f; background: #2b3d2a; }
+    .radio-song.editing { flex-wrap: wrap; }
+    .radio-song.editing .radio-song-select, .radio-song.editing .radio-title-form { flex: 1 1 100%; }
+    .radio-song-select { display: flex; min-width: 0; flex: 1; align-items: center; gap: .5rem; padding: .5rem .55rem; border: 0; color: inherit; background: transparent; text-align: left; }
+    .radio-song-copy { display: grid; min-width: 0; flex: 1; gap: .16rem; }
+    .radio-song-title { overflow: hidden; color: #fff2cf; font-family: "Pixelify Sans", monospace; font-size: .92rem; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+    .radio-song-meta { color: #b8c7aa; font-size: .62rem; }
+    .radio-song-marker { display: flex; width: 17px; height: 17px; flex: 0 0 auto; align-items: end; justify-content: center; gap: 2px; opacity: .3; }
+    .radio-song-marker i { display: block; width: 3px; height: 5px; background: #f0cf76; }
+    .radio-song-marker i:nth-child(2) { height: 11px; }
+    .radio-song-marker i:nth-child(3) { height: 8px; }
+    .radio-song.selected .radio-song-marker { opacity: 1; }
+    .radio-song.selected.playing .radio-song-marker i { animation: radioBars .6s steps(2) infinite alternate; }
+    .radio-song.selected.playing .radio-song-marker i:nth-child(2) { animation-delay: -.2s; }
+    .radio-song.selected.playing .radio-song-marker i:nth-child(3) { animation-delay: -.4s; }
+    .radio-song-edit { min-height: 32px; flex: 0 0 auto; padding: .3rem .5rem; border: 1px solid #65764c; color: #e7ebcd; background: #314a34; font-size: .64rem; }
+    .radio-title-form { display: flex; min-width: 0; flex: 1; align-items: center; gap: .3rem; padding: .35rem; }
+    .radio-title-input { min-width: 0; min-height: 34px; flex: 1; padding: .35rem .45rem; border: 2px solid #65764c; border-radius: 0; color: #35422e; background: #f4ecd5; font-family: "Pixelify Sans", monospace; font-size: .82rem; }
+    .radio-title-save, .radio-title-cancel { min-height: 32px; padding: .3rem .45rem; font-size: .62rem; }
+    .radio-playlist-empty { margin: 0; padding: .8rem .5rem; color: #c7d3b7; font-size: .72rem; line-height: 1.45; text-align: center; }
     @keyframes radioPulse { 50% { opacity: .62; } }
+    @keyframes radioBars { to { height: 15px; } }
+
+    @media (orientation: landscape) and (max-height: 600px) {
+      .modal.radio-modal { width: min(760px, calc(100vw - 1rem)); }
+      .radio-body { grid-template-columns: minmax(220px, .85fr) minmax(0, 1.15fr); align-items: start; gap: .6rem; padding: .6rem; }
+      .radio-player { gap: .45rem; }
+      .radio-power { width: min(180px, 100%); }
+      .radio-song-list { max-height: calc(100dvh - 7rem); }
+    }
+    @media (orientation: landscape) and (max-height: 430px) {
+      #radio-modal { padding: .25rem; }
+      #radio-modal .modal { max-height: calc(100dvh - .5rem); }
+      #radio-modal .modal-header { padding: .35rem .6rem; }
+      #radio-modal .modal-header h2 { font-size: .8rem; }
+      #radio-modal .modal-close { width: 28px; height: 28px; }
+      #radio-modal .radio-body { grid-template-columns: minmax(190px, .9fr) minmax(0, 1.1fr); gap: .4rem; padding: .4rem; }
+      #radio-modal .radio-player { gap: .3rem; }
+      #radio-modal .radio-power { width: 105px; }
+      #radio-modal .radio-track { min-height: 38px; padding: .3rem .4rem; }
+      #radio-modal .radio-track strong { font-size: .62rem; }
+      #radio-modal .radio-track span { font-size: .56rem; }
+      #radio-modal .radio-actions { gap: .3rem; }
+      #radio-modal .radio-actions .button { min-height: 30px; padding: .25rem .5rem; font-size: .6rem; }
+      #radio-modal .radio-admin-tools { gap: .3rem; padding: .3rem; }
+      #radio-modal .radio-admin-tools .control-label { margin-bottom: .2rem; font-size: .52rem; }
+      #radio-modal .radio-new-title input { min-height: 30px; padding: .3rem .4rem; font-size: .68rem; }
+      #radio-modal .radio-admin-buttons { gap: .3rem; }
+      #radio-modal .radio-admin-buttons .button { min-height: 28px; font-size: .58rem; }
+      #radio-modal .radio-status { font-size: .58rem; }
+      #radio-modal .radio-library { gap: .3rem; }
+      #radio-modal .radio-library-heading strong { font-size: .68rem; }
+      #radio-modal .radio-song-count { font-size: .56rem; }
+      #radio-modal .radio-song-list { max-height: calc(100dvh - 4.9rem); gap: .3rem; padding: .3rem; }
+      #radio-modal .radio-song-select { gap: .35rem; padding: .35rem .4rem; }
+      #radio-modal .radio-song-title { font-size: .64rem; }
+      #radio-modal .radio-song-meta { font-size: .54rem; }
+      #radio-modal .radio-song-edit { min-height: 28px; padding: .25rem .35rem; font-size: .55rem; }
+      #radio-modal .radio-title-form { gap: .25rem; padding: .3rem; }
+      #radio-modal .radio-title-input { min-height: 28px; padding: .25rem .35rem; font-size: .62rem; }
+      #radio-modal .radio-title-save, #radio-modal .radio-title-cancel { min-height: 28px; padding: .25rem .35rem; font-size: .55rem; }
+    }
+    @media (orientation: landscape) and (max-height: 340px) {
+      #radio-modal .radio-power { display: none; }
+    }
     .chat-panel { position: fixed; left: max(1rem, env(safe-area-inset-left)); bottom: calc(80px + env(safe-area-inset-bottom)); z-index: 75; display: flex; width: min(620px, calc(100vw - 2rem)); max-height: min(70dvh, 620px); flex-direction: column; border: 3px solid #78985d; border-radius: 2px; color: #f4ecd5; background: #1d3022; box-shadow: inset 0 3px #314a34, 0 6px #0b150f; font-family: "Pixelify Sans", monospace; }
     .chat-header { display: flex; align-items: center; justify-content: space-between; gap: .8rem; padding: .8rem .9rem; border-bottom: 3px solid #40573c; background: #263c2b; box-shadow: inset 0 3px #314a34; }
     .chat-header h2 { margin: .15rem 0 0; font-family: "Silkscreen", monospace; font-size: 1.1rem; letter-spacing: -.04em; }
@@ -2529,26 +2604,39 @@ You are loved more than this little game could ever hold.</p>
     <div class="modal radio-modal" role="dialog" aria-modal="true" aria-labelledby="radio-title">
       <div class="modal-header"><h2 id="radio-title" data-field="radioTitle">Our little radio</h2><button class="modal-close" type="button" data-close="radio-modal" aria-label="Close radio" data-copy-aria="radioCloseAria">×</button></div>
       <div class="radio-body">
-        <button class="radio-power" type="button" id="radio-power" aria-label="Turn radio on" data-copy-aria="radioOpenAria">
-          <svg viewBox="0 0 280 180" shape-rendering="crispEdges" aria-hidden="true">
-            <path d="M28 30h224v120H28Z" fill="#9b7146" stroke="#382f28" stroke-width="8"/>
-            <path d="M38 42h204v96H38Z" fill="#bd9058" stroke="#765b3c" stroke-width="5"/>
-            <path d="M52 56h112v68H52Z" fill="#d7c79e" stroke="#66503a" stroke-width="5"/>
-            <g class="radio-speaker"><path d="M64 70h88v6H64ZM64 84h88v6H64ZM64 98h88v6H64ZM76 112h64v6H76Z" fill="#6f573d"/><circle cx="96" cy="99" r="17" fill="#8b6c48"/><circle cx="96" cy="99" r="8" fill="#3e352c"/></g>
-            <path d="M180 56h44v34h-44Z" fill="#26362d" stroke="#66503a" stroke-width="5"/><path d="M188 66h28v6h-28Z" fill="#9cc7da"/>
-            <circle cx="190" cy="111" r="12" fill="#e8c767" stroke="#493d32" stroke-width="5"/><circle cx="220" cy="111" r="12" fill="#c77a5d" stroke="#493d32" stroke-width="5"/>
-            <path d="m112 30 24-24 42 24" fill="#9b7146" stroke="#382f28" stroke-width="6"/>
-            <path d="M48 150v12h184v-12" fill="#66503a" stroke="#382f28" stroke-width="5"/>
-          </svg>
-        </button>
-        <div class="radio-track"><strong id="radio-track-name" data-field="radioTrackLabel">Now playing</strong><span id="radio-track-status">Admin can add an MP3.</span></div>
-        <div class="radio-actions">
-          <button class="button button-mint" type="button" id="radio-toggle" data-field="radioPlay">Turn radio on</button>
-          <button class="button button-ghost" type="button" id="radio-upload" data-field="radioUpload" hidden>Add MP3</button>
-          <input id="radio-file" type="file" accept="audio/mpeg,.mp3" hidden>
+        <div class="radio-player">
+          <button class="radio-power" type="button" id="radio-power" aria-label="Turn radio on" data-copy-aria="radioOpenAria">
+            <svg viewBox="0 0 280 180" shape-rendering="crispEdges" aria-hidden="true">
+              <path d="M28 30h224v120H28Z" fill="#9b7146" stroke="#382f28" stroke-width="8"/>
+              <path d="M38 42h204v96H38Z" fill="#bd9058" stroke="#765b3c" stroke-width="5"/>
+              <path d="M52 56h112v68H52Z" fill="#d7c79e" stroke="#66503a" stroke-width="5"/>
+              <g class="radio-speaker"><path d="M64 70h88v6H64ZM64 84h88v6H64ZM64 98h88v6H64ZM76 112h64v6H76Z" fill="#6f573d"/><circle cx="96" cy="99" r="17" fill="#8b6c48"/><circle cx="96" cy="99" r="8" fill="#3e352c"/></g>
+              <path d="M180 56h44v34h-44Z" fill="#26362d" stroke="#66503a" stroke-width="5"/><path d="M188 66h28v6h-28Z" fill="#9cc7da"/>
+              <circle cx="190" cy="111" r="12" fill="#e8c767" stroke="#493d32" stroke-width="5"/><circle cx="220" cy="111" r="12" fill="#c77a5d" stroke="#493d32" stroke-width="5"/>
+              <path d="m112 30 24-24 42 24" fill="#9b7146" stroke="#382f28" stroke-width="6"/>
+              <path d="M48 150v12h184v-12" fill="#66503a" stroke="#382f28" stroke-width="5"/>
+            </svg>
+          </button>
+          <div class="radio-track"><strong id="radio-track-name" data-field="radioTrackLabel">Now playing</strong><span id="radio-track-status">Admin can add an MP3.</span></div>
+          <div class="radio-actions">
+            <button class="button button-mint" type="button" id="radio-toggle" data-field="radioPlay">Turn radio on</button>
+            <button class="button button-ghost" type="button" id="radio-upload" data-field="radioUpload" hidden>Add MP3</button>
+            <input id="radio-file" type="file" accept="audio/mpeg,.mp3" hidden>
+          </div>
+          <div class="radio-admin-tools" id="radio-admin-tools" hidden>
+            <label class="radio-new-title"><span class="control-label" data-field="radioNewTitleLabel">New song title</span><input class="text-input" id="radio-new-title" type="text" maxlength="120" autocomplete="off" placeholder="Name this MP3" data-copy-placeholder="radioNewTitlePlaceholder"></label>
+            <div class="radio-admin-buttons">
+              <button class="button button-mint" type="button" id="radio-add-track" data-field="radioAddSelected" hidden>Add selected MP3</button>
+              <button class="button button-ghost" type="button" id="radio-cancel-track" data-field="radioCancel" hidden>Cancel</button>
+            </div>
+          </div>
+          <progress class="radio-progress" id="radio-progress" value="0" max="100" hidden></progress>
+          <p class="radio-status" id="radio-status" role="status" aria-live="polite"></p>
         </div>
-        <progress class="radio-progress" id="radio-progress" value="0" max="100" hidden></progress>
-        <p class="radio-status" id="radio-status" role="status" aria-live="polite"></p>
+        <section class="radio-library" aria-labelledby="radio-library-title">
+          <div class="radio-library-heading"><strong id="radio-library-title" data-field="radioSongs">Song list</strong><span class="radio-song-count" id="radio-song-count"></span></div>
+          <div class="radio-song-list" id="radio-song-list" role="listbox" aria-label="Shared radio songs" data-copy-aria="radioPlaylistAria"></div>
+        </section>
       </div>
     </div>
   </div>
@@ -3037,16 +3125,36 @@ You are loved more than this little game could ever hold.</p>
       radioLoading: "Loading our song...",
       radioUpload: "Add MP3",
       radioUploading: "Adding our song...",
-      radioUploaded: "Radio track added for both players.",
-      radioNeedAdmin: "Only the admin can add music.",
-      radioNeedSignIn: "Sign in as admin or viewer to use the radio.",
+      radioUploaded: "Radio song added for both players.",
+      radioNeedAdmin: "Only the admin can add or rename music.",
+      radioNeedSignIn: "Sign in as admin or viewer to choose a song and use the radio.",
       radioTypeInvalid: "Choose an MP3 audio file.",
       radioSizeLimit: "Choose an MP3 smaller than 8 MB.",
       radioFileEmpty: "Choose an MP3 with audio in it.",
-      radioUploadError: "Could not add the radio track: {error}",
-      radioLoadError: "Could not load the radio track: {error}",
+      radioUploadError: "Could not add the radio song: {error}",
+      radioLoadError: "Could not load the radio song: {error}",
       radioPlayError: "Could not play the radio: {error}",
       radioSharedTrack: "Shared local MP3",
+      radioSongs: "Song list",
+      radioSongCount: "{count} songs",
+      radioNoSongs: "No songs yet. The admin can add the first MP3.",
+      radioChooseSong: "Choose {title}",
+      radioSelected: "Selected",
+      radioEditTitle: "Edit title",
+      radioEditNamedTitle: "Edit title for {title}",
+      radioNewTitleLabel: "New song title",
+      radioNewTitlePlaceholder: "Name this MP3",
+      radioAddSelected: "Add selected MP3",
+      radioCancel: "Cancel",
+      radioSaveTitle: "Save title",
+      radioTitleRequired: "Give this song a title.",
+      radioTitleLimit: "Keep the song title under 120 characters.",
+      radioTitleSaved: "Song title updated.",
+      radioTitleError: "Could not update the song title: {error}",
+      radioSelectError: "Could not choose this song: {error}",
+      radioSelecting: "Choosing our song...",
+      radioFileReady: "{file} is ready. Edit its title, then add it.",
+      radioPlaylistAria: "Shared radio songs",
       radioOpenAria: "Open the shared radio",
       radioCloseAria: "Close radio",
       radioPanelAria: "Shared local MP3 radio",
@@ -3838,14 +3946,22 @@ You are loved more than this little game could ever hold.</p>
     let galleryChatInitialSnapshot = true;
     let galleryChatError = "";
     const galleryChatSending = new Set();
+    let radioSelection = null;
+    let radioTracks = [];
     let radioTrack = null;
     let radioUnsubscribe = null;
+    let radioLibraryUnsubscribe = null;
     let radioAudio = null;
     let radioObjectUrl = "";
     let radioPlaying = false;
     let radioUploading = false;
+    let radioSavingTitle = false;
+    let radioSelectingTrackId = "";
     let radioLoadedTrackId = "";
     let radioLoadingTrackId = "";
+    let radioPendingFile = null;
+    let radioEditTrackId = "";
+    const radioTitleDrafts = new Map();
     let radioStatus = "";
     let deferredInstallPrompt = null;
     let appInstalled = false;
@@ -9549,47 +9665,249 @@ You are loved more than this little game could ever hold.</p>
       return snapshot.docs.filter((doc) => !photoKey || doc.data().photoKey === photoKey);
     }
 
+    function radioTrackTime(track) {
+      const value = track?.createdAt?.toMillis?.() ?? (track?.createdAt ? new Date(track.createdAt).getTime() : 0);
+      return Number.isFinite(value) ? value : 0;
+    }
+
+    function radioLibrary() {
+      const tracks = radioTracks.map((track) => ({ ...track }));
+      if (radioSelection?.trackId && radioSelection?.chunkCount && !tracks.some((track) => track.trackId === radioSelection.trackId)) {
+        tracks.push({ ...radioSelection, id: radioSelection.trackId });
+      }
+      return tracks.sort((a, b) => radioTrackTime(a) - radioTrackTime(b) || String(a.title || "").localeCompare(String(b.title || "")));
+    }
+
+    function renderRadioSongs() {
+      const songs = radioLibrary();
+      const list = $("#radio-song-list");
+      $("#radio-song-count").textContent = songs.length ? formatCopy("radioSongCount", { count: songs.length }, `${songs.length} songs`) : "";
+      list.replaceChildren();
+      if (!songs.length) {
+        const empty = document.createElement("p");
+        empty.className = "radio-playlist-empty";
+        empty.textContent = copyText("radioNoSongs", "No songs yet. The admin can add the first MP3.");
+        list.append(empty);
+        return;
+      }
+      songs.forEach((track) => {
+        const selected = radioSelection?.trackId === track.trackId;
+        const row = document.createElement("div");
+        row.className = `radio-song${selected ? " selected" : ""}${selected && radioPlaying ? " playing" : ""}${radioEditTrackId === track.trackId ? " editing" : ""}`;
+        row.dataset.radioTrack = track.trackId;
+        row.setAttribute("role", "option");
+        row.setAttribute("aria-selected", String(selected));
+        const choose = document.createElement("button");
+        choose.type = "button";
+        choose.className = "radio-song-select";
+        choose.dataset.radioSelect = track.trackId;
+        choose.disabled = radioSelectingTrackId === track.trackId || radioSavingTitle;
+        choose.setAttribute("aria-label", formatCopy("radioChooseSong", { title: track.title || "Song" }, `Choose ${track.title || "song"}`));
+        const copy = document.createElement("span");
+        copy.className = "radio-song-copy";
+        const title = document.createElement("strong");
+        title.className = "radio-song-title";
+        title.textContent = track.title || "Song";
+        const meta = document.createElement("span");
+        meta.className = "radio-song-meta";
+        meta.textContent = `${(Number(track.size) / 1048576).toFixed(1)} MB · ${selected ? copyText("radioSelected", "Selected") : copyText("radioSharedTrack", "Shared local MP3")}`;
+        const marker = document.createElement("span");
+        marker.className = "radio-song-marker";
+        marker.setAttribute("aria-hidden", "true");
+        marker.append(document.createElement("i"), document.createElement("i"), document.createElement("i"));
+        copy.append(title, meta);
+        choose.append(copy, marker);
+        row.append(choose);
+        if (role === "admin") {
+          if (radioEditTrackId === track.trackId) {
+            const form = document.createElement("div");
+            form.className = "radio-title-form";
+            const input = document.createElement("input");
+            input.className = "radio-title-input";
+            input.type = "text";
+            input.maxLength = 120;
+            input.value = radioTitleDrafts.get(track.trackId) ?? track.title ?? "";
+            input.dataset.radioTitleInput = track.trackId;
+            input.setAttribute("aria-label", copyText("radioEditTitle", "Edit title"));
+            const save = document.createElement("button");
+            save.type = "button";
+            save.className = "button button-mint radio-title-save";
+            save.dataset.radioSave = track.trackId;
+            save.disabled = radioSavingTitle;
+            save.textContent = copyText("radioSaveTitle", "Save title");
+            const cancel = document.createElement("button");
+            cancel.type = "button";
+            cancel.className = "button button-ghost radio-title-cancel";
+            cancel.dataset.radioCancelEdit = track.trackId;
+            cancel.disabled = radioSavingTitle;
+            cancel.textContent = copyText("radioCancel", "Cancel");
+            form.append(input, save, cancel);
+            row.append(form);
+          } else {
+            const edit = document.createElement("button");
+            edit.type = "button";
+            edit.className = "button button-ghost radio-song-edit";
+            edit.dataset.radioEdit = track.trackId;
+            edit.textContent = copyText("radioEditTitle", "Edit title");
+            edit.setAttribute("aria-label", formatCopy("radioEditNamedTitle", { title: track.title || "Song" }, `Edit title for ${track.title || "song"}`));
+            row.append(edit);
+          }
+        }
+        list.append(row);
+      });
+    }
+
     function renderRadioUi() {
-      const hasTrack = Boolean(radioTrack && radioAudio);
+      const hasAudio = Boolean(radioTrack && radioAudio && radioLoadedTrackId === radioTrack.trackId);
       $("#radio-track-name").textContent = radioTrack?.title || copyText("radioTrackLabel", "Now playing");
       $("#radio-track-status").textContent = radioTrack
         ? `${copyText("radioSharedTrack", "Shared local MP3")} · ${(Number(radioTrack.size) / 1048576).toFixed(1)} MB`
         : copyText("radioEmpty", "Admin can add an MP3. It stays inside our game, not on a music platform.");
       $("#radio-toggle").textContent = copyText(radioPlaying ? "radioPause" : "radioPlay", radioPlaying ? "Turn radio off" : "Turn radio on");
-      $("#radio-toggle").disabled = !hasTrack || radioUploading;
+      $("#radio-toggle").disabled = !hasAudio || radioUploading;
       $("#radio-power").classList.toggle("playing", radioPlaying);
       $("#radio-power").setAttribute("aria-label", copyText(radioPlaying ? "radioPause" : "radioPlay", radioPlaying ? "Turn radio off" : "Turn radio on"));
       $("#radio-upload").hidden = role !== "admin";
       $("#radio-upload").disabled = radioUploading;
       $("#radio-upload").textContent = copyText(radioUploading ? "radioUploading" : "radioUpload", radioUploading ? "Adding our song..." : "Add MP3");
+      $("#radio-admin-tools").hidden = role !== "admin";
+      $("#radio-new-title").disabled = radioUploading;
+      $("#radio-add-track").hidden = role !== "admin" || !radioPendingFile || radioUploading;
+      $("#radio-add-track").disabled = radioUploading;
+      $("#radio-cancel-track").hidden = role !== "admin" || !radioPendingFile || radioUploading;
       $("#radio-progress").hidden = !radioUploading;
       $("#radio-status").textContent = radioStatus;
       $("#radio-button").classList.toggle("playing", radioPlaying);
+      renderRadioSongs();
+    }
+
+    function syncRadioSelection() {
+      radioTrack = radioLibrary().find((track) => track.trackId === radioSelection?.trackId) || null;
+      renderRadioUi();
+      if (!radioTrack?.trackId || radioTrack.trackId === radioLoadedTrackId || radioTrack.trackId === radioLoadingTrackId) {
+        if (!radioTrack?.trackId) loadRadioTrack();
+        return;
+      }
+      loadRadioTrack();
     }
 
     function syncRadioListener() {
       radioUnsubscribe?.();
+      radioLibraryUnsubscribe?.();
       radioUnsubscribe = null;
+      radioLibraryUnsubscribe = null;
+      radioSelection = null;
+      radioTracks = [];
+      radioTrack = null;
+      radioEditTrackId = "";
+      radioTitleDrafts.clear();
+      if (role !== "admin") clearPendingRadioFile();
       if (!user || !role || !db || !fs) {
-        radioTrack = null;
+        radioStatus = "";
         loadRadioTrack();
+        renderRadioUi();
         return;
       }
+      const uid = user.uid;
       radioUnsubscribe = fs.onSnapshot(fs.doc(db, "radio", "current"), (snapshot) => {
-        const nextTrack = snapshot.exists() ? { id: snapshot.id, ...snapshot.data() } : null;
-        radioTrack = nextTrack;
-        if (nextTrack?.trackId === radioLoadedTrackId || nextTrack?.trackId === radioLoadingTrackId) {
-          renderRadioUi();
-          return;
-        }
-        loadRadioTrack();
+        if (user?.uid !== uid) return;
+        radioSelection = snapshot.exists() ? { id: snapshot.id, ...snapshot.data() } : null;
+        syncRadioSelection();
       }, (error) => {
-        radioStatus = formatAppError("radioLoadError", "Could not load the radio track", error);
+        if (user?.uid !== uid) return;
+        radioStatus = formatAppError("radioLoadError", "Could not load the radio song", error);
+        renderRadioUi();
+      });
+      radioLibraryUnsubscribe = fs.onSnapshot(fs.collection(db, "radioTracks"), (snapshot) => {
+        if (user?.uid !== uid) return;
+        radioTracks = snapshot.docs.map((document) => ({ id: document.id, ...document.data() }));
+        syncRadioSelection();
+      }, (error) => {
+        if (user?.uid !== uid) return;
+        radioStatus = formatAppError("radioLoadError", "Could not load the radio song list", error);
         renderRadioUi();
       });
     }
 
+    async function selectRadioTrack(trackId) {
+      if (!user || !role) {
+        showToast(copyText("radioNeedSignIn", "Sign in as admin or viewer to choose a song and use the radio."));
+        if (!user) openAuth();
+        return;
+      }
+      const track = radioLibrary().find((item) => item.trackId === trackId);
+      if (!track || !db || !fs || radioSelectingTrackId || radioSelection?.trackId === trackId) return;
+      radioSelectingTrackId = trackId;
+      radioStatus = copyText("radioSelecting", "Choosing our song...");
+      renderRadioUi();
+      try {
+        await fs.updateDoc(fs.doc(db, "radio", "current"), { trackId });
+        radioSelection = { ...(radioSelection || {}), id: "current", trackId };
+        radioStatus = "";
+        syncRadioSelection();
+      } catch (error) {
+        radioStatus = formatAppError("radioSelectError", "Could not choose this song", error);
+        showAppError("radioSelectError", "Could not choose this song", error);
+      } finally {
+        radioSelectingTrackId = "";
+        renderRadioUi();
+      }
+    }
+
+    async function saveRadioTitle(trackId) {
+      if (role !== "admin") {
+        showToast(copyText("radioNeedAdmin", "Only the admin can add or rename music."));
+        return;
+      }
+      const track = radioLibrary().find((item) => item.trackId === trackId);
+      const title = String(radioTitleDrafts.get(trackId) ?? track?.title ?? "").trim();
+      if (!track || !db || !fs || radioSavingTitle) return;
+      if (!title) {
+        radioStatus = copyText("radioTitleRequired", "Give this song a title.");
+        renderRadioUi();
+        return;
+      }
+      if (title.length > 120) {
+        radioStatus = copyText("radioTitleLimit", "Keep the song title under 120 characters.");
+        renderRadioUi();
+        return;
+      }
+      radioSavingTitle = true;
+      renderRadioUi();
+      try {
+        const stored = radioTracks.find((item) => item.trackId === trackId);
+        if (stored) {
+          await fs.updateDoc(fs.doc(db, "radioTracks", trackId), { title });
+          radioTracks = radioTracks.map((item) => item.trackId === trackId ? { ...item, title } : item);
+        } else {
+          const metadata = {
+            trackId,
+            title,
+            mime: track.mime || "audio/mpeg",
+            size: Number(track.size),
+            chunkCount: Number(track.chunkCount),
+            createdBy: user.uid,
+            createdAt: fs.serverTimestamp(),
+          };
+          await fs.setDoc(fs.doc(db, "radioTracks", trackId), metadata);
+          radioTracks = [...radioTracks, { id: trackId, ...metadata }];
+        }
+        if (radioTrack?.trackId === trackId) radioTrack = { ...radioTrack, title };
+        radioTitleDrafts.delete(trackId);
+        radioEditTrackId = "";
+        radioStatus = "";
+        showToast(copyText("radioTitleSaved", "Song title updated."));
+      } catch (error) {
+        radioStatus = formatAppError("radioTitleError", "Could not update the song title", error);
+        showAppError("radioTitleError", "Could not update the song title", error);
+      } finally {
+        radioSavingTitle = false;
+        renderRadioUi();
+      }
+    }
+
     async function loadRadioTrack() {
+      const resumePlayback = radioPlaying;
       radioAudio?.pause();
       if (radioObjectUrl) URL.revokeObjectURL(radioObjectUrl);
       radioObjectUrl = "";
@@ -9625,6 +9943,7 @@ You are loved more than this little game could ever hold.</p>
         radioAudio.addEventListener("ended", () => { radioPlaying = false; renderRadioUi(); });
         radioLoadedTrackId = trackId;
         radioStatus = "";
+        if (resumePlayback) radioAudio.play().catch(() => {});
       } catch (error) {
         if (radioLoadingTrackId === trackId) {
           radioStatus = formatAppError("radioLoadError", "Could not load the radio track", error);
@@ -9671,34 +9990,63 @@ You are loved more than this little game could ever hold.</p>
       });
     }
 
-    async function uploadRadioTrack(file) {
+    function radioFileProblem(file) {
+      if (!file) return "";
+      if (file.type !== "audio/mpeg" && !/\.mp3$/i.test(file.name)) return copyText("radioTypeInvalid", "Choose an MP3 audio file.");
+      if (file.size > 8 * 1048576) return copyText("radioSizeLimit", "Choose an MP3 smaller than 8 MB.");
+      if (file.size === 0) return copyText("radioFileEmpty", "Choose an MP3 with audio in it.");
+      return "";
+    }
+
+    function clearPendingRadioFile() {
+      radioPendingFile = null;
+      $("#radio-file").value = "";
+      $("#radio-new-title").value = "";
+      $("#radio-progress").value = "0";
+      renderRadioUi();
+    }
+
+    function prepareRadioTrack(file) {
       if (role !== "admin") {
-        showToast(copyText("radioNeedAdmin", "Only the admin can add music."));
+        showToast(copyText("radioNeedAdmin", "Only the admin can add or rename music."));
+        return;
+      }
+      const problem = radioFileProblem(file);
+      if (problem) {
+        showToast(problem);
         return;
       }
       if (!file || radioUploading || !db || !fs) return;
-      const isMp3 = file.type === "audio/mpeg" || /\.mp3$/i.test(file.name);
-      if (!isMp3) {
-        showToast(copyText("radioTypeInvalid", "Choose an MP3 audio file."));
+      radioPendingFile = file;
+      $("#radio-new-title").value = file.name.replace(/\.mp3$/i, "").slice(0, 120) || "Our song";
+      radioStatus = formatCopy("radioFileReady", { file: file.name }, `${file.name} is ready. Edit its title, then add it.`);
+      renderRadioUi();
+      $("#radio-new-title").focus();
+    }
+
+    async function uploadRadioTrack(file, requestedTitle = "") {
+      if (role !== "admin") {
+        showToast(copyText("radioNeedAdmin", "Only the admin can add or rename music."));
         return;
       }
-      if (file.size > 8 * 1048576) {
-        showToast(copyText("radioSizeLimit", "Choose an MP3 smaller than 8 MB."));
+      if (!file || radioUploading || !db || !fs) return;
+      const problem = radioFileProblem(file);
+      if (problem) {
+        showToast(problem);
         return;
       }
-      if (file.size === 0) {
-        showToast(copyText("radioFileEmpty", "Choose an MP3 with audio in it."));
-        return;
-      }
+      const fallbackTitle = file.name.replace(/\.mp3$/i, "").slice(0, 120) || "Our song";
+      const title = String(requestedTitle || $("#radio-new-title").value || "").trim().slice(0, 120) || fallbackTitle;
       radioUploading = true;
       radioStatus = copyText("radioUploading", "Adding our song...");
+      $("#radio-progress").value = "0";
       renderRadioUi();
-      const previousTrackId = radioTrack?.trackId || "";
       const trackId = globalThis.crypto?.randomUUID?.() || `track-${Date.now()}-${Math.random().toString(36).slice(2)}`;
       const chunkSize = 600 * 1024;
       const chunkCount = Math.ceil(file.size / chunkSize);
       const createdChunkIds = [];
       let published = false;
+      let uploaded = false;
       try {
         for (let index = 0; index < chunkCount; index += 1) {
           const start = index * chunkSize;
@@ -9710,39 +10058,55 @@ You are loved more than this little game could ever hold.</p>
           createdChunkIds.push(chunkId);
           $("#radio-progress").value = String(Math.round(((index + 1) / (chunkCount + 1)) * 100));
         }
-        await fs.setDoc(fs.doc(db, "radio", "current"), {
+        const currentSnapshot = await fs.getDoc(fs.doc(db, "radio", "current"));
+        const legacyTrack = currentSnapshot.exists() ? currentSnapshot.data() : null;
+        if (legacyTrack?.trackId && legacyTrack?.chunkCount && legacyTrack.trackId !== trackId) {
+          const legacySnapshot = await fs.getDoc(fs.doc(db, "radioTracks", legacyTrack.trackId));
+          if (!legacySnapshot.exists()) {
+            const legacyMetadata = {
+              trackId: legacyTrack.trackId,
+              title: String(legacyTrack.title || "Our song").slice(0, 120),
+              mime: legacyTrack.mime || "audio/mpeg",
+              size: Number(legacyTrack.size),
+              chunkCount: Number(legacyTrack.chunkCount),
+              createdBy: user.uid,
+              createdAt: fs.serverTimestamp(),
+            };
+            await fs.setDoc(fs.doc(db, "radioTracks", legacyTrack.trackId), legacyMetadata);
+            radioTracks = [...radioTracks.filter((track) => track.trackId !== legacyTrack.trackId), { id: legacyTrack.trackId, ...legacyMetadata }];
+          }
+        }
+        const metadata = {
           trackId,
-          title: file.name.replace(/\.mp3$/i, "").slice(0, 120) || "Our song",
+          title,
           mime: "audio/mpeg",
           size: file.size,
           chunkCount,
           createdBy: user.uid,
           createdAt: fs.serverTimestamp(),
-        });
+        };
+        await fs.setDoc(fs.doc(db, "radioTracks", trackId), metadata);
+        radioTracks = [...radioTracks.filter((track) => track.trackId !== trackId), { id: trackId, ...metadata }];
         published = true;
+        await fs.setDoc(fs.doc(db, "radio", "current"), { trackId });
+        radioSelection = { id: "current", trackId };
+        uploaded = true;
         $("#radio-progress").value = "100";
-        if (previousTrackId && previousTrackId !== trackId) {
-          const oldChunks = await fs.getDocs(fs.query(fs.collection(db, "radioChunks"), fs.where("trackId", "==", previousTrackId)));
-          for (let index = 0; index < oldChunks.docs.length; index += 400) {
-            const batch = fs.writeBatch(db);
-            oldChunks.docs.slice(index, index + 400).forEach((doc) => batch.delete(doc.ref));
-            await batch.commit();
-          }
-        }
         radioStatus = "";
-        showToast(copyText("radioUploaded", "Radio track added for both players."));
+        syncRadioSelection();
+        showToast(copyText("radioUploaded", "Radio song added for both players."));
       } catch (error) {
         if (!published && createdChunkIds.length) {
           const cleanup = fs.writeBatch(db);
           createdChunkIds.forEach((chunkId) => cleanup.delete(fs.doc(db, "radioChunks", chunkId)));
           await cleanup.commit().catch(() => {});
         }
-        radioStatus = formatAppError("radioUploadError", "Could not add the radio track", error);
-        showAppError("radioUploadError", "Could not add the radio track", error);
+        radioStatus = formatAppError("radioUploadError", "Could not add the radio song", error);
+        showAppError("radioUploadError", "Could not add the radio song", error);
       } finally {
         radioUploading = false;
-        $("#radio-file").value = "";
-        renderRadioUi();
+        if (uploaded) clearPendingRadioFile();
+        else renderRadioUi();
       }
     }
 
@@ -10253,10 +10617,14 @@ You are loved more than this little game could ever hold.</p>
       cloudUnsubscribe?.();
       picturePopupUnsubscribe?.();
       galleryChatUnsubscribe?.();
+      radioUnsubscribe?.();
+      radioLibraryUnsubscribe?.();
       chatUnsubscribe = null;
       cloudUnsubscribe = null;
       picturePopupUnsubscribe = null;
       galleryChatUnsubscribe = null;
+      radioUnsubscribe = null;
+      radioLibraryUnsubscribe = null;
       user = account;
       role = null;
       editMode = false;
@@ -10652,7 +11020,55 @@ You are loved more than this little game could ever hold.</p>
     $("#radio-power").addEventListener("click", toggleRadio);
     $("#radio-toggle").addEventListener("click", toggleRadio);
     $("#radio-upload").addEventListener("click", () => $("#radio-file").click());
-    $("#radio-file").addEventListener("change", (event) => uploadRadioTrack(event.target.files?.[0]));
+    $("#radio-file").addEventListener("change", (event) => prepareRadioTrack(event.target.files?.[0]));
+    $("#radio-add-track").addEventListener("click", () => {
+      if (radioPendingFile) uploadRadioTrack(radioPendingFile, $("#radio-new-title").value);
+    });
+    $("#radio-cancel-track").addEventListener("click", clearPendingRadioFile);
+    $("#radio-song-list").addEventListener("click", (event) => {
+      const select = event.target.closest("[data-radio-select]");
+      if (select) {
+        selectRadioTrack(select.dataset.radioSelect);
+        return;
+      }
+      const edit = event.target.closest("[data-radio-edit]");
+      if (edit) {
+        const track = radioLibrary().find((item) => item.trackId === edit.dataset.radioEdit);
+        radioEditTrackId = edit.dataset.radioEdit;
+        radioTitleDrafts.set(radioEditTrackId, track?.title || "");
+        renderRadioUi();
+        [...$("#radio-song-list").querySelectorAll("[data-radio-title-input]")].find((input) => input.dataset.radioTitleInput === radioEditTrackId)?.focus();
+        return;
+      }
+      const save = event.target.closest("[data-radio-save]");
+      if (save) {
+        saveRadioTitle(save.dataset.radioSave);
+        return;
+      }
+      const cancel = event.target.closest("[data-radio-cancel-edit]");
+      if (cancel) {
+        radioTitleDrafts.delete(cancel.dataset.radioCancelEdit);
+        radioEditTrackId = "";
+        renderRadioUi();
+      }
+    });
+    $("#radio-song-list").addEventListener("input", (event) => {
+      const input = event.target.closest("[data-radio-title-input]");
+      if (input) radioTitleDrafts.set(input.dataset.radioTitleInput, input.value);
+    });
+    $("#radio-song-list").addEventListener("keydown", (event) => {
+      const input = event.target.closest("[data-radio-title-input]");
+      if (!input) return;
+      if (event.key === "Enter") {
+        event.preventDefault();
+        saveRadioTitle(input.dataset.radioTitleInput);
+      } else if (event.key === "Escape") {
+        event.preventDefault();
+        radioTitleDrafts.delete(input.dataset.radioTitleInput);
+        radioEditTrackId = "";
+        renderRadioUi();
+      }
+    });
     $("#chat-button").addEventListener("click", () => setChatOpen(!chatOpen));
     $("#chat-nav-button").addEventListener("click", () => setChatOpen(!chatOpen));
     $("#chat-close").addEventListener("click", () => setChatOpen(false));
