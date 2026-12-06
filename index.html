@@ -1349,6 +1349,9 @@
     .form-actions { display: flex; flex-wrap: wrap; gap: .55rem; }
     .uid-box { display: flex; align-items: center; gap: .5rem; padding: .65rem; border: 1px solid var(--line); border-radius: 10px; background: rgba(0, 0, 0, .15); }
     .uid-box code { min-width: 0; flex: 1; overflow: hidden; color: var(--mint); font-size: .68rem; text-overflow: ellipsis; white-space: nowrap; }
+    .viewer-activity-card { display: grid; gap: .3rem; padding: .75rem .85rem; border: 1px solid var(--line); border-radius: 10px; background: rgba(0, 0, 0, .15); }
+    .viewer-activity-card strong { color: var(--mint); font-size: 1.05rem; line-height: 1.3; }
+    .viewer-activity-card .modal-note { font-size: .68rem; }
     .toast { position: fixed; bottom: 82px; left: 50%; z-index: 120; max-width: min(520px, calc(100% - 2rem)); padding: .7rem 1rem; border: 1px solid rgba(188, 232, 215, .25); border-radius: 12px; color: var(--ink); background: rgba(32, 29, 59, .97); box-shadow: var(--shadow); font-size: .74rem; line-height: 1.5; opacity: 0; pointer-events: none; transform: translate(-50%, 12px); transition: opacity .2s ease, transform .2s ease; }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
     .game-notification { position: fixed; top: calc(max(1rem, env(safe-area-inset-top)) + 62px); right: max(1rem, env(safe-area-inset-right)); z-index: 65; display: grid; width: min(390px, calc(100vw - 2rem)); grid-template-columns: 48px minmax(0, 1fr) auto; align-items: center; gap: .7rem; padding: .8rem; overflow: hidden; border: 3px solid #d4b85f; color: #fff3c9; background: linear-gradient(135deg, #2b4430, #1d3024); box-shadow: inset 0 0 0 3px #4a633e, 0 6px 0 #0b170e, 0 16px 36px rgba(3, 10, 5, .4); font-family: "Pixelify Sans", monospace; transform-origin: top right; animation: gameNotificationIn .42s cubic-bezier(.2, .9, .2, 1.18); }
@@ -1553,7 +1556,7 @@
     .modal { border: 3px solid #65764c; border-radius: 2px; background: #293d2c; box-shadow: inset 0 4px #3c5337, 0 8px 0 #0e1811; }
     .modal-header { border-bottom: 2px solid #4c6242; }
     .modal-header h2 { font-size: 1rem; }
-    .uid-box { border: 2px solid #526747; border-radius: 2px; background: #182a1e; }
+    .uid-box, .viewer-activity-card { border: 2px solid #526747; border-radius: 2px; background: #182a1e; }
     .toast { border: 2px solid #79935b; border-radius: 2px; background: #2c432f; box-shadow: 0 4px 0 #101b13; }
     .trash-lid, .trash-body { border-radius: 0; }
     [contenteditable="true"] { border-radius: 0; background: rgba(240, 207, 118, .12); box-shadow: 0 0 0 2px rgba(240, 207, 118, .55); }
@@ -1603,7 +1606,7 @@
     .editor-toolbar { border-color: var(--gold); background: var(--panel); }
     .game-card, .gallery-toolbar, .slime-card, .mix-card, .arcade-help, .slime-arcade,
     .house-panel, .game-panel, .modal, .chat-panel, .photo-viewer, .picture-popup-card,
-    .install-preview, .radio-track, .uid-box, .custom-text-block, .text-field-row,
+    .install-preview, .radio-track, .uid-box, .viewer-activity-card, .custom-text-block, .text-field-row,
     .custom-text-editor, .custom-text-blocks, .custom-text-list-item, .craft-bench,
     .craft-cauldron, .style-options, .toast { border-color: var(--line); background: var(--panel); color: var(--ink); }
     .game-card, .house-panel, .game-panel, .modal, .chat-panel, .photo-viewer,
@@ -2750,6 +2753,11 @@ You are loved more than this little game could ever hold.</p>
       <div class="modal-header"><h2 id="access-title" data-field="accessTitle">Player access</h2><button class="modal-close" type="button" data-close="access-modal" aria-label="Close" data-copy-aria="accessCloseAria">×</button></div>
       <div class="modal-body">
         <p class="modal-note" data-field="accessNote">Create the login in Firebase Console → Authentication first. Then paste that user's UID here. The first admin must be added manually in Firestore.</p>
+        <div class="viewer-activity-card" aria-live="polite">
+          <span class="control-label" data-field="viewerActivityLabel">Last viewer open</span>
+          <strong id="viewer-activity-time">Checking...</strong>
+          <p class="modal-note" data-field="viewerActivityNote">Only viewer visits update this time. Admin visits are not counted.</p>
+        </div>
         <div class="uid-box"><code id="current-uid"></code><button class="photo-action" type="button" id="copy-uid" data-field="accessCopyUid">Copy my UID</button></div>
         <label><span class="control-label" data-field="accessUidLabel">Player UID</span><input class="text-input" id="role-uid" placeholder="Firebase user UID" data-copy-placeholder="accessUidPlaceholder"></label>
         <label><span class="control-label" data-field="accessRoleLabel">Role</span><select class="select-input" id="role-select"><option value="viewer" data-field="roleViewerLabel">Viewer</option><option value="admin" data-field="roleAdminLabel">Admin</option></select></label>
@@ -2869,6 +2877,9 @@ You are loved more than this little game could ever hold.</p>
       levelLabel: "LV. {level}",
       roleAdminLabel: "Admin",
       roleViewerLabel: "Viewer",
+      viewerActivityLoading: "Checking...",
+      viewerActivityEmpty: "No viewer visit recorded yet.",
+      viewerActivityError: "Could not load viewer activity.",
       chatAdminName: "Zyrel",
       chatViewerName: "Shane",
       chatEmptySignedIn: "No messages yet. Say hello to your favorite player.",
@@ -3838,6 +3849,13 @@ You are loved more than this little game could ever hold.</p>
     let dirty = false;
     let user = null;
     let role = null;
+    let viewerActivity = null;
+    let viewerActivityLoaded = false;
+    let viewerActivityError = "";
+    let viewerActivityUnsubscribe = null;
+    let viewerActivityWriting = false;
+    let viewerActivityLastWriteAt = 0;
+    const viewerActivityRefreshMs = 30 * 1000;
     let xp = 0;
     let selectedColor = SLIME_COLORS[0];
     let selectedEyes = "happy";
@@ -5427,6 +5445,38 @@ You are loved more than this little game could ever hold.</p>
       }
     }
 
+    function formatViewerActivityStamp(value) {
+      const date = value?.toDate?.() ?? (value instanceof Date ? value : value ? new Date(value) : null);
+      if (!date || Number.isNaN(date.getTime())) return "";
+      return `${date.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })} · ${date.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}`;
+    }
+
+    function renderViewerActivity() {
+      const target = $("#viewer-activity-time");
+      if (!target) return;
+      target.removeAttribute("title");
+      if (role !== "admin") {
+        target.textContent = "";
+        return;
+      }
+      if (viewerActivityError) {
+        target.textContent = copyText("viewerActivityError", "Could not load viewer activity.");
+        return;
+      }
+      if (!viewerActivityLoaded) {
+        target.textContent = copyText("viewerActivityLoading", "Checking...");
+        return;
+      }
+      const stamp = formatViewerActivityStamp(viewerActivity?.lastSeenAt);
+      if (!stamp) {
+        target.textContent = copyText("viewerActivityEmpty", "No viewer visit recorded yet.");
+        return;
+      }
+      const date = viewerActivity.lastSeenAt?.toDate?.() ?? new Date(viewerActivity.lastSeenAt);
+      target.textContent = stamp;
+      target.title = date.toLocaleString();
+    }
+
     function updateRoleUi() {
       $("#auth-button").textContent = copyText(user ? "authSignOut" : "authSignIn", user ? "Sign out" : "Sign in");
       $("#edit-button").hidden = !user || !role;
@@ -5443,6 +5493,7 @@ You are loved more than this little game could ever hold.</p>
       syncChatListener();
       syncPicturePopupListener();
       syncCloudListener();
+      syncViewerActivity();
       updateChatUi();
       renderSlimes();
       renderBunnies();
@@ -10603,6 +10654,62 @@ You are loved more than this little game could ever hold.</p>
       }, 200);
     }
 
+    function viewerActivityMillis(activity) {
+      const value = activity?.lastSeenAt?.toMillis?.() ?? (activity?.lastSeenAt ? new Date(activity.lastSeenAt).getTime() : 0);
+      return Number.isFinite(value) ? value : 0;
+    }
+
+    async function touchViewerActivity() {
+      if (!user || role !== "viewer" || !db || !fs || viewerActivityWriting) return;
+      if (Date.now() - viewerActivityLastWriteAt < viewerActivityRefreshMs) return;
+      viewerActivityWriting = true;
+      try {
+        await fs.setDoc(fs.doc(db, "viewerActivity", user.uid), { lastSeenAt: fs.serverTimestamp() }, { merge: true });
+        viewerActivityLastWriteAt = Date.now();
+      } catch {
+        // The viewer can keep using the app even if the visit marker cannot be saved.
+      } finally {
+        viewerActivityWriting = false;
+      }
+    }
+
+    function syncViewerActivity() {
+      if (role !== "admin" || !user || !db || !fs) {
+        viewerActivityUnsubscribe?.();
+        viewerActivityUnsubscribe = null;
+        viewerActivity = null;
+        viewerActivityLoaded = false;
+        viewerActivityError = "";
+        renderViewerActivity();
+        if (role === "viewer" && user && db && fs) touchViewerActivity();
+        return;
+      }
+      if (viewerActivityUnsubscribe) {
+        renderViewerActivity();
+        return;
+      }
+      viewerActivity = null;
+      viewerActivityLoaded = false;
+      viewerActivityError = "";
+      viewerActivityUnsubscribe = fs.onSnapshot(
+        fs.query(fs.collection(db, "viewerActivity"), fs.orderBy("lastSeenAt", "desc"), fs.limit(1)),
+        (snapshot) => {
+          viewerActivity = snapshot.docs
+            .map((item) => ({ uid: item.id, ...item.data() }))
+            .sort((a, b) => viewerActivityMillis(b) - viewerActivityMillis(a))[0] || null;
+          viewerActivityLoaded = true;
+          viewerActivityError = "";
+          renderViewerActivity();
+        },
+        () => {
+          viewerActivityLoaded = true;
+          viewerActivityError = copyText("viewerActivityError", "Could not load viewer activity.");
+          renderViewerActivity();
+        }
+      );
+      renderViewerActivity();
+    }
+
     async function resolveRole(uid) {
       const readOptions = navigator.onLine === false ? { source: "cache" } : undefined;
       const admin = await fs.getDoc(fs.doc(db, "admins", uid), readOptions);
@@ -10619,12 +10726,18 @@ You are loved more than this little game could ever hold.</p>
       galleryChatUnsubscribe?.();
       radioUnsubscribe?.();
       radioLibraryUnsubscribe?.();
+      viewerActivityUnsubscribe?.();
       chatUnsubscribe = null;
       cloudUnsubscribe = null;
       picturePopupUnsubscribe = null;
       galleryChatUnsubscribe = null;
       radioUnsubscribe = null;
       radioLibraryUnsubscribe = null;
+      viewerActivityUnsubscribe = null;
+      viewerActivity = null;
+      viewerActivityLoaded = false;
+      viewerActivityError = "";
+      viewerActivityLastWriteAt = 0;
       user = account;
       role = null;
       editMode = false;
@@ -10908,6 +11021,16 @@ You are loved more than this little game could ever hold.</p>
         showAppError("firebaseSetupError", "Firebase setup", error);
       }
     }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") touchViewerActivity();
+    });
+    window.addEventListener("online", () => {
+      if (document.visibilityState === "visible") touchViewerActivity();
+    });
+    window.addEventListener("pageshow", () => {
+      if (document.visibilityState === "visible") touchViewerActivity();
+    });
 
     document.addEventListener("click", (event) => {
       const pressed = event.target.closest(".press-armed");

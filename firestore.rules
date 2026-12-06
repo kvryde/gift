@@ -279,6 +279,21 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    match /viewerActivity/{uid} {
+      allow read: if isAdmin();
+      allow create: if isViewer()
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['lastSeenAt'])
+        && request.resource.data.lastSeenAt is timestamp
+        && request.resource.data.lastSeenAt == request.time;
+      allow update: if isViewer()
+        && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastSeenAt'])
+        && request.resource.data.lastSeenAt is timestamp
+        && request.resource.data.lastSeenAt == request.time;
+      allow delete: if isAdmin();
+    }
+
     match /slimes/{slimeId} {
       allow read: if true;
       allow create: if (isAdmin() || isViewer())
