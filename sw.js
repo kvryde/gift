@@ -1,4 +1,4 @@
-const CACHE_NAME = "birthday-quest-shell-v30";
+const CACHE_NAME = "birthday-quest-shell-v31";
 const BASE_URL = new URL("./", self.location.href);
 const THREE_MODULE_URLS = [
   "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js",
