@@ -736,5 +736,60 @@ service cloud.firestore {
         && resource.data.createdBy == request.auth.uid
       );
     }
+
+    function validBlockWorldBlock(data) {
+      return data.keys().hasOnly(['type', 'x', 'y', 'z', 'w', 'h', 'd', 'rot', 'createdBy', 'updatedAt'])
+        && data.type in ['grass', 'dirt', 'stone', 'brick', 'plank', 'log', 'roof', 'brickRed', 'plaster', 'glass', 'leaves', 'lamp', 'bed', 'table']
+        && data.x is int && data.x >= -32 && data.x <= 32
+        && data.y is int && data.y >= 0 && data.y <= 28
+        && data.z is int && data.z >= -32 && data.z <= 32
+        && data.w is int && data.w >= 1 && data.w <= 8
+        && data.h is int && data.h >= 1 && data.h <= 8
+        && data.d is int && data.d >= 1 && data.d <= 8
+        && data.rot is int && data.rot >= 0 && data.rot <= 3
+        && data.createdBy is string
+        && data.createdBy.size() >= 1
+        && data.createdBy.size() <= 128
+        && data.updatedAt == request.time;
+    }
+
+    match /blockWorldBlocks/{blockId} {
+      allow read: if isAdmin() || isViewer();
+      allow create: if (isAdmin() || isViewer())
+        && validBlockWorldBlock(request.resource.data)
+        && request.resource.data.createdBy == request.auth.uid;
+      allow update: if (isAdmin() || isViewer())
+        && validBlockWorldBlock(request.resource.data);
+      allow delete: if isAdmin() || isViewer();
+    }
+
+    function validBlockWorldPlayer(data) {
+      return data.keys().hasOnly(['key', 'x', 'y', 'z', 'ry', 'moving', 'updatedBy', 'updatedAt'])
+        && data.key in ['girl', 'boy']
+        && data.x is number && data.x >= -40 && data.x <= 40
+        && data.y is number && data.y >= 0 && data.y <= 32
+        && data.z is number && data.z >= -40 && data.z <= 40
+        && data.ry is number && data.ry >= -7 && data.ry <= 7
+        && data.moving is bool
+        && data.updatedBy == request.auth.uid
+        && data.updatedAt == request.time;
+    }
+
+    match /blockWorldPlayers/{playerKey} {
+      allow read: if isAdmin() || isViewer();
+      allow write: if (isAdmin() || isViewer())
+        && validBlockWorldPlayer(request.resource.data)
+        && playerKey == request.resource.data.key;
+    }
+
+    match /blockWorldMeta/starter {
+      allow read: if isAdmin() || isViewer();
+      allow create, update: if (isAdmin() || isViewer())
+        && request.resource.data.keys().hasOnly(['seeded', 'createdAt', 'updatedAt'])
+        && request.resource.data.seeded == true
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if false;
+    }
   }
 }

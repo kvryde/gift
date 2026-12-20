@@ -1,5 +1,9 @@
-const CACHE_NAME = "birthday-quest-shell-v29";
+const CACHE_NAME = "birthday-quest-shell-v30";
 const BASE_URL = new URL("./", self.location.href);
+const THREE_MODULE_URLS = [
+  "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js",
+  "https://unpkg.com/three@0.160.0/build/three.module.min.js",
+];
 const FIREBASE_SDK_URLS = [
   "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js",
   "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js",
@@ -29,7 +33,7 @@ self.addEventListener("install", (event) => {
           "./icon-512.png",
           "./apple-touch-icon.png",
         ].map((path) => new URL(path, BASE_URL).href));
-        await Promise.allSettled([...FIREBASE_SDK_URLS, ...FIREBASE_COMPAT_SDK_URLS].map((url) => cache.add(url)));
+        await Promise.allSettled([...FIREBASE_SDK_URLS, ...FIREBASE_COMPAT_SDK_URLS, ...THREE_MODULE_URLS].map((url) => cache.add(url)));
       })
   );
 });
@@ -332,8 +336,9 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   const firebaseSdk = url.origin === "https://www.gstatic.com"
     && url.pathname.startsWith("/firebasejs/11.6.1/");
+  const threeModule = THREE_MODULE_URLS.includes(request.url);
 
-  if (firebaseSdk) {
+  if (firebaseSdk || threeModule) {
     event.respondWith(
       caches.match(request).then((cached) => cached || fetch(request).then((response) => {
         if (response.ok) caches.open(CACHE_NAME).then((cache) => cache.put(request, response.clone()));

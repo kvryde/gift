@@ -1276,7 +1276,7 @@
     .tab-bar {
       z-index: 20;
       display: grid;
-      grid-template-columns: repeat(11, minmax(0, 1fr));
+      grid-template-columns: repeat(12, minmax(0, 1fr));
       min-width: 0;
       min-height: 66px;
       padding: .45rem clamp(.5rem, 3vw, 2rem) max(.45rem, env(safe-area-inset-bottom));
@@ -2811,6 +2811,217 @@
       body.engine-skin #page-slime .slime-option-grid .option-button svg { width: 28px; height: 22px; }
     }
   </style>
+  <style id="engine-3d">
+    body.engine-skin .game-app { --cam-x: 0; --cam-y: 0; }
+    body.engine-skin .hero-wrap {
+      perspective: 1050px; perspective-origin: 50% 48%; transform-style: preserve-3d;
+      transform: rotateX(calc(var(--cam-y) * -2.4deg)) rotateY(calc(var(--cam-x) * 3.8deg)) scale(1.02);
+      transition: transform .2s ease-out;
+    }
+    body.engine-skin .hero-slime { translate: 0 0 clamp(14px, 2.6vw, 44px); }
+    body.engine-skin .hero-orbit { translate: 0 0 clamp(-32px, -2vw, -14px); }
+    body.engine-skin .hero-orbit.second { translate: 0 0 clamp(-22px, -1.4vw, -10px); }
+    body.engine-skin .spark { translate: 0 0 clamp(30px, 4vw, 66px); }
+    body.engine-skin .game-card.slime-preview-card {
+      perspective: 900px; perspective-origin: 50% 45%; transform-style: preserve-3d;
+      transform: rotateX(calc(var(--cam-y) * -1.7deg)) rotateY(calc(var(--cam-x) * 2.6deg)) scale(1.012);
+      transition: transform .22s ease-out;
+    }
+    body.engine-skin .slime-preview { translate: 0 0 30px; }
+    body.engine-skin .preview-name { translate: 0 0 42px; }
+    body.engine-skin .gift-stage {
+      perspective: 1100px; perspective-origin: 50% 42%; transform-style: preserve-3d;
+      transform: rotateX(calc(var(--cam-y) * -2.4deg)) rotateY(calc(var(--cam-x) * 3.8deg)) scale(1.02);
+      transition: transform .22s ease-out;
+    }
+    body.engine-skin .gift-box { filter: none; transform-style: preserve-3d; }
+    body.engine-skin .gift-base { translate: 0 0 0; box-shadow: inset 0 2px 0 rgba(255, 255, 255, .14), inset 0 -6px 0 rgba(0, 0, 0, .32), 0 30px 42px rgba(0, 0, 0, .55); }
+    body.engine-skin .gift-lid { translate: 0 0 22px; filter: drop-shadow(0 14px 14px rgba(0, 0, 0, .35)); }
+    body.engine-skin .gift-ribbon-v, body.engine-skin .gift-ribbon-h { translate: 0 0 26px; }
+    body.engine-skin .bow { translate: 0 0 32px; }
+    body.engine-skin .unwrap-button { translate: 0 0 38px; }
+    body.engine-skin .wedding-stage {
+      --scene-depth: 1;
+      perspective: 1100px; perspective-origin: 50% 46%; transform-style: preserve-3d;
+      transform: rotateX(calc(var(--cam-y) * -2.1deg)) rotateY(calc(var(--cam-x) * 3.2deg)) scale(1.02);
+      transition: transform .24s ease-out;
+    }
+    body.engine-skin .wedding-sun { translate: 0 0 calc(-105px * var(--scene-depth)); }
+    body.engine-skin .wedding-cloud { translate: 0 0 calc(-66px * var(--scene-depth)); }
+    body.engine-skin .wedding-hill.one { translate: 0 0 calc(-78px * var(--scene-depth)); }
+    body.engine-skin .wedding-hill.two { translate: 0 0 calc(-42px * var(--scene-depth)); }
+    body.engine-skin .wedding-string-lights { translate: 0 0 calc(58px * var(--scene-depth)); }
+    body.engine-skin .wedding-banner { translate: 0 0 calc(62px * var(--scene-depth)); }
+    body.engine-skin .wedding-aisle { translate: 0 0 calc(16px * var(--scene-depth)); }
+    body.engine-skin .wedding-arch { translate: 0 0 calc(40px * var(--scene-depth)); }
+    body.engine-skin .wedding-pews { translate: 0 0 calc(48px * var(--scene-depth)); }
+    body.engine-skin .wedding-cake-table { translate: 0 0 calc(58px * var(--scene-depth)); }
+    body.engine-skin .wedding-rings { translate: 0 0 calc(70px * var(--scene-depth)); }
+    body.engine-skin .wedding-couple { translate: 0 0 calc(74px * var(--scene-depth)); }
+    body.engine-skin .wedding-petals { translate: 0 0 calc(88px * var(--scene-depth)); }
+    body.engine-skin .wedding-stage-label { translate: 0 0 calc(60px * var(--scene-depth)); }
+    body.engine-skin .kitchen-world {
+      --scene-depth: 1;
+      perspective: 1000px; perspective-origin: 50% 46%; transform-style: preserve-3d;
+      transform: rotateX(calc(var(--cam-y) * -1.3deg)) rotateY(calc(var(--cam-x) * 2.2deg)) scale(1.015);
+      transition: transform .24s ease-out;
+    }
+    body.engine-skin .kitchen-window { translate: 0 0 calc(-120px * var(--scene-depth)); }
+    body.engine-skin .kitchen-shelf { translate: 0 0 calc(-70px * var(--scene-depth)); }
+    body.engine-skin .kitchen-world .scene-heading { translate: 0 0 calc(36px * var(--scene-depth)); }
+    body.engine-skin .kitchen-counter { translate: 0 0 calc(26px * var(--scene-depth)); }
+    body.engine-skin .kitchen-station { translate: 0 0 calc(56px * var(--scene-depth)); }
+    body.engine-skin .kitchen-recipe-hint { translate: 0 0 calc(48px * var(--scene-depth)); }
+    body.engine-skin .cafe-world { --scene-depth: 1; perspective: 1000px; perspective-origin: 50% 46%; }
+    body.engine-skin .cafe-window { translate: 0 0 calc(-110px * var(--scene-depth)); }
+    body.engine-skin .cafe-sign { translate: 0 0 calc(44px * var(--scene-depth)); }
+    body.engine-skin .cafe-counter { translate: 0 0 calc(20px * var(--scene-depth)); }
+    body.engine-skin .espresso-machine { translate: 0 0 calc(44px * var(--scene-depth)); }
+    body.engine-skin .coffee-cup { translate: 0 0 calc(56px * var(--scene-depth)); }
+    body.engine-skin .cafe-table { translate: 0 0 calc(26px * var(--scene-depth)); }
+    body.engine-skin .cafe-chair { translate: 0 0 calc(34px * var(--scene-depth)); }
+    body.engine-skin .cafe-cats { translate: 0 0 calc(28px * var(--scene-depth)); }
+    body.engine-skin .cafe-world .scene-heading { translate: 0 0 calc(34px * var(--scene-depth)); }
+    body.engine-skin .picnic-scene { perspective: 1200px; perspective-origin: 50% 42%; }
+    body.engine-skin .picnic-landscape { translate: 0 0 -18px; }
+    body.engine-skin .picnic-cloud { translate: calc(var(--cam-x) * 12px) calc(var(--cam-y) * 7px) 48px; }
+    body.engine-skin .habitat-scene { perspective: 1200px; }
+    body.engine-skin .habitat-sun { translate: 0 0 -96px; }
+    body.engine-skin .habitat-hill.one { translate: 0 0 -68px; }
+    body.engine-skin .habitat-hill.two { translate: 0 0 -34px; }
+    body.engine-skin .house-stage { perspective: 1100px; }
+    body.engine-skin .house-cloud { translate: 0 0 -70px; }
+    body.engine-skin .house-tree { translate: 0 0 -34px; }
+    body.engine-skin .house-path { translate: 0 0 -8px; }
+    @media (orientation: landscape) and (max-height: 520px) {
+      body.engine-skin .wedding-stage, body.engine-skin .kitchen-world, body.engine-skin .cafe-world { --scene-depth: .58; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      body.engine-skin .hero-wrap, body.engine-skin .game-card.slime-preview-card, body.engine-skin .gift-stage,
+      body.engine-skin .wedding-stage, body.engine-skin .kitchen-world { transform: none; transition: none; }
+    }
+  </style>
+  <style id="block-builder">
+    body.engine-skin.blocks-view .world-character-layer, body.engine-skin.blocks-view .world-slime-layer { display: none; }
+    body.engine-skin #page-blocks.block-page { position: relative; padding: 0; overflow: hidden; background: #080d12; }
+    body.engine-skin .block-page > .custom-text-stack { display: none; }
+    body.engine-skin .block-world { position: absolute; inset: 0; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; background: #0d1723; }
+    body.engine-skin #block-canvas { position: absolute; inset: 0; z-index: 1; display: block; width: 100%; height: 100%; touch-action: none; cursor: crosshair; outline: none; }
+    body.engine-skin .block-world[data-bh-tool="select"] #block-canvas { cursor: pointer; }
+    body.engine-skin .bh-labels { position: absolute; inset: 0; z-index: 3; overflow: hidden; pointer-events: none; }
+    body.engine-skin .bh-tag { position: absolute; left: 0; top: 0; display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; border: 1px solid rgba(255, 255, 255, .16); border-radius: 2px; background: rgba(8, 12, 14, .74); color: var(--ink); font-family: "Barlow Condensed", "Barlow", sans-serif; font-size: .58rem; font-weight: 600; letter-spacing: .09em; line-height: 1.1; text-transform: uppercase; white-space: nowrap; transform: translate(-50%, -100%); will-change: transform; }
+    body.engine-skin .bh-tag::after { position: absolute; left: 50%; bottom: -4px; width: 6px; height: 6px; border-right: 1px solid rgba(255, 255, 255, .16); border-bottom: 1px solid rgba(255, 255, 255, .16); background: rgba(8, 12, 14, .74); content: ""; transform: translateX(-50%) rotate(45deg); }
+    body.engine-skin .bh-tag i { display: inline-block; flex: 0 0 auto; width: 6px; height: 6px; border-radius: 50%; background: #7a8376; }
+    body.engine-skin .bh-tag.online i { background: #8fd987; box-shadow: 0 0 7px rgba(143, 217, 135, .9); }
+    body.engine-skin .bh-tag.girl { border-color: rgba(226, 135, 125, .52); }
+    body.engine-skin .bh-tag.boy { border-color: rgba(142, 195, 201, .52); }
+    body.engine-skin .bh-tag.you::before { color: var(--gold); font-size: .42rem; letter-spacing: .1em; content: "YOU"; }
+    body.engine-skin .bh-top { position: absolute; top: 8px; right: 8px; left: 8px; z-index: 6; display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; pointer-events: none; }
+    body.engine-skin .bh-brand { display: flex; min-width: 0; flex-direction: column; gap: 2px; padding: 6px 10px 6px 11px; border-left: 2px solid var(--gold); background: linear-gradient(90deg, rgba(7, 11, 14, .88), rgba(7, 11, 14, .42)); box-shadow: 0 8px 24px rgba(0, 0, 0, .28); pointer-events: auto; }
+    body.engine-skin .bh-kicker { color: var(--gold); font-family: "Barlow Condensed", "Barlow", sans-serif; font-size: .5rem; letter-spacing: .2em; line-height: 1; text-transform: uppercase; }
+    body.engine-skin .bh-brand strong { color: var(--ink); font-family: "Barlow Condensed", "Barlow", sans-serif; font-size: .98rem; font-weight: 700; letter-spacing: .07em; line-height: 1.05; text-transform: uppercase; }
+    body.engine-skin .bh-presence { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 9px; margin-top: 2px; font-family: "Barlow Condensed", "Barlow", sans-serif; font-size: .56rem; letter-spacing: .08em; text-transform: uppercase; }
+    body.engine-skin .bh-person { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); }
+    body.engine-skin .bh-person b { color: var(--ink); font-weight: 600; }
+    body.engine-skin .bh-person i { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #6f786c; box-shadow: 0 0 0 2px rgba(255, 255, 255, .05); }
+    body.engine-skin .bh-person i.online { background: #8fd987; box-shadow: 0 0 7px rgba(143, 217, 135, .85); }
+    body.engine-skin .bh-person.you b::after { margin-left: 3px; color: var(--gold); font-size: .46rem; letter-spacing: .1em; content: "· YOU"; }
+    body.engine-skin .bh-top-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; pointer-events: auto; }
+    body.engine-skin .bh-chip { min-height: 30px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 2px; background: linear-gradient(180deg, rgba(22, 29, 34, .92), rgba(9, 13, 16, .94)); color: var(--ink); font-family: "Barlow Condensed", "Barlow", sans-serif; font-size: .64rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; box-shadow: 0 4px 14px rgba(0, 0, 0, .35); transition: border-color .15s, color .15s, transform .15s; }
+    body.engine-skin .bh-chip:hover { border-color: var(--gold); color: var(--gold); }
+    body.engine-skin .bh-chip:active { transform: translateY(1px); }
+    body.engine-skin .bh-chip[hidden] { display: none; }
+    body.engine-skin .bh-chip.danger { color: #ff9d8e; }
+    body.engine-skin .bh-chip.confirm { border-color: #ff9d8e; background: #7a2d26; color: #fff1e6; }
+    body.engine-skin .bh-tools { position: absolute; top: 50%; left: 10px; z-index: 6; display: flex; flex-direction: column; gap: 5px; padding: 5px; border: 1px solid var(--line); border-radius: 3px; background: rgba(8, 12, 15, .84); box-shadow: 0 10px 26px rgba(0, 0, 0, .35); transform: translateY(-50%); }
+    body.engine-skin .bh-tool { display: flex; width: 52px; min-height: 44px; align-items: center; justify-content: center; flex-direction: column; gap: 2px; padding: 4px 3px; border: 1px solid transparent; border-radius: 2px; background: transparent; color: var(--muted); font-family: "Barlow Condensed", "Barlow", sans-serif; font-size: .54rem; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
+    body.engine-skin .bh-tool svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
+    body.engine-skin .bh-tool:hover { background: rgba(255, 255, 255, .05); color: var(--ink); }
+    body.engine-skin .bh-tool.active { border-color: color-mix(in srgb, var(--gold) 55%, transparent); background: linear-gradient(180deg, rgba(242, 200, 121, .16), rgba(242, 200, 121, .04)); color: var(--gold); box-shadow: inset 0 0 12px rgba(242, 200, 121, .08); }
+    body.engine-skin .bh-palette { position: absolute; bottom: 8px; left: 50%; z-index: 7; display: flex; max-width: calc(100% - 20px); align-items: stretch; gap: 4px; padding: 5px; overflow-x: auto; overflow-y: hidden; border: 1px solid var(--line); border-radius: 3px; background: linear-gradient(180deg, rgba(14, 19, 22, .92), rgba(7, 10, 12, .95)); box-shadow: 0 10px 30px rgba(0, 0, 0, .45); scrollbar-color: rgba(255, 255, 255, .2) transparent; scrollbar-width: thin; touch-action: pan-x; transform: translateX(-50%); }
+    body.engine-skin .bh-block-btn { display: flex; flex: 0 0 auto; width: 50px; min-height: 50px; align-items: center; justify-content: flex-start; flex-direction: column; gap: 3px; padding: 4px 3px 3px; border: 1px solid transparent; border-radius: 2px; background: transparent; color: var(--muted); font-family: "Barlow Condensed", "Barlow", sans-serif; font-size: .48rem; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; transition: transform .12s, border-color .12s, color .12s, background .12s; }
+    body.engine-skin .bh-block-btn:hover { color: var(--ink); transform: translateY(-2px); }
+    body.engine-skin .bh-block-btn.active { border-color: color-mix(in srgb, var(--gold) 55%, transparent); background: rgba(242, 200, 121, .08); color: var(--gold); }
+    body.engine-skin .bh-swatch { display: block; width: 28px; height: 28px; border: 1px solid rgba(255, 255, 255, .18); border-radius: 2px; background-color: #202a30; background-position: center; background-repeat: no-repeat; background-size: cover; box-shadow: 0 3px 6px rgba(0, 0, 0, .4); image-rendering: pixelated; }
+    body.engine-skin .bh-inspector { position: absolute; top: 62px; right: 10px; z-index: 8; display: flex; width: 198px; flex-direction: column; gap: 6px; padding: 8px; border: 1px solid color-mix(in srgb, var(--gold) 36%, var(--line)); border-radius: 3px; background: linear-gradient(180deg, rgba(16, 21, 24, .95), rgba(8, 11, 13, .96)); color: var(--ink); box-shadow: 0 14px 36px rgba(0, 0, 0, .5); }
+    body.engine-skin .bh-inspector[hidden] { display: none; }
+    body.engine-skin .bh-insp-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    body.engine-skin .bh-insp-head strong { overflow: hidden; flex: 1 1 auto; color: var(--gold); font-family: "Barlow Condensed", "Barlow", sans-serif; font-size: .72rem; letter-spacing: .1em; text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; }
+    body.engine-skin .bh-insp-close { display: grid; width: 20px; height: 20px; flex: 0 0 auto; padding: 0; place-items: center; border: 1px solid var(--line); border-radius: 2px; background: transparent; color: var(--muted); font-size: .8rem; line-height: 1; cursor: pointer; }
+    body.engine-skin .bh-insp-close:hover { border-color: var(--gold); color: var(--gold); }
+    body.engine-skin .bh-dims { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+    body.engine-skin .bh-dim { display: flex; min-width: 0; flex-direction: column; gap: 2px; }
+    body.engine-skin .bh-dim > span { color: var(--muted); font-family: "Barlow Condensed", "Barlow", sans-serif; font-size: .48rem; letter-spacing: .12em; text-align: center; text-transform: uppercase; }
+    body.engine-skin .bh-dim-row { display: flex; height: 24px; align-items: stretch; }
+    body.engine-skin .bh-step { display: grid; flex: 0 0 20px; padding: 0; place-items: center; border: 1px solid var(--line); background: rgba(255, 255, 255, .04); color: var(--ink); font-family: "Barlow", sans-serif; font-size: .78rem; line-height: 1; cursor: pointer; }
+    body.engine-skin .bh-step:first-child { border-radius: 2px 0 0 2px; }
+    body.engine-skin .bh-step:last-child { border-radius: 0 2px 2px 0; }
+    body.engine-skin .bh-step:hover { border-color: var(--gold); color: var(--gold); }
+    body.engine-skin .bh-dim-val { display: grid; min-width: 0; flex: 1 1 auto; place-items: center; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: rgba(0, 0, 0, .3); color: var(--ink); font-family: "Barlow Condensed", "Barlow", sans-serif; font-size: .7rem; font-weight: 700; }
+    body.engine-skin .bh-insp-actions { display: flex; gap: 4px; }
+    body.engine-skin .bh-action { display: flex; height: 26px; min-width: 0; flex: 1 1 0; align-items: center; justify-content: center; padding: 0 4px; border: 1px solid var(--line); border-radius: 2px; background: rgba(255, 255, 255, .04); color: var(--ink); font-family: "Barlow Condensed", "Barlow", sans-serif; font-size: .52rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; white-space: nowrap; cursor: pointer; }
+    body.engine-skin .bh-action:hover { border-color: var(--gold); color: var(--gold); }
+    body.engine-skin .bh-action.danger:hover { border-color: #ff9d8e; color: #ff9d8e; }
+    body.engine-skin .bh-status { position: absolute; top: 56px; left: 50%; z-index: 9; max-width: min(460px, 56%); padding: 6px 12px; border: 1px solid var(--line); border-radius: 2px; background: rgba(6, 9, 11, .88); color: var(--ink); font-family: "Barlow Condensed", "Barlow", sans-serif; font-size: .62rem; letter-spacing: .07em; text-align: center; opacity: 0; pointer-events: none; transform: translate(-50%, -8px); transition: opacity .25s, transform .25s; }
+    body.engine-skin .bh-status.show { opacity: 1; transform: translate(-50%, 0); }
+    body.engine-skin .bh-stick { position: absolute; left: 16px; bottom: 74px; z-index: 9; display: none; width: 88px; height: 88px; border: 1px solid rgba(255, 255, 255, .22); border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, .08), rgba(0, 0, 0, .3)); touch-action: none; }
+    body.engine-skin.bh-touch .bh-stick { display: block; }
+    body.engine-skin .bh-stick i { position: absolute; top: 50%; left: 50%; display: block; width: 38px; height: 38px; margin: -19px 0 0 -19px; border: 1px solid rgba(255, 255, 255, .38); border-radius: 50%; background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, .38), rgba(160, 190, 200, .16)); box-shadow: 0 4px 12px rgba(0, 0, 0, .4); pointer-events: none; }
+    body.engine-skin .bh-jump { position: absolute; right: 16px; bottom: 80px; z-index: 9; display: none; width: 56px; height: 56px; place-items: center; border: 1px solid color-mix(in srgb, var(--gold) 58%, transparent); border-radius: 50%; background: radial-gradient(circle at 35% 30%, rgba(242, 200, 121, .34), rgba(20, 16, 10, .78)); color: var(--ink); font-family: "Barlow Condensed", "Barlow", sans-serif; font-size: .58rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; box-shadow: 0 6px 18px rgba(0, 0, 0, .45); cursor: pointer; touch-action: none; }
+    body.engine-skin.bh-touch .bh-jump { display: grid; }
+    body.engine-skin .bh-jump:active { transform: scale(.94); }
+    body.engine-skin .bh-loading { position: absolute; inset: 0; z-index: 12; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 10px; background: radial-gradient(ellipse at 50% 60%, rgba(16, 28, 38, .58), rgba(5, 8, 12, .94)); color: var(--ink); font-family: "Barlow Condensed", "Barlow", sans-serif; font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; transition: opacity .35s ease; }
+    body.engine-skin .bh-loading.hide { opacity: 0; pointer-events: none; }
+    body.engine-skin .bh-spinner { width: 34px; height: 34px; border: 2px solid rgba(255, 255, 255, .16); border-top-color: var(--gold); border-radius: 50%; animation: bhSpin .8s linear infinite; }
+    @keyframes bhSpin { to { transform: rotate(360deg); } }
+    @media (orientation: landscape) and (max-height: 360px) {
+      body.engine-skin .bh-top { top: 5px; right: 6px; left: 6px; gap: 5px; }
+      body.engine-skin .bh-brand { gap: 1px; padding: 4px 8px; }
+      body.engine-skin .bh-kicker { display: none; }
+      body.engine-skin .bh-brand strong { font-size: .74rem; }
+      body.engine-skin .bh-presence { gap: 1px 6px; margin-top: 0; font-size: .48rem; }
+      body.engine-skin .bh-chip { min-height: 26px; padding: 3px 7px; font-size: .54rem; }
+      body.engine-skin .bh-top-actions { gap: 4px; }
+      body.engine-skin.bh-touch .bh-tools { top: 38px; left: 6px; flex-direction: row; gap: 3px; padding: 3px; transform: none; }
+      body.engine-skin.bh-touch .bh-tool { width: auto; min-height: 26px; flex-direction: row; gap: 3px; padding: 2px 6px; font-size: .46rem; }
+      body.engine-skin.bh-touch .bh-tool svg { width: 12px; height: 12px; }
+      body.engine-skin .bh-palette { bottom: 3px; gap: 2px; padding: 3px; }
+      body.engine-skin .bh-block-btn { width: 42px; min-height: 40px; gap: 2px; padding: 2px; font-size: .42rem; }
+      body.engine-skin .bh-swatch { width: 20px; height: 20px; }
+      body.engine-skin.bh-touch .bh-stick { bottom: 54px; left: 10px; width: 72px; height: 72px; }
+      body.engine-skin .bh-stick i { width: 32px; height: 32px; margin: -16px 0 0 -16px; }
+      body.engine-skin.bh-touch .bh-jump { right: 12px; bottom: 56px; width: 46px; height: 46px; font-size: .5rem; }
+      body.engine-skin .bh-inspector { top: 38px; right: 6px; width: 176px; gap: 4px; padding: 5px; }
+      body.engine-skin .bh-insp-head strong { font-size: .62rem; }
+      body.engine-skin .bh-insp-close { width: 16px; height: 16px; font-size: .66rem; }
+      body.engine-skin .bh-dim { gap: 1px; }
+      body.engine-skin .bh-dim > span { font-size: .4rem; }
+      body.engine-skin .bh-dim-row { height: 20px; }
+      body.engine-skin .bh-step { flex-basis: 18px; font-size: .68rem; }
+      body.engine-skin .bh-dim-val { font-size: .6rem; }
+      body.engine-skin .bh-action { height: 22px; font-size: .46rem; }
+      body.engine-skin .bh-status { top: 38px; max-width: 42%; padding: 4px 8px; font-size: .5rem; }
+    }
+    @media (max-height: 460px) {
+      body.engine-skin.bh-touch .bh-tools { top: 64px; left: 8px; flex-direction: row; gap: 4px; padding: 4px; transform: none; }
+      body.engine-skin.bh-touch .bh-tool { width: auto; min-height: 32px; flex-direction: row; gap: 4px; padding: 4px 8px; font-size: .52rem; }
+      body.engine-skin.bh-touch .bh-tool svg { width: 14px; height: 14px; }
+      body.engine-skin.bh-touch .bh-inspector { top: 66px; right: 8px; width: 184px; }
+      body.engine-skin.bh-touch .bh-stick { bottom: 92px; left: 12px; width: 76px; height: 76px; }
+      body.engine-skin.bh-touch .bh-jump { right: 12px; bottom: 94px; width: 50px; height: 50px; font-size: .52rem; }
+    }
+    @media (orientation: landscape) and (max-height: 360px) {
+      body.engine-skin.bh-touch .bh-tools { top: 38px; left: 6px; gap: 3px; padding: 3px; }
+      body.engine-skin.bh-touch .bh-tool { min-height: 26px; padding: 2px 6px; font-size: .46rem; }
+      body.engine-skin.bh-touch .bh-tool svg { width: 12px; height: 12px; }
+      body.engine-skin.bh-touch .bh-inspector { top: 38px; right: 6px; width: 176px; }
+      body.engine-skin.bh-touch .bh-stick { bottom: 54px; left: 10px; width: 72px; height: 72px; }
+      body.engine-skin.bh-touch .bh-jump { right: 12px; bottom: 56px; width: 46px; height: 46px; font-size: .5rem; }
+      body.engine-skin .bh-palette { max-width: calc(100% - 8px); gap: 1px; padding: 2px 3px; }
+      body.engine-skin .bh-block-btn { width: 35px; min-height: 38px; gap: 1px; padding: 2px 1px; font-size: .4rem; letter-spacing: .02em; line-height: 1.05; }
+      body.engine-skin .bh-swatch { width: 20px; height: 20px; }
+    }
+  </style>
 </head>
 <body class="engine-skin">
   <svg class="sprite" aria-hidden="true">
@@ -2837,6 +3048,7 @@
     <symbol id="i-deploy" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></symbol>
     <symbol id="i-radio" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 9h18M7 13h4M7 16h7"/><circle cx="17" cy="15" r="2"/><path d="m6 5 3-3 4 3"/></symbol>
     <symbol id="i-mountain" viewBox="0 0 24 24"><path d="m2 20 7-13 4 7 3-5 6 11H2Z"/><path d="m7 11 2 2 2-2M14 12l2 2 2-2"/></symbol>
+    <symbol id="i-blocks" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Z"/><path d="m3 7 9 5 9-5M12 12v10"/></symbol>
     <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1-3.7 1.8 1.8 0 0 1 .9-3.3H18a3 3 0 0 0 3-3A9 9 0 0 0 12 3Z"/><circle cx="7.5" cy="10" r="1"/><circle cx="10" cy="6.5" r="1"/><circle cx="15" cy="6.5" r="1"/><circle cx="18" cy="10" r="1"/></symbol>
     <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M6 18a4 4 0 0 1-.5-8A6.5 6.5 0 0 1 18 9a4.5 4.5 0 0 1 .5 9H6Z"/><path d="M8 14h8M10 11h4"/></symbol>
   </svg>
@@ -3333,6 +3545,51 @@ You are loved more than this little game could ever hold.</p>
         </div>
       </section>
 
+      <section class="app-page block-page" id="page-blocks" data-page="blocks" aria-label="Block Haven 3D builder" data-copy-aria="blockPageAria">
+        <div class="block-world" id="block-world" data-bh-tool="build">
+          <canvas id="block-canvas" aria-label="3D block building world" data-copy-aria="blockCanvasAria"></canvas>
+          <div class="bh-labels" id="bh-labels" aria-hidden="true"></div>
+          <div class="bh-top">
+            <div class="bh-brand">
+              <span class="bh-kicker" data-field="blockKicker">3D block world</span>
+              <strong data-field="blockWorldTitle">Block Haven</strong>
+              <span class="bh-presence" id="bh-presence">
+                <span class="bh-person" data-bh-person="boy"><i></i><b data-bh-player-name="boy">Zyrell</b></span>
+                <span class="bh-person" data-bh-person="girl"><i></i><b data-bh-player-name="girl">Shane</b></span>
+              </span>
+            </div>
+            <div class="bh-top-actions">
+              <button class="bh-chip" type="button" data-bh-ui="cabin" data-field="blockActionCabin">Cabin kit</button>
+              <button class="bh-chip" type="button" data-bh-ui="center" data-field="blockActionCenter">Center view</button>
+              <button class="bh-chip danger" type="button" data-bh-ui="reset" id="bh-reset" data-field="blockActionReset" hidden>Reset world</button>
+            </div>
+          </div>
+          <div class="bh-tools" role="toolbar" aria-label="Builder tools" data-copy-aria="blockToolsAria">
+            <button class="bh-tool active" type="button" data-bh-tool="build" aria-pressed="true" title="Build blocks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg><span data-field="blockToolBuild">Build</span></button>
+            <button class="bh-tool" type="button" data-bh-tool="break" aria-pressed="false" title="Break blocks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 20 9-9M8 4c4-1 9 1 12 5M8 4l4 4M15 10l4 4"/></svg><span data-field="blockToolBreak">Break</span></button>
+            <button class="bh-tool" type="button" data-bh-tool="select" aria-pressed="false" title="Select and resize blocks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 3 14 8-6 2-2 6Z"/></svg><span data-field="blockToolSelect">Select</span></button>
+          </div>
+          <div class="bh-palette" id="bh-palette" role="toolbar" aria-label="Block palette" data-copy-aria="blockPaletteAria"></div>
+          <aside class="bh-inspector" id="bh-inspector" hidden aria-label="Selected block" data-copy-aria="blockInspectorAria">
+            <div class="bh-insp-head"><strong id="bh-insp-name">Block</strong><button class="bh-insp-close" type="button" data-bh-insp="close" aria-label="Close block editor" data-copy-aria="blockInspectorClose">×</button></div>
+            <div class="bh-dims">
+              <div class="bh-dim"><span data-field="blockDimW">W</span><div class="bh-dim-row"><button class="bh-step" type="button" data-bh-dim="w" data-bh-delta="-1" aria-label="Make narrower">−</button><b class="bh-dim-val" id="bh-dim-w">1</b><button class="bh-step" type="button" data-bh-dim="w" data-bh-delta="1" aria-label="Make wider">+</button></div></div>
+              <div class="bh-dim"><span data-field="blockDimH">H</span><div class="bh-dim-row"><button class="bh-step" type="button" data-bh-dim="h" data-bh-delta="-1" aria-label="Make shorter">−</button><b class="bh-dim-val" id="bh-dim-h">1</b><button class="bh-step" type="button" data-bh-dim="h" data-bh-delta="1" aria-label="Make taller">+</button></div></div>
+              <div class="bh-dim"><span data-field="blockDimD">D</span><div class="bh-dim-row"><button class="bh-step" type="button" data-bh-dim="d" data-bh-delta="-1" aria-label="Make shallower">−</button><b class="bh-dim-val" id="bh-dim-d">1</b><button class="bh-step" type="button" data-bh-dim="d" data-bh-delta="1" aria-label="Make deeper">+</button></div></div>
+            </div>
+            <div class="bh-insp-actions">
+              <button class="bh-action" type="button" data-bh-insp="rotate" data-field="blockActionRotate">Rotate</button>
+              <button class="bh-action" type="button" data-bh-insp="duplicate" data-field="blockActionDuplicate">Copy</button>
+              <button class="bh-action danger" type="button" data-bh-insp="delete" data-field="blockActionDelete">Delete</button>
+            </div>
+          </aside>
+          <div class="bh-status" id="bh-status" role="status" aria-live="polite"></div>
+          <div class="bh-stick" id="bh-stick" aria-hidden="true"><i id="bh-stick-knob"></i></div>
+          <button class="bh-jump" type="button" id="bh-jump" data-field="blockJump">Jump</button>
+          <div class="bh-loading" id="bh-loading"><span class="bh-spinner" aria-hidden="true"></span><span id="bh-loading-text" data-field="blockLoading">Shaping the world...</span><button class="bh-chip" type="button" id="bh-retry" hidden data-field="blockRetry">Try again</button></div>
+        </div>
+      </section>
+
       <div class="world-character-layer" id="world-characters" aria-label="Shane and Zyrell exploring the game" data-copy-aria="worldCharactersAria"></div>
       <div class="world-slime-layer" id="world-slimes" aria-label="Slimes deployed in the world" data-copy-aria="worldSlimesAria"></div>
     </main>
@@ -3348,6 +3605,7 @@ You are loved more than this little game could ever hold.</p>
       <button class="tab-button" type="button" data-page-link="kitchen" aria-selected="false"><svg class="icon"><use href="#i-kitchen"></use></svg><span data-field="navKitchen">Kitchen</span></button>
       <button class="tab-button" type="button" data-page-link="cafe" aria-selected="false"><svg class="icon"><use href="#i-cafe"></use></svg><span data-field="navCafe">Cat café</span></button>
       <button class="tab-button" type="button" data-page-link="picnic" aria-selected="false"><svg class="icon"><use href="#i-mountain"></use></svg><span data-field="navPicnic">Picnic</span></button>
+      <button class="tab-button" type="button" data-page-link="blocks" aria-selected="false"><svg class="icon"><use href="#i-blocks"></use></svg><span data-field="navBlocks">Blocks</span></button>
       <button class="tab-button chat-tab" type="button" id="chat-nav-button" aria-controls="chat-panel" aria-expanded="false"><svg class="icon" shape-rendering="crispEdges"><use href="#i-chat"></use></svg><span data-field="hudChat">Chat</span><span class="unread-badge" id="chat-nav-badge" hidden>0</span></button>
     </nav>
   </div>
@@ -3440,12 +3698,12 @@ You are loved more than this little game could ever hold.</p>
       <div class="modal-header"><h2 id="text-modal-title" data-field="textModalTitle">Manage all text</h2><button class="modal-close" type="button" data-close="text-modal" aria-label="Close text manager" data-copy-aria="textCloseAria">×</button></div>
       <div class="modal-body">
         <p class="modal-note" data-field="textManagerNote">Edit or clear every built-in label. Clear removes the visible copy; Reset restores its original wording. Press Save all text to publish your changes.</p>
-        <label><span class="control-label" data-field="textShowPage">Show page</span><select class="select-input" id="text-page-filter"><option value="all" data-field="textFilterAll">All text</option><option value="app" data-field="pageAppLabel">App & navigation</option><option value="chat" data-field="pageChatLabel">Chat</option><option value="home" data-field="pageHomeLabel">Home</option><option value="slime" data-field="pageSlimeLabel">Slime lab</option><option value="gift" data-field="pageGiftLabel">Present</option><option value="wedding" data-field="pageWeddingLabel">Wedding</option><option value="gallery" data-field="pageGalleryLabel">Gallery</option><option value="bunnyBlue" data-field="pageBlueLabel">Blue cage</option><option value="garden" data-field="pageGardenLabel">Garden</option><option value="house" data-field="pageHouseLabel">House</option><option value="kitchen" data-field="pageKitchenLabel">Kitchen</option><option value="cafe" data-field="pageCafeLabel">Cat café</option><option value="picnic" data-field="pagePicnicLabel">Mountain picnic</option></select></label>
+        <label><span class="control-label" data-field="textShowPage">Show page</span><select class="select-input" id="text-page-filter"><option value="all" data-field="textFilterAll">All text</option><option value="app" data-field="pageAppLabel">App & navigation</option><option value="chat" data-field="pageChatLabel">Chat</option><option value="home" data-field="pageHomeLabel">Home</option><option value="slime" data-field="pageSlimeLabel">Slime lab</option><option value="gift" data-field="pageGiftLabel">Present</option><option value="wedding" data-field="pageWeddingLabel">Wedding</option><option value="gallery" data-field="pageGalleryLabel">Gallery</option><option value="bunnyBlue" data-field="pageBlueLabel">Blue cage</option><option value="garden" data-field="pageGardenLabel">Garden</option><option value="house" data-field="pageHouseLabel">House</option><option value="kitchen" data-field="pageKitchenLabel">Kitchen</option><option value="cafe" data-field="pageCafeLabel">Cat café</option><option value="picnic" data-field="pagePicnicLabel">Mountain picnic</option><option value="blocks" data-field="pageBlocksLabel">Block world</option></select></label>
         <div class="text-field-list" id="text-fields"></div>
         <section class="custom-text-editor">
           <h3 data-field="textCustomTitle">Add or edit custom text</h3>
           <div class="custom-text-form">
-            <label><span class="control-label" data-field="textPageLabel">Page</span><select class="select-input" id="custom-text-page"><option value="home" data-field="pageHomeLabel">Home</option><option value="slime" data-field="pageSlimeLabel">Slime lab</option><option value="gift" data-field="pageGiftLabel">Present</option><option value="wedding" data-field="pageWeddingLabel">Wedding</option><option value="gallery" data-field="pageGalleryLabel">Gallery</option><option value="bunnyBlue" data-field="pageBlueLabel">Blue cage</option><option value="garden" data-field="pageGardenLabel">Garden</option><option value="house" data-field="pageHouseLabel">House</option><option value="kitchen" data-field="pageKitchenLabel">Kitchen</option><option value="cafe" data-field="pageCafeLabel">Cat café</option><option value="picnic" data-field="pagePicnicLabel">Mountain picnic</option></select></label>
+            <label><span class="control-label" data-field="textPageLabel">Page</span><select class="select-input" id="custom-text-page"><option value="home" data-field="pageHomeLabel">Home</option><option value="slime" data-field="pageSlimeLabel">Slime lab</option><option value="gift" data-field="pageGiftLabel">Present</option><option value="wedding" data-field="pageWeddingLabel">Wedding</option><option value="gallery" data-field="pageGalleryLabel">Gallery</option><option value="bunnyBlue" data-field="pageBlueLabel">Blue cage</option><option value="garden" data-field="pageGardenLabel">Garden</option><option value="house" data-field="pageHouseLabel">House</option><option value="kitchen" data-field="pageKitchenLabel">Kitchen</option><option value="cafe" data-field="pageCafeLabel">Cat café</option><option value="picnic" data-field="pagePicnicLabel">Mountain picnic</option><option value="blocks" data-field="pageBlocksLabel">Block world</option></select></label>
             <label><span class="control-label" data-field="textCustomText">Text</span><textarea id="custom-text-input" maxlength="2000" placeholder="Write a new note, caption, or extra message..." data-copy-placeholder="textCustomPlaceholder"></textarea></label>
             <button class="button button-mint" type="button" id="add-custom-text">Add text block</button>
           </div>
@@ -3560,12 +3818,12 @@ You are loved more than this little game could ever hold.</p>
       appId: "1:385782930980:web:8515fac32ce4c28a42c2b1",
     };
 
-    const pages = ["home", "slime", "gift", "wedding", "gallery", "bunnyBlue", "garden", "house", "kitchen", "cafe", "picnic"];
+    const pages = ["home", "slime", "gift", "wedding", "gallery", "bunnyBlue", "garden", "house", "kitchen", "cafe", "picnic", "blocks"];
     const naturePages = ["bunnyBlue", "garden", "picnic"];
     const pageTitleKeys = {
       home: "pageTitleHome", slime: "pageTitleSlime", gift: "pageTitleGift", wedding: "pageTitleWedding",
       gallery: "pageTitleGallery", bunnyBlue: "pageTitleBunnyBlue", garden: "pageTitleGarden", house: "pageTitleHouse",
-      kitchen: "pageTitleKitchen", cafe: "pageTitleCafe", picnic: "pageTitlePicnic",
+      kitchen: "pageTitleKitchen", cafe: "pageTitleCafe", picnic: "pageTitlePicnic", blocks: "pageTitleBlocks",
     };
     const themes = {
       forest: {
@@ -3784,6 +4042,7 @@ You are loved more than this little game could ever hold.</p>
       navKitchen: "Kitchen",
       navCafe: "Cat café",
       navPicnic: "Picnic",
+      navBlocks: "Blocks",
       hudTheme: "Theme",
       themeModalTitle: "Choose a color theme",
       themeModalNote: "Each palette keeps the game readable and changes the menus, panels, sky, and mountain together.",
@@ -4089,9 +4348,56 @@ You are loved more than this little game could ever hold.</p>
       pageTitleKitchen: "The Birthday Kitchen",
       pageTitleCafe: "Purr & Pour Cat Cafe",
       pageTitlePicnic: "Mountain Picnic",
+      pageTitleBlocks: "Block Haven 3D",
       pageKitchenLabel: "Kitchen",
       pageCafeLabel: "Cat Cafe",
       pagePicnicLabel: "Mountain picnic",
+      pageBlocksLabel: "Block world",
+      blockPageAria: "Block Haven 3D builder",
+      blockCanvasAria: "3D block building world",
+      blockToolsAria: "Builder tools",
+      blockPaletteAria: "Block palette",
+      blockInspectorAria: "Selected block",
+      blockInspectorClose: "Close block editor",
+      blockKicker: "3D block world",
+      blockWorldTitle: "Block Haven",
+      blockActionCabin: "Cabin kit",
+      blockActionCenter: "Center view",
+      blockActionReset: "Reset world",
+      blockActionResetConfirm: "Tap again to reset",
+      blockActionRotate: "Rotate",
+      blockActionDuplicate: "Copy",
+      blockActionDelete: "Delete",
+      blockToolBuild: "Build",
+      blockToolBreak: "Break",
+      blockToolSelect: "Select",
+      blockJump: "Jump",
+      blockLoading: "Shaping the world...",
+      blockRetry: "Try again",
+      blockLoadError: "The 3D world could not load. Check your connection and try again.",
+      blockDimW: "W",
+      blockDimH: "H",
+      blockDimD: "D",
+      blockGirlName: "Shane",
+      blockBoyName: "Zyrell",
+      blockStatusNoRoom: "No room there. Try another spot.",
+      blockStatusLimit: "The world is full. Remove a block first.",
+      blockStatusLocal: "Playing locally. Sign in to build together.",
+      blockStatusLive: "Shared world live. Build together!",
+      blockStatusSynced: "Shared world synced.",
+      blockStatusOffline: "Shared world is unavailable. Building on this device for now.",
+      blockStatusSaved: "Saved to the shared world.",
+      blockStatusSaveError: "That change could not reach the shared world.",
+      blockStatusCabinAdded: "A cabin kit appeared. Resize and add anything you like!",
+      blockStatusCabinNoSpace: "No free space near the cabin for another kit.",
+      blockStatusResetConfirm: "Tap reset again to clear every block.",
+      blockStatusWorldReset: "World cleared. Ready for a new build.",
+      blockStatusSelected: "Drag to orbit. Resize, rotate, copy, or delete this block.",
+      blockStatusSpawn: "A fresh plot for Shane and Zyrell.",
+      blockTypeGrass: "Grass", blockTypeDirt: "Dirt", blockTypeStone: "Stone", blockTypeBrick: "Stone brick",
+      blockTypePlank: "Oak plank", blockTypeLog: "Log", blockTypeRoof: "Roof tile", blockTypeBrickRed: "Red brick",
+      blockTypePlaster: "Plaster", blockTypeGlass: "Glass", blockTypeLeaves: "Leaves", blockTypeLamp: "Lamp",
+      blockTypeBed: "Bed", blockTypeTable: "Table",
 
       errorUnknown: "Please try again.",
       editorSaveError: "Could not save copy: {error}",
@@ -5096,6 +5402,8 @@ You are loved more than this little game could ever hold.</p>
       if (!pages.includes(pageId)) pageId = "home";
       currentPage = pageId;
       document.body.classList.toggle("picnic-view", pageId === "picnic");
+      document.body.classList.toggle("blocks-view", pageId === "blocks");
+      if (pageId === "blocks") showBlockWorld(); else hideBlockWorld();
       syncPicnicViewport();
       const index = pages.indexOf(pageId);
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -5153,6 +5461,7 @@ You are loved more than this little game could ever hold.</p>
       if (/^(kitchen|ingredient|dish)/.test(key)) return "kitchen";
       if (/^(cafe|coffee)/.test(key)) return "cafe";
       if (/^(picnic|cloud|theme)/.test(key)) return "picnic";
+      if (/^(block|builder)/.test(key)) return "blocks";
       if (/^(house|wardrobe|mix|furniture|outfit|cat)/.test(key)) return "house";
       return "app";
     }
@@ -5164,6 +5473,7 @@ You are loved more than this little game could ever hold.</p>
         gallery: ["pageGalleryLabel", "Gallery"], bunnyBlue: ["pageBlueLabel", "Blue cage"], garden: ["pageGardenLabel", "Garden"],
         house: ["pageHouseLabel", "House"], kitchen: ["pageKitchenLabel", "Kitchen"], cafe: ["pageCafeLabel", "Cat Cafe"],
         picnic: ["pagePicnicLabel", "Mountain picnic"],
+        blocks: ["pageBlocksLabel", "Block world"],
       };
       const [key, fallback] = labels[pageId] || ["", pageId];
       return key ? copyText(key, fallback) : fallback;
@@ -5586,6 +5896,7 @@ You are loved more than this little game could ever hold.</p>
       $("#photo-viewer-title").textContent = copyText("photoViewerTitle", "Gallery memory");
       updatePicnicUi();
       updateChatUi();
+      if (blockWorld.inited) refreshBlockWorldCopy();
       renderGeneratedCopy();
       document.title = documentTitle(currentPage);
       requestAnimationFrame(fitWeddingCouple);
@@ -6250,6 +6561,7 @@ You are loved more than this little game could ever hold.</p>
       renderHouse();
       syncPersistentTrash();
       renderRadioUi();
+      syncBlockWorld();
       if (!editMode) applyEditableState();
     }
 
@@ -8339,11 +8651,11 @@ You are loved more than this little game could ever hold.</p>
 
     function updateRoamingVisibility() {
       const layer = $("#world-characters");
-      if (layer) layer.hidden = currentPage === "house";
+      if (layer) layer.hidden = currentPage === "house" || currentPage === "blocks";
     }
 
     function updateRoamingMotion(time, previousTime) {
-      if (currentPage === "house" || chatOpen || editMode || $$(".modal-backdrop").some((modal) => !modal.hidden)) return;
+      if (currentPage === "house" || currentPage === "blocks" || chatOpen || editMode || $$(".modal-backdrop").some((modal) => !modal.hidden)) return;
       const delta = Math.min(.05, Math.max(.001, (time - previousTime) / 1000));
       visibleCharacters().forEach((person) => {
         const motion = roamMotion.get(person.id);
@@ -11835,6 +12147,7 @@ You are loved more than this little game could ever hold.</p>
           return;
         }
         if (chatOpen) return;
+        if (currentPage === "blocks") return;
         const index = pages.indexOf(currentPage);
         if (event.key === "ArrowRight" && index < pages.length - 1) showPage(pages[index + 1]);
         if (event.key === "ArrowLeft" && index > 0) showPage(pages[index - 1]);
@@ -11842,7 +12155,7 @@ You are loved more than this little game could ever hold.</p>
     });
 
     let touchStart = null;
-    const touchNavigationIgnore = "input, textarea, select, [contenteditable='true'], .bunny, .tulip, .garden-decor, .house-item, .world-character, .world-slime, .photo-slot, .gallery-page-handle, .slime-card, .mix-card, #slime-game, .arcade-touch";
+    const touchNavigationIgnore = "input, textarea, select, [contenteditable='true'], .bunny, .tulip, .garden-decor, .house-item, .world-character, .world-slime, .photo-slot, .gallery-page-handle, .slime-card, .mix-card, #slime-game, .arcade-touch, #page-blocks, .block-world";
     viewport.addEventListener("touchstart", (event) => {
       touchStart = null;
       if (event.touches.length === 1 && !event.target.closest(touchNavigationIgnore)) {
@@ -11878,6 +12191,7 @@ You are loved more than this little game could ever hold.</p>
       syncPicnicViewport();
       if (cafeSeated) syncCafeSeatPositions();
       syncPersistentTrash();
+      resizeBlockWorld();
     });
 
     $("#continue-portrait").addEventListener("click", () => document.body.classList.add("portrait-allowed"));
@@ -12211,6 +12525,2393 @@ You are loved more than this little game could ever hold.</p>
       if (activeWorldSlimeDrag && event.pointerId === activeWorldSlimeDrag.pointerId) cancelWorldSlimeDrag();
     });
 
+    function initScene3D() {
+      const app = $(".game-app");
+      if (!app) return;
+      if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches || window.innerWidth < 720) return;
+      let targetX = 0, targetY = 0, currentX = 0, currentY = 0, raf = 0;
+      const apply = () => {
+        raf = 0;
+        currentX += (targetX - currentX) * .12;
+        currentY += (targetY - currentY) * .12;
+        if (Math.abs(targetX - currentX) < .002 && Math.abs(targetY - currentY) < .002) { currentX = targetX; currentY = targetY; }
+        app.style.setProperty("--cam-x", currentX.toFixed(4));
+        app.style.setProperty("--cam-y", currentY.toFixed(4));
+        if (currentX !== targetX || currentY !== targetY) raf = requestAnimationFrame(apply);
+      };
+      window.addEventListener("pointermove", (event) => {
+        if (event.pointerType === "touch") return;
+        const rect = app.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        targetX = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width) * 2 - 1));
+        targetY = Math.max(-1, Math.min(1, ((event.clientY - rect.top) / rect.height) * 2 - 1));
+        if (!raf) raf = requestAnimationFrame(apply);
+      }, { passive: true });
+      document.documentElement.addEventListener("mouseleave", () => {
+        targetX = 0; targetY = 0;
+        if (!raf) raf = requestAnimationFrame(apply);
+      });
+    }
+
+    const BLOCK_THREE_PRIMARY_URL = "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js";
+    const BLOCK_THREE_FALLBACK_URL = "https://unpkg.com/three@0.160.0/build/three.module.min.js";
+    const BLOCK_LIMIT = 420;
+    const BLOCK_TYPES = [
+      { id: "grass", nameKey: "blockTypeGrass", top: "grassTop", side: "grassSide", bottom: "dirt" },
+      { id: "dirt", nameKey: "blockTypeDirt", side: "dirt" },
+      { id: "stone", nameKey: "blockTypeStone", side: "stone" },
+      { id: "brick", nameKey: "blockTypeBrick", side: "brick" },
+      { id: "plank", nameKey: "blockTypePlank", side: "plank" },
+      { id: "log", nameKey: "blockTypeLog", top: "logTop", side: "logSide", bottom: "logTop" },
+      { id: "roof", nameKey: "blockTypeRoof", side: "roof" },
+      { id: "brickRed", nameKey: "blockTypeBrickRed", side: "brickRed" },
+      { id: "plaster", nameKey: "blockTypePlaster", side: "plaster" },
+      { id: "glass", nameKey: "blockTypeGlass", side: "glass" },
+      { id: "leaves", nameKey: "blockTypeLeaves", side: "leaves" },
+      { id: "lamp", nameKey: "blockTypeLamp", side: "lamp" },
+      { id: "bed", nameKey: "blockTypeBed", top: "bedTop", side: "bedSide", bottom: "plank" },
+      { id: "table", nameKey: "blockTypeTable", top: "tableTop", side: "tableSide", bottom: "plank" },
+    ];
+    const BLOCK_TYPE_MAP = Object.fromEntries(BLOCK_TYPES.map((type) => [type.id, type]));
+    const BLOCK_TYPE_IDS = new Set(BLOCK_TYPES.map((type) => type.id));
+    const BLOCK_BLUEPRINT = [
+      ["floor", "plank", -5, 0, -8, 10, 1, 10, 0],
+      ["floor-porch", "plank", -2, 0, 2, 4, 1, 2, 0],
+      ["floor-path", "stone", -1, 0, 4, 2, 1, 2, 0],
+      ["wall-back", "plank", -5, 1, -8, 10, 4, 1, 0],
+      ["wall-left-back", "plank", -5, 1, -7, 1, 4, 3, 0],
+      ["wall-left-sill", "plank", -5, 1, -4, 1, 1, 3, 0],
+      ["win-left", "glass", -5, 2, -4, 1, 2, 3, 0],
+      ["wall-left-head", "plank", -5, 4, -4, 1, 1, 3, 0],
+      ["wall-left-front", "plank", -5, 1, -1, 1, 4, 2, 0],
+      ["wall-right-back", "plank", 4, 1, -7, 1, 4, 3, 0],
+      ["wall-right-sill", "plank", 4, 1, -4, 1, 1, 3, 0],
+      ["win-right", "glass", 4, 2, -4, 1, 2, 3, 0],
+      ["wall-right-head", "plank", 4, 4, -4, 1, 1, 3, 0],
+      ["wall-right-front", "plank", 4, 1, -1, 1, 4, 2, 0],
+      ["wall-front-left", "plaster", -5, 1, 1, 4, 4, 1, 0],
+      ["wall-front-right", "plaster", 1, 1, 1, 4, 4, 1, 0],
+      ["wall-lintel", "plank", -1, 3, 1, 2, 2, 1, 0],
+      ["post-left", "log", -2, 1, 3, 1, 4, 1, 0],
+      ["post-right", "log", 1, 1, 3, 1, 4, 1, 0],
+      ["roof-base", "roof", -6, 5, -9, 12, 1, 13, 0],
+      ["roof-mid", "roof", -3, 6, -8, 6, 1, 11, 0],
+      ["roof-ridge", "roof", -1, 7, -7, 2, 1, 9, 0],
+      ["chimney", "brickRed", 2, 7, -5, 1, 3, 1, 0],
+      ["chimney-cap", "stone", 2, 10, -5, 1, 1, 1, 0],
+      ["bed", "bed", -4, 1, -7, 2, 1, 3, 0],
+      ["table", "table", 1, 1, -6, 2, 1, 2, 0],
+      ["table-lamp", "lamp", 1, 2, -6, 1, 1, 1, 0],
+      ["bush-left", "leaves", -4, 0, 2, 1, 1, 1, 0],
+      ["bush-right", "leaves", 3, 0, 2, 1, 1, 1, 0],
+      ["post-lamp", "log", 3, 0, 4, 1, 2, 1, 0],
+      ["post-lamp-glow", "lamp", 3, 2, 4, 1, 1, 1, 0],
+    ];
+    const BLOCK_TEXTURE_CANVASES = new Map();
+    const BLOCK_SWATCHES = new Map();
+
+    function blockSeededRandom(seed) {
+      let t = seed >>> 0;
+      return () => {
+        t = (t + 0x6D2B79F5) >>> 0;
+        let r = Math.imul(t ^ (t >>> 15), 1 | t);
+        r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r;
+        return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function blockPixel(g, x, y, w, h, color) {
+      g.fillStyle = color;
+      g.fillRect(x * 4, y * 4, w * 4, h * 4);
+    }
+
+    function blockFillCells(g, x, y, w, h, color) {
+      g.fillStyle = color;
+      for (let i = 0; i < w; i += 1) {
+        const wx = (((x + i) % 32) + 32) % 32;
+        g.fillRect(wx * 4, y * 4, 4, h * 4);
+      }
+    }
+
+    function blockNoise(g, rng, colors, y0 = 0, y1 = 32, x0 = 0, x1 = 32) {
+      for (let y = y0; y < y1; y += 1) {
+        for (let x = x0; x < x1; x += 1) {
+          blockPixel(g, ((x % 32) + 32) % 32, y, 1, 1, colors[(rng() * colors.length) | 0]);
+        }
+      }
+    }
+
+    const BLOCK_TEXTURE_DRAWERS = {
+      grassTop(g, rng) {
+        blockNoise(g, rng, ["#588740", "#639447", "#6ea04e", "#507c39", "#669a4a", "#5f8f45"]);
+        for (let i = 0; i < 46; i += 1) {
+          const x = (rng() * 32) | 0, y = (rng() * 32) | 0;
+          blockPixel(g, x, y, 1, 1, rng() > .45 ? "#84b45f" : "#447033");
+        }
+      },
+      dirt(g, rng) {
+        blockNoise(g, rng, ["#6e4d33", "#7b593c", "#65452d", "#836149", "#5d3f29"]);
+        for (let i = 0; i < 18; i += 1) blockPixel(g, (rng() * 32) | 0, (rng() * 32) | 0, 1, 1, "#4d3321");
+        for (let i = 0; i < 12; i += 1) blockPixel(g, (rng() * 31) | 0, (rng() * 31) | 0, 2, 1, "#947157");
+      },
+      grassSide(g, rng) {
+        BLOCK_TEXTURE_DRAWERS.dirt(g, rng);
+        const greens = ["#588740", "#639447", "#6ea04e", "#507c39", "#669a4a"];
+        for (let x = 0; x < 32; x += 1) {
+          const depth = 5 + ((rng() * 4) | 0);
+          for (let y = 0; y < depth; y += 1) blockPixel(g, x, y, 1, 1, greens[(rng() * greens.length) | 0]);
+        }
+        for (let x = 0; x < 32; x += 1) if (rng() > .55) blockPixel(g, x, 0, 1, 1, "#7faf5a");
+      },
+      stone(g, rng) {
+        blockNoise(g, rng, ["#7c8388", "#858c91", "#747b80", "#8d9499", "#6e757a"]);
+        for (let c = 0; c < 3; c += 1) {
+          let x = (rng() * 32) | 0, y = (rng() * 32) | 0;
+          const len = 5 + ((rng() * 6) | 0);
+          for (let i = 0; i < len; i += 1) {
+            blockPixel(g, x % 32, y % 32, 1, 1, "#5f666b");
+            x += 1; y += rng() > .6 ? 1 : 0;
+          }
+        }
+        for (let i = 0; i < 14; i += 1) blockPixel(g, (rng() * 31) | 0, (rng() * 31) | 0, 2, 1, "#949ba0");
+      },
+      brick(g, rng) {
+        g.fillStyle = "#4b5256"; g.fillRect(0, 0, 128, 128);
+        const shades = ["#7e858a", "#868d92", "#788187", "#8c9398"];
+        for (let row = 0; row < 4; row += 1) {
+          const y = row * 8; const offset = row % 2 ? 8 : 0;
+          for (let bx = offset - 16; bx < 32; bx += 16) {
+            const base = shades[(rng() * shades.length) | 0];
+            blockFillCells(g, bx, y, 15, 1, "#9aa1a6");
+            blockFillCells(g, bx, y + 1, 15, 6, base);
+            blockFillCells(g, bx, y + 7, 15, 1, "#646b70");
+            blockFillCells(g, bx + (rng() > .5 ? 4 : 9), y + 2, 2, 1, "#9aa1a6");
+          }
+        }
+      },
+      plank(g, rng) {
+        const woods = ["#b78a56", "#c29560", "#a97d4b", "#bf915a", "#b28652"];
+        for (let band = 0; band < 4; band += 1) {
+          const y0 = band * 8;
+          blockNoise(g, rng, woods, y0, y0 + 7);
+          blockFillCells(g, 0, y0 + 7, 32, 1, "#6f4d2e");
+          for (let i = 0; i < 5; i += 1) {
+            const x = (rng() * 28) | 0, y = y0 + ((rng() * 6) | 0);
+            blockFillCells(g, x, y, 3 + ((rng() * 5) | 0), 1, rng() > .5 ? "#d0a773" : "#987046");
+          }
+          const joint = (band * 11 + 6) % 32;
+          blockFillCells(g, joint, y0, 1, 7, "#6f4d2e");
+          blockFillCells(g, (joint + 1) % 32, y0, 1, 7, "#cfa36b");
+        }
+      },
+      logSide(g, rng) {
+        blockNoise(g, rng, ["#5c4029", "#6a4a30", "#4e3522", "#735237", "#64462d"]);
+        for (let i = 0; i < 12; i += 1) {
+          const x = (rng() * 32) | 0;
+          blockFillCells(g, x, 0, 1, 32, i % 2 ? "#3d2a1b" : "#7d5a3d");
+        }
+        for (let i = 0; i < 3; i += 1) {
+          const x = (rng() * 28) | 0, y = (rng() * 26) | 0;
+          blockFillCells(g, x, y, 3, 2, "#3a2719");
+          blockFillCells(g, x + 1, y + 1, 1, 1, "#8a6443");
+        }
+      },
+      logTop(g, rng) {
+        const woods = ["#b9915d", "#c79f6a", "#ad8452", "#bd9660"];
+        const bark = ["#5c4029", "#6a4a30", "#4e3522"];
+        for (let y = 0; y < 32; y += 1) {
+          for (let x = 0; x < 32; x += 1) {
+            const dx = x + .5 - 16, dy = y + .5 - 16;
+            const d = Math.hypot(dx, dy);
+            let color;
+            if (d > 15.1) color = bark[(rng() * bark.length) | 0];
+            else if (d < 1.8) color = "#7c5a37";
+            else color = woods[(Math.floor((d - 1.8) / 2.1) + (rng() > .82 ? 1 : 0)) % woods.length];
+            blockPixel(g, x, y, 1, 1, color);
+          }
+        }
+      },
+      roof(g, rng) {
+        g.fillStyle = "#4a2620"; g.fillRect(0, 0, 128, 128);
+        const tiles = ["#8a4435", "#964b3a", "#7d3c2f", "#a15542"];
+        for (let row = 0; row < 8; row += 1) {
+          const y = row * 4; const offset = row % 2 ? 2 : 0;
+          for (let bx = offset - 4; bx < 32; bx += 4) {
+            const base = tiles[(rng() * tiles.length) | 0];
+            blockFillCells(g, bx, y, 4, 1, "#b5664f");
+            blockFillCells(g, bx, y + 1, 4, 2, base);
+            blockFillCells(g, bx + 1, y + 3, 2, 1, base);
+            blockFillCells(g, bx, y + 2, 4, 1, "rgba(40,16,12,.26)");
+          }
+        }
+      },
+      brickRed(g, rng) {
+        g.fillStyle = "#c7b59d"; g.fillRect(0, 0, 128, 128);
+        const bricks = ["#9a4a3a", "#a85442", "#8e4133", "#b05f4d", "#964735"];
+        for (let row = 0; row < 16; row += 1) {
+          const y = row * 2; const offset = row % 2 ? 2 : 0;
+          for (let bx = offset - 4; bx < 32; bx += 4) {
+            blockFillCells(g, bx, y, 3, 1, bricks[(rng() * bricks.length) | 0]);
+          }
+        }
+      },
+      plaster(g, rng) {
+        blockNoise(g, rng, ["#d8cab0", "#e1d3ba", "#cfc0a6", "#e6d8c0", "#dccdb3"]);
+        for (let band = 0; band < 4; band += 1) {
+          const y = band * 8 + 3;
+          for (let x = 0; x < 32; x += 2) if (rng() > .25) blockFillCells(g, x, y, 2, 1, "rgba(120,100,74,.15)");
+        }
+        for (let i = 0; i < 10; i += 1) blockFillCells(g, (rng() * 32) | 0, (rng() * 28) | 0, 1, 3, "rgba(255,250,235,.24)");
+      },
+      glass(g, rng) {
+        g.fillStyle = "#bfe0ea"; g.fillRect(0, 0, 128, 128);
+        for (let y = 0; y < 32; y += 1) {
+          for (let x = 0; x < 32; x += 1) {
+            if (x === 0 || y === 0 || x === 31 || y === 31) { blockFillCells(g, x, y, 1, 1, "#6e98a3"); continue; }
+            const diag = (x + y) % 16;
+            if (diag === 4 || diag === 5 || diag === 11) blockFillCells(g, x, y, 1, 1, "#eefbff");
+            else if ((x * 3 + y) % 23 === 0) blockFillCells(g, x, y, 1, 1, "#a6d0dc");
+          }
+        }
+      },
+      leaves(g, rng) {
+        blockNoise(g, rng, ["#2f5a35", "#3a6a3d", "#457748", "#2a4f2f", "#3f6f40", "#37663a"]);
+        for (let i = 0; i < 80; i += 1) {
+          const x = (rng() * 32) | 0, y = (rng() * 32) | 0;
+          blockPixel(g, x, y, 1, 1, rng() > .42 ? "#578c50" : "#214026");
+        }
+      },
+      lamp(g, rng) {
+        g.fillStyle = "#4a3828"; g.fillRect(0, 0, 128, 128);
+        for (let y = 2; y < 30; y += 1) {
+          for (let x = 2; x < 30; x += 1) {
+            const d = Math.hypot(x + .5 - 16, y + .5 - 16);
+            let color;
+            if (d < 4) color = "#fff4cf";
+            else if (d < 8) color = "#ffe6a8";
+            else if (d < 12) color = "#ffd988";
+            else color = "#f5c26a";
+            if ((x + y) % 14 === 0 && d > 4) color = "#ffeab6";
+            blockFillCells(g, x, y, 1, 1, color);
+          }
+        }
+        blockFillCells(g, 0, 0, 32, 2, "#4a3828");
+        blockFillCells(g, 0, 30, 32, 2, "#3a2c20");
+        blockFillCells(g, 0, 0, 2, 32, "#4a3828");
+        blockFillCells(g, 30, 0, 2, 32, "#3a2c20");
+      },
+      bedTop(g, rng) {
+        blockNoise(g, rng, ["#a83f48", "#b64750", "#9c3942", "#b04a53"]);
+        for (let x = 0; x < 32; x += 1) {
+          blockFillCells(g, x, 10, 1, 1, "#7f2c35");
+          blockFillCells(g, x, 21, 1, 1, "#7f2c35");
+        }
+        for (let y = 11; y < 32; y += 5) {
+          for (let x = y % 2 ? 3 : 8; x < 32; x += 10) blockFillCells(g, x, y, 1, 4, "#c15b63");
+        }
+        blockFillCells(g, 2, 1, 28, 8, "#efe2cc");
+        blockFillCells(g, 3, 2, 26, 6, "#f7eedf");
+        blockFillCells(g, 2, 9, 28, 1, "#8f3a42");
+        blockFillCells(g, 2, 1, 28, 1, "#cdbfa8");
+      },
+      bedSide(g, rng) {
+        blockNoise(g, rng, ["#a83f48", "#b64750", "#9c3942", "#b04a53"], 0, 20);
+        blockNoise(g, rng, ["#d8c9b0", "#e4d6bf", "#cbbb9f", "#efe2cc"], 20, 32);
+        for (let x = 0; x < 32; x += 1) {
+          const drop = 17 + ((rng() * 4) | 0);
+          blockFillCells(g, x, drop, 1, 20 - drop, "#9c3942");
+        }
+        blockFillCells(g, 0, 20, 32, 1, "#8f8068");
+        blockFillCells(g, 0, 31, 32, 1, "#8b5d38");
+        for (let x = 0; x < 32; x += 8) blockFillCells(g, x + 3, 22, 2, 7, "#b9a98d");
+      },
+      tableTop(g, rng) {
+        blockNoise(g, rng, ["#8a5a36", "#96643d", "#7d4f2e", "#91603a"]);
+        for (let y = 0; y < 32; y += 1) {
+          for (let x = 0; x < 32; x += 1) if (y % 8 === 7) blockFillCells(g, x, y, 1, 1, "#5c3d25");
+        }
+        for (let i = 0; i < 18; i += 1) {
+          const x = (rng() * 26) | 0, y = (rng() * 32) | 0;
+          blockFillCells(g, x, y, 3 + ((rng() * 4) | 0), 1, rng() > .5 ? "#b07a4b" : "#714729");
+        }
+        blockFillCells(g, 0, 0, 32, 2, "#5c3d25");
+        blockFillCells(g, 0, 30, 32, 2, "#5c3d25");
+        blockFillCells(g, 0, 0, 2, 32, "#5c3d25");
+        blockFillCells(g, 30, 0, 2, 32, "#5c3d25");
+      },
+      tableSide(g, rng) {
+        blockNoise(g, rng, ["#7a4f30", "#855836", "#6e462a", "#8c5d39"]);
+        blockFillCells(g, 0, 0, 32, 2, "#5c3d25");
+        blockFillCells(g, 0, 30, 32, 2, "#4b311d");
+        blockFillCells(g, 0, 0, 2, 32, "#5c3d25");
+        blockFillCells(g, 30, 0, 2, 32, "#4b311d");
+        blockFillCells(g, 4, 5, 24, 21, "#96643d");
+        blockFillCells(g, 6, 7, 20, 17, "#855836");
+        blockFillCells(g, 14, 14, 4, 2, "#e2b56b");
+        for (let x = 7; x < 26; x += 5) blockFillCells(g, x, 8, 1, 15, "rgba(70,42,22,.2)");
+      },
+    };
+
+    function blockTextureCanvas(key) {
+      if (BLOCK_TEXTURE_CANVASES.has(key)) return BLOCK_TEXTURE_CANVASES.get(key);
+      const canvas = document.createElement("canvas");
+      canvas.width = 128; canvas.height = 128;
+      const g = canvas.getContext("2d");
+      const drawer = BLOCK_TEXTURE_DRAWERS[key];
+      if (drawer) {
+        const seed = key.split("").reduce((acc, ch) => ((acc * 33) + ch.charCodeAt(0)) >>> 0, 5381);
+        drawer(g, blockSeededRandom(seed));
+      } else {
+        g.fillStyle = "#888"; g.fillRect(0, 0, 128, 128);
+      }
+      BLOCK_TEXTURE_CANVASES.set(key, canvas);
+      return canvas;
+    }
+
+    function blockGroundCanvas() {
+      const canvas = document.createElement("canvas");
+      canvas.width = 128; canvas.height = 128;
+      const g = canvas.getContext("2d");
+      const rng = blockSeededRandom(7717);
+      const greens = ["#4c7a3b", "#568643", "#467238", "#5d8f49", "#4f7f3d", "#53823f"];
+      for (let y = 0; y < 128; y += 4) {
+        for (let x = 0; x < 128; x += 4) {
+          g.fillStyle = greens[(rng() * greens.length) | 0];
+          g.fillRect(x, y, 4, 4);
+        }
+      }
+      for (let i = 0; i < 220; i += 1) {
+        g.fillStyle = rng() > .5 ? "#6fa055" : "#3c662f";
+        g.fillRect(((rng() * 32) | 0) * 4, ((rng() * 32) | 0) * 4, 4, rng() > .6 ? 8 : 4);
+      }
+      for (let i = 0; i < 24; i += 1) {
+        g.fillStyle = rng() > .5 ? "#e3c56b" : "#e9a6a0";
+        g.fillRect(((rng() * 30) | 0) * 4, ((rng() * 30) | 0) * 4, 4, 4);
+      }
+      return canvas;
+    }
+
+    function blockSwatchUrl(typeId) {
+      if (BLOCK_SWATCHES.has(typeId)) return BLOCK_SWATCHES.get(typeId);
+      const type = BLOCK_TYPE_MAP[typeId];
+      if (!type) return "";
+      const canvas = document.createElement("canvas");
+      canvas.width = 64; canvas.height = 64;
+      const g = canvas.getContext("2d");
+      g.imageSmoothingEnabled = false;
+      const paint = (points, key, shade) => {
+        const [p0, p1, p2, p3] = points;
+        g.save();
+        g.beginPath();
+        g.moveTo(p0[0], p0[1]); g.lineTo(p1[0], p1[1]); g.lineTo(p2[0], p2[1]); g.lineTo(p3[0], p3[1]);
+        g.closePath(); g.clip();
+        const ux = p1[0] - p0[0], uy = p1[1] - p0[1], vx = p3[0] - p0[0], vy = p3[1] - p0[1];
+        g.setTransform(ux / 128, uy / 128, vx / 128, vy / 128, p0[0], p0[1]);
+        g.drawImage(blockTextureCanvas(key), 0, 0);
+        g.restore();
+        if (shade) {
+          g.save();
+          g.beginPath();
+          g.moveTo(p0[0], p0[1]); g.lineTo(p1[0], p1[1]); g.lineTo(p2[0], p2[1]); g.lineTo(p3[0], p3[1]);
+          g.closePath();
+          g.fillStyle = `rgba(0,0,0,${shade})`;
+          g.fill();
+          g.restore();
+        }
+      };
+      paint([[32, 4], [58, 17], [32, 30], [6, 17]], type.top || type.side, 0);
+      paint([[6, 17], [32, 30], [32, 56], [6, 43]], type.side, .25);
+      paint([[32, 30], [58, 17], [58, 43], [32, 56]], type.side, .43);
+      const url = canvas.toDataURL("image/png");
+      BLOCK_SWATCHES.set(typeId, url);
+      return url;
+    }
+
+    function blockBlueprintEntries(prefix, offsetX = 0, offsetZ = 0) {
+      return BLOCK_BLUEPRINT.map((entry) => {
+        const [suffix, type, x, y, z, w, h, d, rot] = entry;
+        return { id: `${prefix}-${suffix}`, type, x: x + offsetX, y, z: z + offsetZ, w, h, d, rot };
+      });
+    }
+
+    function blockSpawn(key) {
+      return key === "girl" ? { x: -1.05, z: 7.6, ry: .55 } : { x: .75, z: 7.6, ry: -.55 };
+    }
+
+    function blockNewPlayerState(key) {
+      const spawn = blockSpawn(key);
+      return {
+        key, x: spawn.x, y: 0, z: spawn.z, ry: spawn.ry, vx: 0, vy: 0, vz: 0,
+        onGround: true, phase: 0, moveAmt: 0, local: false, online: false,
+        hasRemote: false, tx: spawn.x, ty: 0, tz: spawn.z, try: spawn.ry, remoteMoving: false,
+      };
+    }
+
+    const blockWorld = {
+      inited: false, three: null, loadPromise: null, loadFailed: false,
+      scene: null, camera: null, renderer: null, canvas: null, worldEl: null, labelsEl: null,
+      visible: false, raf: 0, lastFrame: 0, time: 0,
+      blocksGroup: null, ground: null, grid: null, ghost: null, ghostEdges: null, outline: null,
+      clouds: null, fireflies: null, sunSprite: null, materials: {}, textures: {}, geometries: new Map(),
+      blocks: new Map(), colliders: new Map(), objects: new Map(),
+      selectedId: null, tool: "build", brush: { type: "plank", w: 1, h: 1, d: 1, rot: 0 },
+      hover: { x: 0, y: 0, inside: false, valid: false, dirty: false },
+      ghostCandidate: null,
+      keys: new Set(), jumpRequested: false,
+      stick: { active: false, pointerId: null, x: 0, y: 0 },
+      pointers: new Map(),
+      drag: { active: false, orbit: false, id: null, startX: 0, startY: 0, lastX: 0, lastY: 0, startTime: 0, pinchDist: 0 },
+      orbit: { theta: .42, elev: .5, dist: 23, tx: .75, ty: 1.15, tz: 7.6 },
+      localKey: "boy", activeKey: "boy",
+      players: { girl: blockNewPlayerState("girl"), boy: blockNewPlayerState("boy") },
+      playerDocs: { girl: null, boy: null },
+      avatars: {}, tags: {}, raycaster: null,
+      mode: "local", syncing: false, syncUid: "", cloudReady: false,
+      blockUnsub: null, playerUnsub: null, starterPending: false,
+      lastSentAt: 0, sendTimer: 0, lastActivity: false, lastPresenceAt: 0,
+      statusTimer: 0, resetConfirmUntil: 0, resetTimer: 0, localSeq: 0,
+      ghostDirty: false, lastCloudError: "",
+    };
+
+    let blockT = null;
+
+    function blockTypeName(typeId) {
+      const type = BLOCK_TYPE_MAP[typeId];
+      return type ? copyText(type.nameKey, typeId) : typeId;
+    }
+
+    function initBlockBuilder() {
+      if (blockWorld.inited) return;
+      const worldEl = document.getElementById("block-world");
+      const canvas = document.getElementById("block-canvas");
+      if (!worldEl || !canvas) return;
+      blockWorld.inited = true;
+      blockWorld.worldEl = worldEl;
+      blockWorld.canvas = canvas;
+      blockWorld.labelsEl = document.getElementById("bh-labels");
+      blockWorld.tagEls = { girl: makeBlockTag("girl"), boy: makeBlockTag("boy") };
+      if (window.matchMedia("(pointer: coarse)").matches || (navigator.maxTouchPoints || 0) > 0) document.body.classList.add("bh-touch");
+      window.addEventListener("touchstart", () => document.body.classList.add("bh-touch"), { once: true, passive: true });
+      buildBlockPalette();
+      bindBlockBuilderEvents();
+      updateBlockToolUi();
+      updateBlockInspectorUi();
+      refreshBlockWorldCopy();
+      if (!blockWorld.blocks.size) applyLocalStarterBlocks();
+    }
+
+    function makeBlockTag(key) {
+      if (!blockWorld.labelsEl) return null;
+      const tag = document.createElement("div");
+      tag.className = `bh-tag ${key}`;
+      tag.hidden = true;
+      const dot = document.createElement("i");
+      const text = document.createElement("span");
+      text.textContent = copyText(key === "girl" ? "blockGirlName" : "blockBoyName", key === "girl" ? "Shane" : "Zyrell");
+      tag.append(dot, text);
+      blockWorld.labelsEl.append(tag);
+      return tag;
+    }
+
+    function refreshBlockWorldCopy() {
+      const names = { girl: copyText("blockGirlName", "Shane"), boy: copyText("blockBoyName", "Zyrell") };
+      ["girl", "boy"].forEach((key) => {
+        const presence = document.querySelector(`[data-bh-person="${key}"] b`);
+        if (presence) presence.textContent = names[key];
+        const tag = blockWorld.tagEls?.[key];
+        if (tag) tag.querySelector("span").textContent = names[key];
+      });
+      if (blockWorld.brush && !BLOCK_TYPE_IDS.has(blockWorld.brush.type)) blockWorld.brush.type = "plank";
+      buildBlockPalette();
+      updateBlockInspectorUi();
+      const reset = document.getElementById("bh-reset");
+      if (reset && !reset.classList.contains("confirm")) reset.textContent = copyText("blockActionReset", "Reset world");
+    }
+
+    function buildBlockPalette() {
+      const wrap = document.getElementById("bh-palette");
+      if (!wrap) return;
+      wrap.replaceChildren();
+      BLOCK_TYPES.forEach((type, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "bh-block-btn";
+        button.dataset.bhBlock = type.id;
+        button.title = `${blockTypeName(type.id)} (${index + 1})`;
+        const swatch = document.createElement("span");
+        swatch.className = "bh-swatch";
+        swatch.style.backgroundImage = `url("${blockSwatchUrl(type.id)}")`;
+        const label = document.createElement("span");
+        label.textContent = blockTypeName(type.id).replace(/^Oak /, "").replace(/ tile$/, "");
+        button.append(swatch, label);
+        wrap.append(button);
+      });
+      updateBlockPaletteUi();
+    }
+
+    function updateBlockPaletteUi() {
+      $$("[data-bh-block]").forEach((button) => {
+        const active = button.dataset.bhBlock === blockWorld.brush.type;
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-pressed", String(active));
+      });
+    }
+
+    function updateBlockToolUi() {
+      $$(".bh-tool[data-bh-tool]").forEach((button) => {
+        const active = button.dataset.bhTool === blockWorld.tool;
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-pressed", String(active));
+      });
+      const reset = document.getElementById("bh-reset");
+      if (reset) reset.hidden = role !== "admin";
+    }
+
+    function showBhStatus(message, duration = 2800) {
+      const el = document.getElementById("bh-status");
+      if (!el || !message) return;
+      el.textContent = message;
+      el.classList.add("show");
+      clearTimeout(blockWorld.statusTimer);
+      blockWorld.statusTimer = setTimeout(() => el.classList.remove("show"), duration);
+    }
+
+    function setBlockLoading(visible, text, showRetry) {
+      const overlay = document.getElementById("bh-loading");
+      const label = document.getElementById("bh-loading-text");
+      const retry = document.getElementById("bh-retry");
+      if (!overlay) return;
+      if (text && label) label.textContent = text;
+      if (retry) retry.hidden = !showRetry;
+      overlay.classList.toggle("hide", !visible);
+    }
+
+    function setBlockTool(tool) {
+      if (!["build", "break", "select"].includes(tool)) return;
+      blockWorld.tool = tool;
+      if (blockWorld.worldEl) blockWorld.worldEl.dataset.bhTool = tool;
+      if (tool !== "select") selectBlock(null);
+      updateBlockToolUi();
+      if (blockWorld.grid) blockWorld.grid.visible = tool === "build";
+      hideBlockGhost();
+      blockWorld.ghostDirty = true;
+      blockWorld.hover.dirty = true;
+    }
+
+    function selectBlockType(typeId) {
+      if (!BLOCK_TYPE_IDS.has(typeId)) return;
+      blockWorld.brush = { type: typeId, w: 1, h: 1, d: 1, rot: 0 };
+      updateBlockPaletteUi();
+      if (blockWorld.tool !== "build") setBlockTool("build");
+      blockWorld.ghostDirty = true;
+      blockWorld.hover.dirty = true;
+    }
+
+    function loadBlockThree() {
+      if (blockT) return Promise.resolve(blockT);
+      if (blockWorld.loadPromise) return blockWorld.loadPromise;
+      blockWorld.loadFailed = false;
+      setBlockLoading(true, copyText("blockLoading", "Shaping the world..."), false);
+      blockWorld.loadPromise = (async () => {
+        let mod;
+        try {
+          mod = await import(BLOCK_THREE_PRIMARY_URL);
+        } catch (primaryError) {
+          mod = await import(BLOCK_THREE_FALLBACK_URL);
+        }
+        blockT = mod;
+        blockWorld.three = mod;
+        initBlockScene();
+        if (!blockWorld.raf) {
+          blockWorld.lastFrame = performance.now();
+          blockWorld.raf = requestAnimationFrame(blockRenderFrame);
+        }
+        setBlockLoading(false, "", false);
+        return mod;
+      })().catch((error) => {
+        blockWorld.loadPromise = null;
+        blockWorld.loadFailed = true;
+        setBlockLoading(true, copyText("blockLoadError", "The 3D world could not load. Check your connection and try again."), true);
+        return null;
+      });
+      return blockWorld.loadPromise;
+    }
+
+    function initBlockScene() {
+      if (!blockT || blockWorld.scene) return;
+      const T = blockT;
+      const renderer = new T.WebGLRenderer({ canvas: blockWorld.canvas, antialias: true, alpha: false, powerPreference: "high-performance" });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, document.body.classList.contains("bh-touch") ? 1.5 : 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = T.PCFSoftShadowMap;
+      renderer.toneMapping = T.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.06;
+      renderer.outputColorSpace = T.SRGBColorSpace;
+      blockWorld.renderer = renderer;
+
+      const scene = new T.Scene();
+      scene.background = new T.Color("#172a40");
+      scene.fog = new T.Fog(0xc89170, 52, 152);
+      blockWorld.scene = scene;
+      const camera = new T.PerspectiveCamera(50, 1, .1, 420);
+      blockWorld.camera = camera;
+      blockWorld.raycaster = new T.Raycaster();
+      blockWorld.raycaster.far = 90;
+      blockWorld.unitBox = new T.BoxGeometry(1, 1, 1);
+      blockWorld.blocksGroup = new T.Group();
+      scene.add(blockWorld.blocksGroup);
+
+      const skyMat = new T.ShaderMaterial({
+        side: T.BackSide, depthWrite: false, fog: false,
+        uniforms: {
+          topColor: { value: new T.Color("#0b1f3d") },
+          midColor: { value: new T.Color("#d99870") },
+          bottomColor: { value: new T.Color("#3a3a46") },
+        },
+        vertexShader: "varying vec3 vDir; void main() { vDir = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+        fragmentShader: [
+          "uniform vec3 topColor; uniform vec3 midColor; uniform vec3 bottomColor; varying vec3 vDir;",
+          "void main() {",
+          "  vec3 dir = normalize(vDir);",
+          "  float h = dir.y;",
+          "  vec3 col = h > 0.0 ? mix(midColor, topColor, pow(clamp(h, 0.0, 1.0), 0.6)) : mix(midColor, bottomColor, pow(clamp(-h, 0.0, 1.0), 0.55));",
+          "  gl_FragColor = vec4(col, 1.0);",
+          "  #include <tonemapping_fragment>",
+          "  #include <colorspace_fragment>",
+          "}",
+        ].join("\n"),
+      });
+      const sky = new T.Mesh(new T.SphereGeometry(210, 32, 18), skyMat);
+      sky.renderOrder = -10;
+      scene.add(sky);
+
+      const glowCanvas = document.createElement("canvas");
+      glowCanvas.width = 128; glowCanvas.height = 128;
+      const glowCtx = glowCanvas.getContext("2d");
+      const glowGrad = glowCtx.createRadialGradient(64, 64, 0, 64, 64, 64);
+      glowGrad.addColorStop(0, "rgba(255,246,224,1)");
+      glowGrad.addColorStop(.22, "rgba(255,220,168,.9)");
+      glowGrad.addColorStop(.55, "rgba(255,178,110,.32)");
+      glowGrad.addColorStop(1, "rgba(255,150,90,0)");
+      glowCtx.fillStyle = glowGrad; glowCtx.fillRect(0, 0, 128, 128);
+      const glowTex = new T.CanvasTexture(glowCanvas);
+      const sunSprite = new T.Sprite(new T.SpriteMaterial({ map: glowTex, color: 0xffe2ba, transparent: true, opacity: .95, depthWrite: false, fog: false, blending: T.AdditiveBlending, toneMapped: false }));
+      sunSprite.position.set(74, 84, 52);
+      sunSprite.scale.set(72, 72, 1);
+      scene.add(sunSprite);
+      blockWorld.sunSprite = sunSprite;
+
+      scene.add(new T.HemisphereLight(0xa9c9ec, 0x4d4a36, 1.05));
+      const sunLight = new T.DirectionalLight(0xffd9ad, 3.0);
+      sunLight.position.set(26, 38, 20);
+      sunLight.castShadow = true;
+      const shadowSize = document.body.classList.contains("bh-touch") ? 1024 : 2048;
+      sunLight.shadow.mapSize.set(shadowSize, shadowSize);
+      sunLight.shadow.camera.left = -32;
+      sunLight.shadow.camera.right = 32;
+      sunLight.shadow.camera.top = 32;
+      sunLight.shadow.camera.bottom = -32;
+      sunLight.shadow.camera.near = 1;
+      sunLight.shadow.camera.far = 110;
+      sunLight.shadow.bias = -.0004;
+      sunLight.shadow.normalBias = .03;
+      scene.add(sunLight);
+      scene.add(sunLight.target);
+      const fillLight = new T.DirectionalLight(0x8fb8e6, .55);
+      fillLight.position.set(-20, 18, -16);
+      scene.add(fillLight);
+
+      const groundTex = new T.CanvasTexture(blockGroundCanvas());
+      groundTex.wrapS = groundTex.wrapT = T.RepeatWrapping;
+      groundTex.repeat.set(38, 38);
+      groundTex.colorSpace = T.SRGBColorSpace;
+      groundTex.magFilter = T.NearestFilter;
+      groundTex.minFilter = T.NearestMipmapLinearFilter;
+      groundTex.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+      const ground = new T.Mesh(new T.PlaneGeometry(228, 228), new T.MeshStandardMaterial({ map: groundTex, roughness: 1, metalness: 0 }));
+      ground.rotation.x = -Math.PI / 2;
+      ground.position.y = -.01;
+      ground.receiveShadow = true;
+      ground.name = "ground";
+      scene.add(ground);
+      blockWorld.ground = ground;
+
+      const grid = new T.GridHelper(64, 64, 0xffe0b0, 0x9bb88a);
+      grid.position.y = .035;
+      grid.material.transparent = true;
+      grid.material.opacity = .15;
+      grid.material.depthWrite = false;
+      grid.visible = blockWorld.tool === "build";
+      scene.add(grid);
+      blockWorld.grid = grid;
+
+      buildBlockMaterials();
+      buildBlockEnvironment(scene);
+
+      const ghost = new T.Mesh(new T.BoxGeometry(1, 1, 1), new T.MeshBasicMaterial({ color: 0x8fe08c, transparent: true, opacity: .42, depthWrite: false }));
+      ghost.visible = false;
+      ghost.renderOrder = 5;
+      ghost.add(new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(1, 1, 1)), new T.LineBasicMaterial({ color: 0xd6ffd2, transparent: true, opacity: .95 })));
+      scene.add(ghost);
+      blockWorld.ghost = ghost;
+
+      const outline = new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(1, 1, 1)), new T.LineBasicMaterial({ color: 0xffe2a0, transparent: true, opacity: .95, depthTest: false }));
+      outline.renderOrder = 6;
+      outline.visible = false;
+      scene.add(outline);
+      blockWorld.outline = outline;
+
+      ["girl", "boy"].forEach((key) => {
+        const avatar = createBlockAvatar(key);
+        blockWorld.avatars[key] = avatar;
+        scene.add(avatar.group);
+        const player = blockWorld.players[key];
+        avatar.group.position.set(player.x, player.y, player.z);
+        avatar.group.rotation.y = player.ry;
+      });
+
+      rebuildBlockObjects();
+      updateBlockCamera(0, true);
+      resizeBlockWorld();
+      renderer.render(scene, camera);
+    }
+
+    function blockCanvasTexture(key) {
+      if (blockWorld.textures[key]) return blockWorld.textures[key];
+      const texture = new blockT.CanvasTexture(blockTextureCanvas(key));
+      texture.wrapS = texture.wrapT = blockT.RepeatWrapping;
+      texture.colorSpace = blockT.SRGBColorSpace;
+      texture.magFilter = blockT.NearestFilter;
+      texture.minFilter = blockT.NearestMipmapLinearFilter;
+      texture.anisotropy = Math.min(4, blockWorld.renderer?.capabilities?.getMaxAnisotropy?.() || 1);
+      texture.needsUpdate = true;
+      blockWorld.textures[key] = texture;
+      return texture;
+    }
+
+    function buildBlockMaterials() {
+      BLOCK_TYPES.forEach((type) => {
+        const sideMap = blockCanvasTexture(type.side);
+        const topMap = blockCanvasTexture(type.top || type.side);
+        const bottomMap = blockCanvasTexture(type.bottom || type.side);
+        const isGlass = type.id === "glass";
+        const isLamp = type.id === "lamp";
+        const make = (map) => {
+          if (isGlass) return new blockT.MeshPhysicalMaterial({ map, transparent: true, opacity: .46, roughness: .06, metalness: .15, depthWrite: false });
+          if (isLamp) return new blockT.MeshStandardMaterial({ map, color: 0xffffff, roughness: .5, metalness: 0, emissive: 0xffc57a, emissiveMap: map, emissiveIntensity: 1.25 });
+          return new blockT.MeshStandardMaterial({ map, roughness: .88, metalness: 0 });
+        };
+        const side = make(sideMap);
+        const top = type.top ? make(topMap) : side;
+        const bottom = type.bottom ? make(bottomMap) : side;
+        blockWorld.materials[type.id] = [side, side, top, bottom, side, side];
+      });
+    }
+
+    function getBlockGeometry(w, h, d) {
+      const key = `${w},${h},${d}`;
+      if (blockWorld.geometries.has(key)) return blockWorld.geometries.get(key);
+      const geometry = new blockT.BoxGeometry(1, 1, 1);
+      const uv = geometry.attributes.uv;
+      const dims = [[d, h], [d, h], [w, d], [w, d], [w, h], [w, h]];
+      for (let f = 0; f < 6; f += 1) {
+        for (let i = 0; i < 4; i += 1) {
+          const idx = f * 4 + i;
+          uv.setXY(idx, uv.getX(idx) * dims[f][0], uv.getY(idx) * dims[f][1]);
+        }
+      }
+      uv.needsUpdate = true;
+      blockWorld.geometries.set(key, geometry);
+      return geometry;
+    }
+
+    function buildBlockEnvironment(scene) {
+      const T = blockT;
+      const rng = blockSeededRandom(4242);
+      const mountains = new T.Group();
+      const mCols = [0x46586f, 0x3d4f64, 0x50627a, 0x37485c];
+      const capMat = new T.MeshStandardMaterial({ color: 0xe9d0bd, roughness: 1, metalness: 0, flatShading: true });
+      for (let i = 0; i < 11; i += 1) {
+        const angle = (i / 11) * Math.PI * 2 + rng() * .35;
+        const radius = 96 + rng() * 28;
+        const height = 26 + rng() * 24;
+        const base = 16 + rng() * 12;
+        const m = new T.Mesh(new T.ConeGeometry(base, height, 7, 1), new T.MeshStandardMaterial({ color: mCols[i % mCols.length], roughness: 1, metalness: 0, flatShading: true }));
+        m.position.set(Math.cos(angle) * radius, height / 2 - 1.5, Math.sin(angle) * radius);
+        m.rotation.y = rng() * Math.PI;
+        mountains.add(m);
+        const cap = new T.Mesh(new T.ConeGeometry(base * .34, height * .32, 7, 1), capMat);
+        cap.position.set(m.position.x, height * .84 - 1.5, m.position.z);
+        cap.rotation.y = m.rotation.y;
+        mountains.add(cap);
+      }
+      scene.add(mountains);
+
+      const forest = new T.Group();
+      const trunkMat = new T.MeshStandardMaterial({ color: 0x5b3f2a, roughness: 1, metalness: 0 });
+      const pineMats = [0x2f5a3b, 0x386846, 0x42774f].map((color) => new T.MeshStandardMaterial({ color, roughness: 1, metalness: 0, flatShading: true }));
+      const leafMats = [0x3f7047, 0x4a7d52, 0x356340].map((color) => new T.MeshStandardMaterial({ color, roughness: 1, metalness: 0, flatShading: true }));
+      for (let i = 0; i < 36; i += 1) {
+        const angle = (i / 36) * Math.PI * 2 + rng() * .24;
+        const radius = 35 + rng() * 27;
+        const x = Math.cos(angle) * radius, z = Math.sin(angle) * radius;
+        const scale = .85 + rng() * .95;
+        const g = new T.Group();
+        if (rng() > .3) {
+          const trunk = new T.Mesh(new T.CylinderGeometry(.28, .42, 3.2, 6), trunkMat);
+          trunk.position.y = 1.6; trunk.castShadow = true; g.add(trunk);
+          [[2.2, 2.7, 3.4], [1.65, 2.3, 5.0], [1.1, 1.9, 6.5]].forEach(([r, h, y], idx) => {
+            const cone = new T.Mesh(new T.ConeGeometry(r, h, 7), pineMats[idx]);
+            cone.position.y = y; cone.castShadow = true; g.add(cone);
+          });
+        } else {
+          const trunk = new T.Mesh(new T.CylinderGeometry(.3, .46, 3.6, 6), trunkMat);
+          trunk.position.y = 1.8; trunk.castShadow = true; g.add(trunk);
+          for (let k = 0; k < 3; k += 1) {
+            const blob = new T.Mesh(new T.IcosahedronGeometry(1.7 + rng() * .7, 0), leafMats[k % leafMats.length]);
+            blob.position.set((rng() - .5) * 1.8, 4.4 + k * 1.1 + rng() * .4, (rng() - .5) * 1.8);
+            blob.castShadow = true; g.add(blob);
+          }
+        }
+        g.position.set(x, 0, z);
+        g.rotation.y = rng() * Math.PI;
+        g.scale.setScalar(scale);
+        forest.add(g);
+      }
+      scene.add(forest);
+
+      const rockMat = new T.MeshStandardMaterial({ color: 0x7a7c78, roughness: 1, metalness: 0, flatShading: true });
+      const rockMatDark = new T.MeshStandardMaterial({ color: 0x60635f, roughness: 1, metalness: 0, flatShading: true });
+      const rocks = new T.Group();
+      for (let i = 0; i < 22; i += 1) {
+        const angle = rng() * Math.PI * 2;
+        const radius = 33 + rng() * 16;
+        const rock = new T.Mesh(new T.DodecahedronGeometry(.6 + rng() * 1.1, 0), i % 2 ? rockMat : rockMatDark);
+        rock.position.set(Math.cos(angle) * radius, .35 + rng() * .25, Math.sin(angle) * radius);
+        rock.scale.set(1 + rng() * .5, .65 + rng() * .5, 1 + rng() * .4);
+        rock.rotation.set(rng() * Math.PI, rng() * Math.PI, rng() * Math.PI);
+        rocks.add(rock);
+      }
+      scene.add(rocks);
+
+      const clouds = new T.Group();
+      const cloudMat = new T.MeshStandardMaterial({ color: 0xf1d7c4, roughness: 1, metalness: 0, transparent: true, opacity: .82 });
+      const puffGeo = new T.SphereGeometry(1, 8, 6);
+      for (let i = 0; i < 9; i += 1) {
+        const cloud = new T.Group();
+        const puffs = 3 + ((rng() * 3) | 0);
+        for (let k = 0; k < puffs; k += 1) {
+          const puff = new T.Mesh(puffGeo, cloudMat);
+          puff.position.set((k - (puffs - 1) / 2) * 2.3 + (rng() - .5), (rng() - .5) * .8, (rng() - .5) * 1.8);
+          puff.scale.set(2.1 + rng() * 1.5, 1 + rng() * .8, 1.7 + rng() * 1.2);
+          cloud.add(puff);
+        }
+        const angle = (i / 9) * Math.PI * 2 + rng() * .5;
+        const radius = 58 + rng() * 36;
+        cloud.position.set(Math.cos(angle) * radius, 31 + rng() * 15, Math.sin(angle) * radius);
+        cloud.scale.setScalar(.85 + rng() * .85);
+        clouds.add(cloud);
+      }
+      scene.add(clouds);
+      blockWorld.clouds = clouds;
+
+      const fireCanvas = document.createElement("canvas");
+      fireCanvas.width = 64; fireCanvas.height = 64;
+      const fireCtx = fireCanvas.getContext("2d");
+      const fireGrad = fireCtx.createRadialGradient(32, 32, 0, 32, 32, 32);
+      fireGrad.addColorStop(0, "rgba(255,244,200,1)");
+      fireGrad.addColorStop(.3, "rgba(255,214,130,.8)");
+      fireGrad.addColorStop(1, "rgba(255,180,90,0)");
+      fireCtx.fillStyle = fireGrad; fireCtx.fillRect(0, 0, 64, 64);
+      const fireTex = new T.CanvasTexture(fireCanvas);
+      const positions = new Float32Array(84 * 3);
+      for (let i = 0; i < 84; i += 1) {
+        const angle = rng() * Math.PI * 2;
+        const radius = 4 + rng() * 26;
+        positions[i * 3] = Math.cos(angle) * radius;
+        positions[i * 3 + 1] = .8 + rng() * 3.8;
+        positions[i * 3 + 2] = Math.sin(angle) * radius;
+      }
+      const fireGeo = new T.BufferGeometry();
+      fireGeo.setAttribute("position", new T.BufferAttribute(positions, 3));
+      const fireflies = new T.Points(fireGeo, new T.PointsMaterial({ map: fireTex, size: .55, transparent: true, opacity: .85, depthWrite: false, blending: T.AdditiveBlending, color: 0xffd088, sizeAttenuation: true }));
+      scene.add(fireflies);
+      blockWorld.fireflies = fireflies;
+    }
+
+    function createBlockAvatar(key) {
+      const T = blockT;
+      const group = new T.Group();
+      const isGirl = key === "girl";
+      const mat = (color, extra = {}) => new T.MeshStandardMaterial({ color, roughness: .84, metalness: 0, ...extra });
+      const mats = {
+        skin: mat(isGirl ? 0xf3c9a8 : 0xe8b58f),
+        hair: mat(isGirl ? 0x33231c : 0x16171d),
+        top: mat(isGirl ? 0xc54752 : 0x3d6da8),
+        pants: mat(isGirl ? 0xa63a45 : 0x325a8d),
+        trim: mat(0xf3e5d2),
+        dark: mat(0x24211f),
+        white: mat(0xffffff),
+        blush: mat(0xe98e8e),
+        gold: mat(0xd8b16a, { roughness: .5, metalness: .3 }),
+      };
+      const unit = blockWorld.unitBox;
+      const box = (parent, w, h, d, material, x, y, z) => {
+        const mesh = new T.Mesh(unit, material);
+        mesh.scale.set(w, h, d);
+        mesh.position.set(x, y, z);
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        parent.add(mesh);
+        return mesh;
+      };
+      const legL = new T.Group(); legL.position.set(-.13, .46, 0); group.add(legL);
+      const legR = new T.Group(); legR.position.set(.13, .46, 0); group.add(legR);
+      [legL, legR].forEach((leg) => {
+        box(leg, .22, .44, .24, mats.pants, 0, -.23, 0);
+        box(leg, .23, .06, .25, mats.trim, 0, -.36, 0);
+        box(leg, .24, .08, .32, mats.trim, 0, -.42, .04);
+      });
+      const torso = box(group, .5, .52, .32, mats.top, 0, .72, 0);
+      box(group, .34, .06, .03, mats.trim, 0, .94, .165);
+      box(group, .06, .06, .03, mats.trim, 0, .82, .168);
+      box(group, .06, .06, .03, mats.trim, 0, .7, .168);
+      box(group, .06, .06, .03, mats.trim, 0, .58, .168);
+      box(group, .52, .07, .34, mats.trim, 0, .48, 0);
+      const armL = new T.Group(); armL.position.set(-.35, .92, 0); group.add(armL);
+      const armR = new T.Group(); armR.position.set(.35, .92, 0); group.add(armR);
+      [armL, armR].forEach((arm) => {
+        box(arm, .16, .36, .2, mats.top, 0, -.18, 0);
+        box(arm, .17, .05, .21, mats.trim, 0, -.34, 0);
+        box(arm, .14, .13, .16, mats.skin, 0, -.44, 0);
+      });
+      armL.rotation.z = .09; armR.rotation.z = -.09;
+      const head = new T.Group(); head.position.set(0, 1, 0); group.add(head);
+      box(head, .74, .66, .7, mats.skin, 0, .33, 0);
+      box(head, .08, .15, .12, mats.skin, -.39, .3, 0);
+      box(head, .08, .15, .12, mats.skin, .39, .3, 0);
+      [-1, 1].forEach((side) => {
+        box(head, .085, .11, .025, mats.dark, side * .16, .35, .352);
+        box(head, .025, .035, .015, mats.white, side * .16 - .018, .375, .368);
+        box(head, .11, .05, .02, mats.blush, side * .25, .25, .352);
+      });
+      box(head, .1, .035, .02, mats.dark, 0, .19, .354);
+      if (isGirl) {
+        box(head, .8, .18, .78, mats.hair, 0, .68, 0);
+        box(head, .8, .7, .17, mats.hair, 0, .35, -.37);
+        box(head, .14, .58, .3, mats.hair, -.4, .32, .02);
+        box(head, .14, .58, .3, mats.hair, .4, .32, .02);
+        box(head, .42, .16, .09, mats.hair, -.14, .59, .34);
+        box(head, .34, .14, .09, mats.hair, .2, .6, .34);
+        box(head, .13, .3, .09, mats.hair, -.33, .48, .34);
+        box(head, .13, .26, .09, mats.hair, .33, .5, .34);
+        box(head, .14, .09, .07, mats.trim, .3, .73, .16);
+      } else {
+        box(head, .8, .17, .78, mats.hair, 0, .69, 0);
+        box(head, .8, .42, .17, mats.hair, 0, .47, -.36);
+        box(head, .13, .36, .22, mats.hair, -.41, .52, .05);
+        box(head, .13, .36, .22, mats.hair, .41, .52, .05);
+        box(head, .42, .15, .09, mats.hair, -.15, .6, .34);
+        box(head, .34, .13, .09, mats.hair, .19, .61, .34);
+        box(head, .12, .24, .09, mats.hair, -.34, .5, .34);
+        box(head, .12, .2, .09, mats.hair, .34, .52, .34);
+        box(head, .26, .2, .26, mats.hair, 0, .86, -.1);
+        box(head, .28, .05, .28, mats.gold, 0, .78, -.1);
+        box(head, .12, .12, .12, mats.hair, 0, .99, -.1);
+      }
+      group.scale.setScalar(.88);
+      const spawn = blockSpawn(key);
+      group.position.set(spawn.x, 0, spawn.z);
+      group.rotation.y = spawn.ry;
+      return { key, group, parts: { legL, legR, armL, armR, head, torso } };
+    }
+
+    function blockClamp(value, min, max) {
+      return Math.max(min, Math.min(max, value));
+    }
+
+    function blockAabb(data) {
+      const odd = (data.rot || 0) % 2 === 1;
+      const cx = data.x + data.w / 2, cz = data.z + data.d / 2;
+      const hx = (odd ? data.d : data.w) / 2, hz = (odd ? data.w : data.d) / 2;
+      return { minX: cx - hx, maxX: cx + hx, minY: data.y, maxY: data.y + data.h, minZ: cz - hz, maxZ: cz + hz };
+    }
+
+    function blockOverlap(a, b) {
+      return a.minX < b.maxX - 1e-5 && a.maxX > b.minX + 1e-5
+        && a.minY < b.maxY - 1e-5 && a.maxY > b.minY + 1e-5
+        && a.minZ < b.maxZ - 1e-5 && a.maxZ > b.minZ + 1e-5;
+    }
+
+    function blockNormalize(raw, id) {
+      const int = (value, min, max, fallback) => {
+        const n = Math.round(Number(value));
+        return Number.isFinite(n) ? blockClamp(n, min, max) : fallback;
+      };
+      return {
+        id,
+        type: BLOCK_TYPE_IDS.has(raw?.type) ? raw.type : "stone",
+        x: int(raw?.x, -32, 32, 0),
+        y: int(raw?.y, 0, 28, 0),
+        z: int(raw?.z, -32, 32, 0),
+        w: int(raw?.w, 1, 8, 1),
+        h: int(raw?.h, 1, 8, 1),
+        d: int(raw?.d, 1, 8, 1),
+        rot: int(raw?.rot, 0, 3, 0),
+        createdBy: typeof raw?.createdBy === "string" ? raw.createdBy : "",
+      };
+    }
+
+    function blockCloudPayload(data, createdBy) {
+      return {
+        type: data.type, x: data.x, y: data.y, z: data.z,
+        w: data.w, h: data.h, d: data.d, rot: data.rot || 0,
+        createdBy: createdBy || data.createdBy || user?.uid || "local",
+        updatedAt: fs.serverTimestamp(),
+      };
+    }
+
+    function blockSame(a, b) {
+      return Boolean(a && b) && a.type === b.type && a.x === b.x && a.y === b.y && a.z === b.z
+        && a.w === b.w && a.h === b.h && a.d === b.d && a.rot === b.rot && a.createdBy === b.createdBy;
+    }
+
+    function blockValidate(data, ignoreId = null, skipPlayers = false) {
+      if (!data || !BLOCK_TYPE_IDS.has(data.type)) return false;
+      if (![data.x, data.y, data.z, data.w, data.h, data.d, data.rot].every(Number.isInteger)) return false;
+      if (data.w < 1 || data.w > 8 || data.h < 1 || data.h > 8 || data.d < 1 || data.d > 8 || data.rot < 0 || data.rot > 3) return false;
+      const box = blockAabb(data);
+      if (box.minX < -30 - 1e-6 || box.maxX > 32 + 1e-6 || box.minZ < -30 - 1e-6 || box.maxZ > 32 + 1e-6 || box.minY < 0 || box.maxY > 26 + 1e-6) return false;
+      for (const [id, collider] of blockWorld.colliders) {
+        if (id === ignoreId) continue;
+        if (blockOverlap(box, collider)) return false;
+      }
+      if (!skipPlayers) {
+        for (const key of ["girl", "boy"]) {
+          const p = blockWorld.players[key];
+          if (!p) continue;
+          const playerBox = { minX: p.x - .32, maxX: p.x + .32, minY: p.y, maxY: p.y + 1.62, minZ: p.z - .32, maxZ: p.z + .32 };
+          if (blockOverlap(box, playerBox)) return false;
+        }
+      }
+      return true;
+    }
+
+    function blockMountMesh(data) {
+      if (!blockT || !blockWorld.scene) return null;
+      let mesh = blockWorld.objects.get(data.id);
+      if (!mesh) {
+        mesh = new blockT.Mesh(getBlockGeometry(data.w, data.h, data.d), blockWorld.materials[data.type] || blockWorld.materials.stone);
+        mesh.userData.blockId = data.id;
+        blockWorld.blocksGroup.add(mesh);
+        blockWorld.objects.set(data.id, mesh);
+      } else {
+        const geometry = getBlockGeometry(data.w, data.h, data.d);
+        if (mesh.geometry !== geometry) mesh.geometry = geometry;
+        mesh.material = blockWorld.materials[data.type] || blockWorld.materials.stone;
+      }
+      mesh.castShadow = data.type !== "glass";
+      mesh.receiveShadow = true;
+      mesh.position.set(data.x + data.w / 2, data.y + data.h / 2, data.z + data.d / 2);
+      mesh.rotation.y = (data.rot || 0) * Math.PI / 2;
+      mesh.scale.set(data.w, data.h, data.d);
+      mesh.visible = true;
+      return mesh;
+    }
+
+    function syncBlockObject(id) {
+      const data = blockWorld.blocks.get(id);
+      if (!data) {
+        const mesh = blockWorld.objects.get(id);
+        if (mesh) {
+          blockWorld.blocksGroup.remove(mesh);
+          blockWorld.objects.delete(id);
+        }
+        blockWorld.colliders.delete(id);
+        if (blockWorld.selectedId === id) selectBlock(null);
+      } else {
+        blockMountMesh(data);
+        blockWorld.colliders.set(id, { ...blockAabb(data), id });
+        if (blockWorld.selectedId === id) {
+          updateBlockSelectionOutline();
+          updateBlockInspectorUi();
+        }
+      }
+      blockWorld.ghostDirty = true;
+    }
+
+    function rebuildBlockObjects() {
+      if (!blockT || !blockWorld.scene) return;
+      for (const mesh of blockWorld.objects.values()) blockWorld.blocksGroup.remove(mesh);
+      blockWorld.objects.clear();
+      blockWorld.colliders.clear();
+      blockWorld.blocks.forEach((data, id) => {
+        blockMountMesh(data);
+        blockWorld.colliders.set(id, { ...blockAabb(data), id });
+      });
+      updateBlockSelectionOutline();
+      blockWorld.ghostDirty = true;
+    }
+
+    function updateBlockSelectionOutline() {
+      const outline = blockWorld.outline;
+      if (!outline) return;
+      const data = blockWorld.selectedId ? blockWorld.blocks.get(blockWorld.selectedId) : null;
+      if (!data) { outline.visible = false; return; }
+      outline.visible = true;
+      outline.position.set(data.x + data.w / 2, data.y + data.h / 2, data.z + data.d / 2);
+      outline.rotation.y = (data.rot || 0) * Math.PI / 2;
+      outline.scale.set(data.w + .07, data.h + .07, data.d + .07);
+    }
+
+    function updateBlockInspectorUi() {
+      const panel = document.getElementById("bh-inspector");
+      if (!panel) return;
+      const data = blockWorld.selectedId ? blockWorld.blocks.get(blockWorld.selectedId) : null;
+      if (!data) { panel.hidden = true; return; }
+      panel.hidden = false;
+      const nameEl = document.getElementById("bh-insp-name");
+      if (nameEl) nameEl.textContent = blockTypeName(data.type);
+      const wEl = document.getElementById("bh-dim-w");
+      const hEl = document.getElementById("bh-dim-h");
+      const dEl = document.getElementById("bh-dim-d");
+      if (wEl) wEl.textContent = String(data.w);
+      if (hEl) hEl.textContent = String(data.h);
+      if (dEl) dEl.textContent = String(data.d);
+    }
+
+    function selectBlock(id) {
+      const data = id ? blockWorld.blocks.get(id) : null;
+      blockWorld.selectedId = data ? id : null;
+      if (data) {
+        blockWorld.brush = { type: data.type, w: data.w, h: data.h, d: data.d, rot: 0 };
+        updateBlockPaletteUi();
+      }
+      updateBlockSelectionOutline();
+      updateBlockInspectorUi();
+    }
+
+    function stepSelectedDim(dim, delta) {
+      const data = blockWorld.selectedId ? blockWorld.blocks.get(blockWorld.selectedId) : null;
+      if (!data) return;
+      const next = { ...data, [dim]: blockClamp(data[dim] + delta, 1, 8) };
+      if (next[dim] === data[dim]) return;
+      if (!blockValidate(next, data.id)) {
+        showBhStatus(copyText("blockStatusNoRoom", "No room there. Try another spot."));
+        return;
+      }
+      updateBlockData(next);
+    }
+
+    function rotateSelectedBlock() {
+      const data = blockWorld.selectedId ? blockWorld.blocks.get(blockWorld.selectedId) : null;
+      if (!data) return;
+      const next = { ...data, rot: (data.rot + 1) % 4 };
+      if (!blockValidate(next, data.id)) {
+        showBhStatus(copyText("blockStatusNoRoom", "No room there. Try another spot."));
+        return;
+      }
+      updateBlockData(next);
+    }
+
+    function duplicateSelectedBlock() {
+      const data = blockWorld.selectedId ? blockWorld.blocks.get(blockWorld.selectedId) : null;
+      if (!data) return;
+      if (blockWorld.blocks.size >= BLOCK_LIMIT) {
+        showBhStatus(copyText("blockStatusLimit", "The world is full. Remove a block first."));
+        return;
+      }
+      const stepX = data.rot % 2 ? data.d : data.w;
+      const stepZ = data.rot % 2 ? data.w : data.d;
+      const spots = [
+        { x: data.x + stepX, y: data.y, z: data.z }, { x: data.x - stepX, y: data.y, z: data.z },
+        { x: data.x, y: data.y, z: data.z + stepZ }, { x: data.x, y: data.y, z: data.z - stepZ },
+        { x: data.x + stepX, y: data.y, z: data.z + stepZ }, { x: data.x - stepX, y: data.y, z: data.z + stepZ },
+        { x: data.x + stepX, y: data.y, z: data.z - stepZ }, { x: data.x - stepX, y: data.y, z: data.z - stepZ },
+        { x: data.x, y: data.y + data.h, z: data.z },
+      ];
+      for (const spot of spots) {
+        const candidate = { type: data.type, x: spot.x, y: spot.y, z: spot.z, w: data.w, h: data.h, d: data.d, rot: data.rot };
+        if (!blockValidate(candidate)) continue;
+        const id = createBlock(candidate);
+        if (id) selectBlock(id);
+        return;
+      }
+      showBhStatus(copyText("blockStatusNoRoom", "No room there. Try another spot."));
+    }
+
+    function createBlock(data, options = {}) {
+      if (blockWorld.blocks.size >= BLOCK_LIMIT) {
+        showBhStatus(copyText("blockStatusLimit", "The world is full. Remove a block first."));
+        return null;
+      }
+      const id = options.id || `b-${Date.now().toString(36)}-${(blockWorld.localSeq++).toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
+      if (blockWorld.blocks.has(id)) return null;
+      const record = { ...data, id, createdBy: options.createdBy || user?.uid || "local" };
+      blockWorld.blocks.set(id, record);
+      syncBlockObject(id);
+      if (blockWorld.mode === "cloud" && blockWorld.syncing && user && fs && !options.fromCloud) {
+        fs.setDoc(fs.doc(db, "blockWorldBlocks", id), blockCloudPayload(record, record.createdBy)).catch(() => {
+          if (blockWorld.blocks.get(id) === record) {
+            blockWorld.blocks.delete(id);
+            syncBlockObject(id);
+          }
+          showBhStatus(copyText("blockStatusSaveError", "That change could not reach the shared world."));
+        });
+      }
+      return id;
+    }
+
+    function updateBlockData(next) {
+      const previous = blockWorld.blocks.get(next.id);
+      if (!previous) return false;
+      const record = { ...previous, ...next };
+      blockWorld.blocks.set(record.id, record);
+      syncBlockObject(record.id);
+      if (blockWorld.mode === "cloud" && blockWorld.syncing && user && fs) {
+        fs.setDoc(fs.doc(db, "blockWorldBlocks", record.id), blockCloudPayload(record, record.createdBy)).catch(() => {
+          if (blockWorld.blocks.get(record.id) === record) {
+            blockWorld.blocks.set(previous.id, previous);
+            syncBlockObject(previous.id);
+          }
+          showBhStatus(copyText("blockStatusSaveError", "That change could not reach the shared world."));
+        });
+      }
+      return true;
+    }
+
+    function deleteBlock(id) {
+      const previous = blockWorld.blocks.get(id);
+      if (!previous) return;
+      blockWorld.blocks.delete(id);
+      syncBlockObject(id);
+      if (blockWorld.selectedId === id) selectBlock(null);
+      if (blockWorld.mode === "cloud" && blockWorld.syncing && user && fs) {
+        fs.deleteDoc(fs.doc(db, "blockWorldBlocks", id)).catch(() => {
+          if (!blockWorld.blocks.has(id)) {
+            blockWorld.blocks.set(id, previous);
+            syncBlockObject(id);
+          }
+          showBhStatus(copyText("blockStatusSaveError", "That change could not reach the shared world."));
+        });
+      }
+    }
+
+    function blockRaycast(ndcX, ndcY) {
+      if (!blockT || !blockWorld.scene || !blockWorld.camera) return null;
+      const ray = blockWorld.raycaster;
+      ray.setFromCamera(new blockT.Vector2(ndcX, ndcY), blockWorld.camera);
+      const targets = [blockWorld.ground, ...blockWorld.blocksGroup.children].filter((object) => object && object.visible);
+      const hits = ray.intersectObjects(targets, false);
+      return hits.length ? hits[0] : null;
+    }
+
+    function blockPlacementFromHit(hit) {
+      if (!hit) return null;
+      const brush = blockWorld.brush;
+      const type = brush.type, w = brush.w, h = brush.h, d = brush.d;
+      let base;
+      let axes = ["x", "z"];
+      const id = hit.object?.userData?.blockId;
+      if (!id) {
+        base = { type, x: Math.round(hit.point.x - w / 2), y: 0, z: Math.round(hit.point.z - d / 2), w, h, d, rot: 0 };
+      } else {
+        const collider = blockWorld.colliders.get(id);
+        if (!collider) return null;
+        const normal = hit.face?.normal ? hit.face.normal.clone().transformDirection(hit.object.matrixWorld) : new blockT.Vector3(0, 1, 0);
+        const nx = Math.round(normal.x), ny = Math.round(normal.y), nz = Math.round(normal.z);
+        const p = hit.point;
+        if (ny !== 0) {
+          base = { type, x: Math.round(p.x - w / 2), y: ny > 0 ? Math.round(collider.maxY) : Math.round(collider.minY) - h, z: Math.round(p.z - d / 2), w, h, d, rot: 0 };
+          axes = ["x", "z"];
+        } else if (nx !== 0) {
+          base = { type, x: nx > 0 ? Math.round(collider.maxX) : Math.round(collider.minX) - w, y: Math.round(p.y - h / 2), z: Math.round(p.z - d / 2), w, h, d, rot: 0 };
+          axes = ["y", "z"];
+        } else {
+          base = { type, x: Math.round(p.x - w / 2), y: Math.round(p.y - h / 2), z: nz > 0 ? Math.round(collider.maxZ) : Math.round(collider.minZ) - d, w, h, d, rot: 0 };
+          axes = ["x", "y"];
+        }
+      }
+      const offsets = [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]];
+      let first = null;
+      for (const [oa, ob] of offsets) {
+        const candidate = { ...base };
+        if (axes[0] === "x") candidate.x += oa; else if (axes[0] === "y") candidate.y += oa; else candidate.z += oa;
+        if (axes[1] === "x") candidate.x += ob; else if (axes[1] === "y") candidate.y += ob; else candidate.z += ob;
+        if (!first) first = candidate;
+        if (blockValidate(candidate)) return { data: candidate, valid: true };
+      }
+      return first ? { data: first, valid: false } : null;
+    }
+
+    function setBlockGhost(candidate) {
+      blockWorld.ghostCandidate = candidate;
+      const ghost = blockWorld.ghost;
+      if (!ghost) return;
+      const { data, valid } = candidate;
+      ghost.visible = true;
+      ghost.position.set(data.x + data.w / 2, data.y + data.h / 2, data.z + data.d / 2);
+      ghost.rotation.y = 0;
+      ghost.scale.set(data.w, data.h, data.d);
+      ghost.material.color.setHex(valid ? 0x8fe08c : 0xff8172);
+      ghost.material.opacity = valid ? .4 : .3;
+      const edges = ghost.children[0];
+      if (edges?.material) edges.material.color.setHex(valid ? 0xd6ffd2 : 0xffc7bd);
+    }
+
+    function hideBlockGhost() {
+      blockWorld.ghostCandidate = null;
+      if (blockWorld.ghost) blockWorld.ghost.visible = false;
+    }
+
+    function updateBlockGhostFromHover() {
+      blockWorld.ghostDirty = false;
+      if (blockWorld.tool !== "build" || !blockWorld.hover.inside || !blockWorld.hover.valid || blockWorld.drag.active || blockWorld.drag.orbit || document.body.classList.contains("bh-touch")) {
+        hideBlockGhost();
+        return;
+      }
+      const hit = blockRaycast(blockWorld.hover.x, blockWorld.hover.y);
+      const candidate = hit ? blockPlacementFromHit(hit) : null;
+      if (!candidate || candidate.data.y < -1 || Math.abs(candidate.data.x) > 40 || Math.abs(candidate.data.z) > 40) {
+        hideBlockGhost();
+        return;
+      }
+      setBlockGhost(candidate);
+    }
+
+    function performBlockTap(clientX, clientY) {
+      if (!blockT || !blockWorld.scene || !blockWorld.visible) return;
+      const rect = blockWorld.canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const ndcX = ((clientX - rect.left) / rect.width) * 2 - 1;
+      const ndcY = -(((clientY - rect.top) / rect.height) * 2 - 1);
+      const hit = blockRaycast(ndcX, ndcY);
+      if (blockWorld.tool === "break") {
+        const id = hit?.object?.userData?.blockId;
+        if (id) deleteBlock(id);
+        return;
+      }
+      if (blockWorld.tool === "select") {
+        const id = hit?.object?.userData?.blockId;
+        selectBlock(id || null);
+        return;
+      }
+      if (!hit) { hideBlockGhost(); return; }
+      const candidate = blockPlacementFromHit(hit);
+      if (!candidate) return;
+      if (!candidate.valid) {
+        showBhStatus(copyText("blockStatusNoRoom", "No room there. Try another spot."));
+        return;
+      }
+      if (blockWorld.blocks.size >= BLOCK_LIMIT) {
+        showBhStatus(copyText("blockStatusLimit", "The world is full. Remove a block first."));
+        return;
+      }
+      createBlock(candidate.data);
+      blockWorld.ghostDirty = true;
+      blockWorld.hover.dirty = true;
+    }
+
+    function resetBlockStick() {
+      blockWorld.stick.active = false;
+      blockWorld.stick.pointerId = null;
+      blockWorld.stick.x = 0;
+      blockWorld.stick.y = 0;
+      const knob = document.getElementById("bh-stick-knob");
+      if (knob) knob.style.transform = "";
+    }
+
+    function centerBlockCamera() {
+      const p = blockWorld.players[blockWorld.activeKey] || blockWorld.players.boy;
+      blockWorld.orbit.theta = .42;
+      blockWorld.orbit.elev = .5;
+      blockWorld.orbit.dist = 23;
+      blockWorld.orbit.tx = p.x;
+      blockWorld.orbit.ty = p.y + 1.15;
+      blockWorld.orbit.tz = p.z;
+      blockWorld.ghostDirty = true;
+    }
+
+    function bindBlockBuilderEvents() {
+      const canvas = blockWorld.canvas;
+      $$(".bh-tool[data-bh-tool]").forEach((button) => button.addEventListener("click", (event) => {
+        event.preventDefault();
+        setBlockTool(button.dataset.bhTool);
+      }));
+      blockWorld.worldEl.querySelectorAll("[data-bh-ui]").forEach((button) => button.addEventListener("click", (event) => {
+        event.preventDefault();
+        const action = button.dataset.bhUi;
+        if (action === "cabin") addBlockCabinKit();
+        else if (action === "center") centerBlockCamera();
+        else if (action === "reset") requestBlockWorldReset();
+      }));
+      document.getElementById("bh-palette")?.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-bh-block]");
+        if (button) selectBlockType(button.dataset.bhBlock);
+      });
+      document.getElementById("bh-inspector")?.addEventListener("click", (event) => {
+        if (event.target.closest('[data-bh-insp="close"]')) { selectBlock(null); return; }
+        const action = event.target.closest("[data-bh-insp]");
+        if (action) {
+          const kind = action.dataset.bhInsp;
+          if (kind === "rotate") rotateSelectedBlock();
+          else if (kind === "duplicate") duplicateSelectedBlock();
+          else if (kind === "delete" && blockWorld.selectedId) { deleteBlock(blockWorld.selectedId); selectBlock(null); }
+          return;
+        }
+        const step = event.target.closest("[data-bh-dim]");
+        if (step) stepSelectedDim(step.dataset.bhDim, Number(step.dataset.bhDelta));
+      });
+      document.getElementById("bh-retry")?.addEventListener("click", () => {
+        blockWorld.loadPromise = null;
+        loadBlockThree();
+      });
+
+      canvas.addEventListener("contextmenu", (event) => event.preventDefault());
+      canvas.addEventListener("pointerleave", () => {
+        blockWorld.hover.inside = false;
+        blockWorld.ghostDirty = true;
+        hideBlockGhost();
+      });
+      canvas.addEventListener("pointerdown", (event) => {
+        if (!blockWorld.visible) return;
+        if (event.pointerType !== "touch") event.preventDefault();
+        try { canvas.setPointerCapture(event.pointerId); } catch {}
+        blockWorld.pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+        blockWorld.hover.dirty = true;
+        if (blockWorld.pointers.size === 2) {
+          const pts = [...blockWorld.pointers.values()];
+          blockWorld.drag.active = true;
+          blockWorld.drag.id = null;
+          blockWorld.drag.moved = true;
+          blockWorld.drag.pinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+          return;
+        }
+        if (blockWorld.pointers.size > 2) return;
+        blockWorld.drag.active = true;
+        blockWorld.drag.id = event.pointerId;
+        blockWorld.drag.pointerType = event.pointerType;
+        blockWorld.drag.button = event.button;
+        blockWorld.drag.startX = blockWorld.drag.lastX = event.clientX;
+        blockWorld.drag.startY = blockWorld.drag.lastY = event.clientY;
+        blockWorld.drag.startTime = performance.now();
+        blockWorld.drag.moved = false;
+        blockWorld.ghostDirty = true;
+      });
+      canvas.addEventListener("pointermove", (event) => {
+        if (blockWorld.pointers.has(event.pointerId)) blockWorld.pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+        if (blockWorld.pointers.size === 2 && blockWorld.drag.active) {
+          const pts = [...blockWorld.pointers.values()];
+          const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+          if (dist > 0 && blockWorld.drag.pinchDist > 0) {
+            blockWorld.orbit.dist = blockClamp(blockWorld.orbit.dist * (blockWorld.drag.pinchDist / dist), 7, 34);
+            blockWorld.drag.pinchDist = dist;
+            blockWorld.ghostDirty = true;
+          }
+          return;
+        }
+        if (event.pointerType !== "touch") {
+          const rect = canvas.getBoundingClientRect();
+          if (rect.width && rect.height) {
+            blockWorld.hover.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+            blockWorld.hover.y = -(((event.clientY - rect.top) / rect.height) * 2 - 1);
+            blockWorld.hover.inside = true;
+            blockWorld.hover.valid = true;
+            blockWorld.hover.dirty = true;
+            blockWorld.ghostDirty = true;
+          }
+        } else {
+          blockWorld.hover.inside = false;
+        }
+        if (blockWorld.drag.active && blockWorld.drag.id === event.pointerId) {
+          const dx = event.clientX - blockWorld.drag.lastX;
+          const dy = event.clientY - blockWorld.drag.lastY;
+          blockWorld.drag.lastX = event.clientX;
+          blockWorld.drag.lastY = event.clientY;
+          const total = Math.hypot(event.clientX - blockWorld.drag.startX, event.clientY - blockWorld.drag.startY);
+          if (total > 7) blockWorld.drag.moved = true;
+          if (blockWorld.drag.moved) {
+            blockWorld.orbit.theta -= dx * .006;
+            blockWorld.orbit.elev = blockClamp(blockWorld.orbit.elev + dy * .004, .2, 1.18);
+            blockWorld.ghostDirty = true;
+          }
+        }
+      });
+      const endCanvasPointer = (event) => {
+        blockWorld.pointers.delete(event.pointerId);
+        try { canvas.releasePointerCapture(event.pointerId); } catch {}
+        const drag = blockWorld.drag;
+        if (blockWorld.pointers.size === 0) {
+          const wasTap = drag.active && drag.id === event.pointerId && !drag.moved && event.type !== "pointercancel"
+            && (drag.pointerType === "touch" || drag.button === 0);
+          drag.active = false;
+          drag.id = null;
+          if (wasTap) performBlockTap(event.clientX, event.clientY);
+          blockWorld.ghostDirty = true;
+        } else if (blockWorld.pointers.size === 1) {
+          const [id, pt] = [...blockWorld.pointers.entries()][0];
+          drag.id = id;
+          drag.lastX = pt.x;
+          drag.lastY = pt.y;
+          drag.startX = pt.x;
+          drag.startY = pt.y;
+          drag.moved = true;
+        }
+      };
+      canvas.addEventListener("pointerup", endCanvasPointer);
+      canvas.addEventListener("pointercancel", endCanvasPointer);
+      canvas.addEventListener("wheel", (event) => {
+        if (!blockWorld.visible) return;
+        event.preventDefault();
+        blockWorld.orbit.dist = blockClamp(blockWorld.orbit.dist * Math.exp(event.deltaY * .0012), 7, 34);
+        blockWorld.ghostDirty = true;
+      }, { passive: false });
+
+      const moveCodes = new Set(["KeyW", "KeyA", "KeyS", "KeyD", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"]);
+      window.addEventListener("keydown", (event) => {
+        if (!blockWorld.visible || currentPage !== "blocks") return;
+        const typing = event.target?.matches?.("input, textarea, select, [contenteditable='true']");
+        if (typing || editMode) return;
+        if ($$(".modal-backdrop").some((modal) => !modal.hidden)) return;
+        if (event.ctrlKey || event.metaKey || event.altKey) return;
+        if (event.code === "Escape") {
+          if (blockWorld.selectedId) {
+            selectBlock(null);
+            event.preventDefault();
+            event.stopPropagation();
+          }
+          return;
+        }
+        if (event.code === "Space" || moveCodes.has(event.code)) {
+          if (event.code === "Space") {
+            if (!event.repeat) blockWorld.jumpRequested = true;
+          } else {
+            blockWorld.keys.add(event.code);
+          }
+          event.preventDefault();
+          event.stopPropagation();
+          return;
+        }
+        if (/^Digit[1-9]$/.test(event.code)) {
+          const type = BLOCK_TYPES[Number(event.code.slice(5)) - 1];
+          if (type) {
+            selectBlockType(type.id);
+            event.preventDefault();
+            event.stopPropagation();
+          }
+          return;
+        }
+        if (event.code === "KeyR" && blockWorld.selectedId) {
+          rotateSelectedBlock();
+          event.preventDefault();
+          event.stopPropagation();
+        }
+      }, { capture: true });
+      window.addEventListener("keyup", (event) => {
+        if (!blockWorld.visible) return;
+        if (blockWorld.keys.has(event.code) || event.code === "Space") {
+          blockWorld.keys.delete(event.code);
+          event.preventDefault();
+          event.stopPropagation();
+        }
+      }, { capture: true });
+      window.addEventListener("blur", () => {
+        blockWorld.keys.clear();
+        blockWorld.jumpRequested = false;
+        resetBlockStick();
+      });
+
+      const stick = document.getElementById("bh-stick");
+      const knob = document.getElementById("bh-stick-knob");
+      const updateStick = (event) => {
+        const rect = stick.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
+        const maxR = Math.max(18, rect.width * .34);
+        let dx = event.clientX - cx, dy = event.clientY - cy;
+        const len = Math.hypot(dx, dy);
+        if (len > maxR) { dx = dx / len * maxR; dy = dy / len * maxR; }
+        blockWorld.stick.x = dx / maxR;
+        blockWorld.stick.y = -dy / maxR;
+        if (knob) knob.style.transform = `translate(${dx}px, ${dy}px)`;
+      };
+      stick?.addEventListener("pointerdown", (event) => {
+        if (!blockWorld.visible) return;
+        event.preventDefault();
+        event.stopPropagation();
+        blockWorld.stick.active = true;
+        blockWorld.stick.pointerId = event.pointerId;
+        try { stick.setPointerCapture(event.pointerId); } catch {}
+        updateStick(event);
+      });
+      stick?.addEventListener("pointermove", (event) => {
+        if (!blockWorld.stick.active || event.pointerId !== blockWorld.stick.pointerId) return;
+        event.preventDefault();
+        updateStick(event);
+      });
+      const endStick = (event) => {
+        if (blockWorld.stick.active && event.pointerId === blockWorld.stick.pointerId) resetBlockStick();
+      };
+      stick?.addEventListener("pointerup", endStick);
+      stick?.addEventListener("pointercancel", endStick);
+
+      const jumpBtn = document.getElementById("bh-jump");
+      jumpBtn?.addEventListener("pointerdown", (event) => {
+        if (!blockWorld.visible) return;
+        event.preventDefault();
+        event.stopPropagation();
+        blockWorld.jumpRequested = true;
+      });
+      jumpBtn?.addEventListener("click", (event) => event.preventDefault());
+
+      window.addEventListener("pagehide", () => publishOwnPlayer(true, true));
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) return;
+        publishOwnPlayer(true, true);
+        blockWorld.keys.clear();
+        blockWorld.jumpRequested = false;
+        resetBlockStick();
+      });
+    }
+
+    function blockAngleDelta(target, current) {
+      let delta = (target - current) % (Math.PI * 2);
+      if (delta > Math.PI) delta -= Math.PI * 2;
+      if (delta < -Math.PI) delta += Math.PI * 2;
+      return delta;
+    }
+
+    function blockPlayerFits(px, py, pz) {
+      if (px < -31 || px > 31 || pz < -31 || pz > 31 || py < -1e-4 || py > 26.5) return false;
+      const box = { minX: px - .31, maxX: px + .31, minY: py + .02, maxY: py + 1.62, minZ: pz - .31, maxZ: pz + .31 };
+      for (const collider of blockWorld.colliders.values()) {
+        if (blockOverlap(box, collider)) return false;
+      }
+      return true;
+    }
+
+    function blockSupportTopAt(px, pz, maxTop) {
+      let top = 0;
+      const minX = px - .31, maxX = px + .31, minZ = pz - .31, maxZ = pz + .31;
+      for (const collider of blockWorld.colliders.values()) {
+        if (collider.maxY > maxTop + 1e-4 || collider.maxY <= top) continue;
+        if (minX < collider.maxX - .001 && maxX > collider.minX + .001 && minZ < collider.maxZ - .001 && maxZ > collider.minZ + .001) top = collider.maxY;
+      }
+      return top;
+    }
+
+    function blockPlayerMoveTo(player, nx, nz) {
+      if (blockPlayerFits(nx, player.y, nz)) {
+        player.x = nx;
+        player.z = nz;
+        return true;
+      }
+      if (player.onGround) {
+        const stepTop = blockSupportTopAt(nx, nz, player.y + 1.01);
+        if (stepTop > player.y + .01 && stepTop - player.y <= 1.01 && blockPlayerFits(nx, stepTop, nz)) {
+          player.x = nx;
+          player.z = nz;
+          player.y = stepTop;
+          player.vy = 0;
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function resetBlockPlayersToSpawn() {
+      ["girl", "boy"].forEach((key) => {
+        const fresh = blockNewPlayerState(key);
+        blockWorld.players[key] = fresh;
+        const avatar = blockWorld.avatars[key];
+        if (avatar) {
+          avatar.group.position.set(fresh.x, fresh.y, fresh.z);
+          avatar.group.rotation.y = fresh.ry;
+        }
+      });
+      blockWorld.playerDocs = { girl: null, boy: null };
+      const active = blockWorld.players[blockWorld.activeKey];
+      if (active) {
+        active.local = true;
+        active.online = true;
+      }
+      hideBlockGhost();
+    }
+
+    function updateLocalPlayer(dt) {
+      const p = blockWorld.players[blockWorld.activeKey];
+      if (!p) return;
+      p.local = true;
+      p.online = true;
+      const keys = blockWorld.keys;
+      let forward = ((keys.has("KeyW") || keys.has("ArrowUp")) ? 1 : 0) - ((keys.has("KeyS") || keys.has("ArrowDown")) ? 1 : 0);
+      let strafe = ((keys.has("KeyD") || keys.has("ArrowRight")) ? 1 : 0) - ((keys.has("KeyA") || keys.has("ArrowLeft")) ? 1 : 0);
+      if (blockWorld.stick.active) {
+        forward += blockWorld.stick.y;
+        strafe += blockWorld.stick.x;
+      }
+      forward = blockClamp(forward, -1, 1);
+      strafe = blockClamp(strafe, -1, 1);
+      const mag = Math.hypot(forward, strafe);
+      if (mag > 1) {
+        forward /= mag;
+        strafe /= mag;
+      }
+      const theta = blockWorld.orbit.theta;
+      const fwdX = -Math.sin(theta), fwdZ = -Math.cos(theta);
+      const rightX = Math.cos(theta), rightZ = -Math.sin(theta);
+      const speed = 4.6;
+      const wishX = (fwdX * forward + rightX * strafe) * speed;
+      const wishZ = (fwdZ * forward + rightZ * strafe) * speed;
+      const accel = p.onGround ? 14 : 5.5;
+      const k = 1 - Math.exp(-accel * dt);
+      p.vx += (wishX - p.vx) * k;
+      p.vz += (wishZ - p.vz) * k;
+      if (blockWorld.jumpRequested) {
+        if (p.onGround) {
+          p.vy = 7.15;
+          p.onGround = false;
+        }
+        blockWorld.jumpRequested = false;
+      }
+      const nextX = p.x + p.vx * dt;
+      if (!blockPlayerMoveTo(p, nextX, p.z)) p.vx = 0;
+      const nextZ = p.z + p.vz * dt;
+      if (!blockPlayerMoveTo(p, p.x, nextZ)) p.vz = 0;
+      const wasGround = p.onGround;
+      p.vy -= 22 * dt;
+      if (p.vy < -26) p.vy = -26;
+      const nextY = p.y + p.vy * dt;
+      if (p.vy <= 0) {
+        const support = blockSupportTopAt(p.x, p.z, p.y + .03);
+        if (nextY <= support) {
+          p.y = support;
+          p.vy = 0;
+          p.onGround = true;
+        } else {
+          p.y = nextY;
+          p.onGround = false;
+        }
+      } else if (blockPlayerFits(p.x, nextY, p.z)) {
+        p.y = nextY;
+        p.onGround = false;
+      } else {
+        p.vy = 0;
+        p.onGround = false;
+      }
+      const planarSpeed = Math.hypot(p.vx, p.vz);
+      const moving = planarSpeed > .35;
+      p.moveAmt += ((moving ? 1 : 0) - p.moveAmt) * (1 - Math.exp(-12 * dt));
+      if (moving) p.phase += Math.max(planarSpeed, 1.2) * 2.05 * dt;
+      if (moving) {
+        const targetRy = Math.atan2(p.vx, p.vz);
+        p.ry += blockAngleDelta(targetRy, p.ry) * (1 - Math.exp(-13 * dt));
+      }
+      if (wasGround && !p.onGround && p.vy === 0) p.phase += .2;
+    }
+
+    function updateRemotePlayers(dt) {
+      ["girl", "boy"].forEach((key) => {
+        if (key === blockWorld.activeKey) return;
+        const p = blockWorld.players[key];
+        p.local = false;
+        p.online = Boolean(p.hasRemote && (Date.now() - (p.lastSeen || 0)) < 16000);
+        if (p.hasRemote) {
+          const dx = p.tx - p.x, dy = p.ty - p.y, dz = p.tz - p.z;
+          if (Math.hypot(dx, dy, dz) > 9) {
+            p.x = p.tx;
+            p.y = p.ty;
+            p.z = p.tz;
+            p.ry = p.try;
+          } else {
+            const posK = 1 - Math.exp(-15 * dt);
+            p.x += dx * posK;
+            p.y += dy * posK;
+            p.z += dz * posK;
+            p.ry += blockAngleDelta(p.try, p.ry) * (1 - Math.exp(-13 * dt));
+          }
+          p.onGround = true;
+          const moving = p.remoteMoving && p.online;
+          p.moveAmt += ((moving ? 1 : 0) - p.moveAmt) * (1 - Math.exp(-11 * dt));
+          if (moving) p.phase += 9.2 * dt;
+        } else {
+          p.moveAmt += (0 - p.moveAmt) * (1 - Math.exp(-6 * dt));
+        }
+      });
+    }
+
+    function updateBlockAvatarVisual(key, dt) {
+      const avatar = blockWorld.avatars[key];
+      const p = blockWorld.players[key];
+      if (!avatar || !p) return;
+      avatar.group.position.set(p.x, p.y, p.z);
+      avatar.group.rotation.y = p.ry;
+      const parts = avatar.parts;
+      if (!p.onGround && p.local) {
+        parts.armL.rotation.x += (-2.2 - parts.armL.rotation.x) * Math.min(1, dt * 16);
+        parts.armR.rotation.x += (-2.2 - parts.armR.rotation.x) * Math.min(1, dt * 16);
+        parts.legL.rotation.x += (.32 - parts.legL.rotation.x) * Math.min(1, dt * 12);
+        parts.legR.rotation.x += (-.24 - parts.legR.rotation.x) * Math.min(1, dt * 12);
+        parts.head.rotation.x += (-.08 - parts.head.rotation.x) * Math.min(1, dt * 12);
+      } else {
+        const swing = Math.sin(p.phase) * .62 * p.moveAmt;
+        parts.legL.rotation.x = swing;
+        parts.legR.rotation.x = -swing;
+        parts.armL.rotation.x = -swing * .82;
+        parts.armR.rotation.x = swing * .82;
+        parts.head.rotation.x = Math.sin(p.phase * 2) * .03 * p.moveAmt;
+      }
+      parts.head.position.y = 1 + Math.sin(blockWorld.time * 2.1 + (key === "girl" ? .8 : 0)) * .012;
+    }
+
+    function updateBlockCamera(dt, snap = false) {
+      const camera = blockWorld.camera;
+      if (!camera) return;
+      const p = blockWorld.players[blockWorld.activeKey] || blockWorld.players.boy;
+      if (!p) return;
+      const orbit = blockWorld.orbit;
+      const tx = p.x, ty = p.y + 1.15, tz = p.z;
+      if (snap) {
+        orbit.tx = tx;
+        orbit.ty = ty;
+        orbit.tz = tz;
+      } else {
+        const followK = 1 - Math.exp(-8 * dt);
+        orbit.tx += (tx - orbit.tx) * followK;
+        orbit.ty += (ty - orbit.ty) * followK;
+        orbit.tz += (tz - orbit.tz) * followK;
+      }
+      const cosE = Math.cos(orbit.elev), sinE = Math.sin(orbit.elev);
+      const cx = orbit.tx + Math.sin(orbit.theta) * cosE * orbit.dist;
+      const cy = Math.max(.65, orbit.ty + sinE * orbit.dist);
+      const cz = orbit.tz + Math.cos(orbit.theta) * cosE * orbit.dist;
+      camera.position.set(cx, cy, cz);
+      camera.lookAt(orbit.tx, orbit.ty + .15, orbit.tz);
+      camera.updateMatrixWorld();
+    }
+
+    function updateBlockLabels() {
+      if (!blockT || !blockWorld.camera) return;
+      const width = blockWorld.canvas.clientWidth, height = blockWorld.canvas.clientHeight;
+      if (width < 2 || height < 2) {
+        ["girl", "boy"].forEach((key) => { const tag = blockWorld.tagEls?.[key]; if (tag) tag.hidden = true; });
+        return;
+      }
+      if (!blockWorld._labelDir) blockWorld._labelDir = new blockT.Vector3();
+      if (!blockWorld._labelVec) blockWorld._labelVec = new blockT.Vector3();
+      const camera = blockWorld.camera;
+      camera.getWorldDirection(blockWorld._labelDir);
+      const camPos = camera.position;
+      const dir = blockWorld._labelDir;
+      ["girl", "boy"].forEach((key) => {
+        const tag = blockWorld.tagEls?.[key];
+        if (!tag) return;
+        const p = blockWorld.players[key];
+        const avatar = blockWorld.avatars[key];
+        if (!blockWorld.visible || !p || !avatar) { tag.hidden = true; return; }
+        const headY = p.y + (key === blockWorld.activeKey ? 3.3 : 2.02);
+        const dx = p.x - camPos.x, dy = headY - camPos.y, dz = p.z - camPos.z;
+        if (dx * dir.x + dy * dir.y + dz * dir.z <= .2) { tag.hidden = true; return; }
+        const vec = blockWorld._labelVec.set(p.x, headY, p.z).project(camera);
+        if (vec.z > 1 || vec.z < -1 || Math.abs(vec.x) > 1.18 || Math.abs(vec.y) > 1.25) { tag.hidden = true; return; }
+        tag.hidden = false;
+        const px = (vec.x * .5 + .5) * width;
+        const py = (-vec.y * .5 + .5) * height;
+        tag.style.transform = `translate(-50%, -100%) translate(${px.toFixed(1)}px, ${py.toFixed(1)}px)`;
+      });
+    }
+
+    function updateBlockPresenceUi() {
+      ["girl", "boy"].forEach((key) => {
+        const isOwn = key === blockWorld.activeKey;
+        const p = blockWorld.players[key];
+        const online = isOwn ? Boolean(blockWorld.visible) : Boolean(p && p.online);
+        const person = document.querySelector(`[data-bh-person="${key}"]`);
+        if (person) {
+          person.classList.toggle("you", isOwn);
+          const dot = person.querySelector("i");
+          if (dot) dot.classList.toggle("online", online);
+        }
+        const tag = blockWorld.tagEls?.[key];
+        if (tag) {
+          tag.classList.toggle("you", isOwn);
+          tag.classList.toggle("online", online);
+        }
+      });
+    }
+
+    function publishOwnPlayer(force = false, leaving = false) {
+      if (!blockWorld.syncing || blockWorld.mode !== "cloud" || !user || !fs || !db) return;
+      const p = blockWorld.players[blockWorld.activeKey];
+      if (!p) return;
+      const now = performance.now();
+      const moving = leaving ? false : (p.moveAmt > .05 || !p.onGround);
+      if (!force && !leaving && now - blockWorld.lastSentAt < 140) {
+        if (!blockWorld.sendTimer) {
+          blockWorld.sendTimer = setTimeout(() => {
+            blockWorld.sendTimer = 0;
+            publishOwnPlayer(true);
+          }, 150);
+        }
+        return;
+      }
+      clearTimeout(blockWorld.sendTimer);
+      blockWorld.sendTimer = 0;
+      blockWorld.lastSentAt = now;
+      const uid = user.uid;
+      const key = blockWorld.activeKey;
+      const payload = {
+        key,
+        x: Math.round(blockClamp(p.x, -32, 32) * 100) / 100,
+        y: Math.round(blockClamp(p.y, 0, 30) * 100) / 100,
+        z: Math.round(blockClamp(p.z, -32, 32) * 100) / 100,
+        ry: Math.round(blockClamp(p.ry, -7, 7) * 100) / 100,
+        moving: Boolean(moving && blockWorld.visible),
+        updatedBy: uid,
+        updatedAt: fs.serverTimestamp(),
+      };
+      fs.setDoc(fs.doc(db, "blockWorldPlayers", key), payload).catch(() => {});
+    }
+
+    function blockRenderFrame(now) {
+      blockWorld.raf = 0;
+      if (!blockWorld.visible || !blockT || !blockWorld.scene) return;
+      const last = blockWorld.lastFrame || now;
+      const dt = Math.min(.05, Math.max(.001, (now - last) / 1000));
+      blockWorld.lastFrame = now;
+      blockWorld.time += dt;
+      updateLocalPlayer(dt);
+      updateRemotePlayers(dt);
+      updateBlockAvatarVisual("girl", dt);
+      updateBlockAvatarVisual("boy", dt);
+      updateBlockCamera(dt, false);
+      if (blockWorld.clouds) blockWorld.clouds.rotation.y += dt * .012;
+      if (blockWorld.fireflies) {
+        const mat = blockWorld.fireflies.material;
+        mat.opacity = .58 + Math.sin(blockWorld.time * 2.2) * .22;
+        blockWorld.fireflies.position.y = Math.sin(blockWorld.time * .6) * .28;
+      }
+      if (blockWorld.ghostDirty) updateBlockGhostFromHover();
+      updateBlockLabels();
+      const own = blockWorld.players[blockWorld.activeKey];
+      if (blockWorld.syncing && blockWorld.mode === "cloud" && own) {
+        const activeNow = own.moveAmt > .06 || !own.onGround;
+        if (activeNow || now - blockWorld.lastSentAt > 4500) publishOwnPlayer(activeNow);
+      }
+      if (!blockWorld.lastPresenceUi || now - blockWorld.lastPresenceUi > 800) {
+        blockWorld.lastPresenceUi = now;
+        updateBlockPresenceUi();
+      }
+      blockWorld.renderer.render(blockWorld.scene, blockWorld.camera);
+      blockWorld.raf = requestAnimationFrame(blockRenderFrame);
+    }
+
+    function resizeBlockWorld() {
+      if (!blockWorld.renderer || !blockWorld.camera || !blockWorld.canvas) return;
+      const host = blockWorld.worldEl || blockWorld.canvas.parentElement;
+      const width = Math.max(1, Math.round(host?.clientWidth || blockWorld.canvas.clientWidth || 320));
+      const height = Math.max(1, Math.round(host?.clientHeight || blockWorld.canvas.clientHeight || 200));
+      blockWorld.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, document.body.classList.contains("bh-touch") ? 1.5 : 2));
+      blockWorld.renderer.setSize(width, height, false);
+      blockWorld.camera.aspect = width / height;
+      blockWorld.camera.updateProjectionMatrix();
+      blockWorld.ghostDirty = true;
+      if (blockWorld.visible && blockWorld.scene) blockWorld.renderer.render(blockWorld.scene, blockWorld.camera);
+    }
+
+    function showBlockWorld() {
+      blockWorld.visible = true;
+      refreshBlockWorldCopy();
+      if (!blockWorld.inited) return;
+      updateBlockPresenceUi();
+      if (!blockT) {
+        loadBlockThree();
+      } else {
+        resizeBlockWorld();
+        if (!blockWorld.raf) {
+          blockWorld.lastFrame = performance.now();
+          blockWorld.raf = requestAnimationFrame(blockRenderFrame);
+        }
+      }
+      publishOwnPlayer(true);
+    }
+
+    function hideBlockWorld() {
+      if (!blockWorld.visible) return;
+      publishOwnPlayer(true, true);
+      blockWorld.visible = false;
+      if (blockWorld.raf) {
+        cancelAnimationFrame(blockWorld.raf);
+        blockWorld.raf = 0;
+      }
+      hideBlockGhost();
+      selectBlock(null);
+      blockWorld.keys.clear();
+      blockWorld.jumpRequested = false;
+      resetBlockStick();
+      blockWorld.hover.inside = false;
+      blockWorld.drag.active = false;
+      blockWorld.drag.id = null;
+      blockWorld.pointers.clear();
+      if (blockWorld.tagEls) ["girl", "boy"].forEach((key) => { const tag = blockWorld.tagEls[key]; if (tag) tag.hidden = true; });
+      updateBlockPresenceUi();
+    }
+
+    function applyLocalStarterBlocks() {
+      blockBlueprintEntries("starter").forEach((entry) => {
+        if (blockWorld.blocks.has(entry.id)) return;
+        const data = blockNormalize(entry, entry.id);
+        data.createdBy = "local";
+        blockWorld.blocks.set(data.id, data);
+        syncBlockObject(data.id);
+      });
+    }
+
+    function clearAllBlockData() {
+      [...blockWorld.blocks.keys()].forEach((id) => {
+        blockWorld.blocks.delete(id);
+        syncBlockObject(id);
+      });
+      selectBlock(null);
+      hideBlockGhost();
+      blockWorld.ghostDirty = true;
+    }
+
+    function parseCloudBlock(id, raw) {
+      if (!raw || typeof raw !== "object") return null;
+      const data = blockNormalize(raw, id);
+      return data;
+    }
+
+    function applyCloudBlockSnapshot(docs) {
+      const seen = new Set();
+      docs.forEach((docSnap) => {
+        const data = parseCloudBlock(docSnap.id, docSnap.data());
+        if (!data) return;
+        seen.add(docSnap.id);
+        const existing = blockWorld.blocks.get(docSnap.id);
+        if (blockSame(existing, data)) return;
+        blockWorld.blocks.set(docSnap.id, data);
+        syncBlockObject(docSnap.id);
+      });
+      [...blockWorld.blocks.keys()].forEach((id) => {
+        if (seen.has(id)) return;
+        blockWorld.blocks.delete(id);
+        syncBlockObject(id);
+      });
+      if (blockWorld.selectedId && !blockWorld.blocks.has(blockWorld.selectedId)) selectBlock(null);
+      blockWorld.ghostDirty = true;
+      updateBlockInspectorUi();
+    }
+
+    function disconnectBlockWorldSync() {
+      blockWorld.blockUnsub?.();
+      blockWorld.blockUnsub = null;
+      blockWorld.playerUnsub?.();
+      blockWorld.playerUnsub = null;
+      clearTimeout(blockWorld.sendTimer);
+      blockWorld.sendTimer = 0;
+      blockWorld.syncing = false;
+      blockWorld.cloudReady = false;
+      blockWorld.syncUid = "";
+      blockWorld.playerDocs = { girl: null, boy: null };
+    }
+
+    function ensureCloudStarter() {
+      if (blockWorld.starterPending || blockWorld.mode !== "cloud" || !user || !fs) return;
+      blockWorld.starterPending = true;
+      const uid = user.uid;
+      (async () => {
+        try {
+          const markerRef = fs.doc(db, "blockWorldMeta", "starter");
+          const marker = await fs.getDoc(markerRef);
+          if (blockWorld.syncUid !== uid || !blockWorld.syncing || blockWorld.mode !== "cloud") return;
+          if (marker.exists()) return;
+          const batch = fs.writeBatch(db);
+          blockBlueprintEntries("starter").forEach((entry) => {
+            batch.set(fs.doc(db, "blockWorldBlocks", entry.id), blockCloudPayload(entry, uid));
+          });
+          batch.set(markerRef, { seeded: true, createdAt: fs.serverTimestamp(), updatedAt: fs.serverTimestamp() });
+          await batch.commit();
+        } catch (error) {
+          blockWorld.lastCloudError = error?.code || "seed";
+          if (blockWorld.syncUid === uid && blockWorld.visible) {
+            showBhStatus(copyText("blockStatusOffline", "Shared world is unavailable. Building on this device for now."), 3400);
+          }
+        } finally {
+          blockWorld.starterPending = false;
+        }
+      })();
+    }
+
+    function handleBlockSyncError(error) {
+      if (!blockWorld.syncing) return;
+      blockWorld.lastCloudError = error?.code || "unknown";
+      disconnectBlockWorldSync();
+      blockWorld.mode = "local";
+      blockWorld.syncUid = "";
+      blockWorld.cloudReady = false;
+      if (blockWorld.blocks.size === 0) applyLocalStarterBlocks();
+      resetBlockPlayersToSpawn();
+      updateBlockPresenceUi();
+      updateBlockToolUi();
+      updateBlockInspectorUi();
+      if (blockWorld.visible) showBhStatus(copyText("blockStatusOffline", "Shared world is unavailable. Building on this device for now."), 3600);
+    }
+
+    function syncBlockWorld() {
+      if (!blockWorld.inited) return;
+      const canCloud = Boolean(user && role && db && fs);
+      const preferredKey = role === "viewer" ? "girl" : "boy";
+      if (!canCloud) {
+        const changed = blockWorld.mode !== "local" || blockWorld.syncUid !== "";
+        disconnectBlockWorldSync();
+        blockWorld.mode = "local";
+        blockWorld.syncUid = "";
+        blockWorld.cloudReady = false;
+        if (role) blockWorld.localKey = preferredKey;
+        if (changed) {
+          blockWorld.activeKey = blockWorld.localKey;
+          resetBlockPlayersToSpawn();
+          if (!blockWorld.blocks.size) applyLocalStarterBlocks();
+        }
+        updateBlockPresenceUi();
+        updateBlockToolUi();
+        updateBlockInspectorUi();
+        if (blockWorld.visible && changed) {
+          showBhStatus(copyText("blockStatusLocal", "Playing locally. Sign in to build together."), 3000);
+        }
+        return;
+      }
+      const uid = user.uid;
+      if (blockWorld.syncing && blockWorld.mode === "cloud" && blockWorld.syncUid === uid && blockWorld.activeKey === preferredKey) return;
+      disconnectBlockWorldSync();
+      clearAllBlockData();
+      blockWorld.mode = "cloud";
+      blockWorld.syncing = true;
+      blockWorld.syncUid = uid;
+      blockWorld.localKey = preferredKey;
+      blockWorld.activeKey = preferredKey;
+      blockWorld.cloudReady = false;
+      blockWorld.starterPending = false;
+      blockWorld.lastSentAt = 0;
+      blockWorld.lastPresenceUi = 0;
+      blockWorld.cloudAnnounced = false;
+      blockWorld.lastCloudError = "";
+      resetBlockPlayersToSpawn();
+      applyLocalStarterBlocks();
+      updateBlockPresenceUi();
+      updateBlockToolUi();
+      updateBlockInspectorUi();
+
+      let initialBlocks = true;
+      blockWorld.blockUnsub = fs.onSnapshot(fs.collection(db, "blockWorldBlocks"), (snapshot) => {
+        if (blockWorld.syncUid !== uid || !blockWorld.syncing) return;
+        if (initialBlocks) {
+          initialBlocks = false;
+          applyCloudBlockSnapshot(snapshot.docs);
+          blockWorld.cloudReady = true;
+          if (snapshot.size === 0) ensureCloudStarter();
+          if (blockWorld.visible && !blockWorld.cloudAnnounced) {
+            blockWorld.cloudAnnounced = true;
+            showBhStatus(copyText("blockStatusLive", "Shared world live. Build together!"), 2600);
+          }
+        } else {
+          let touched = false;
+          snapshot.docChanges.forEach((change) => {
+            const id = change.doc.id;
+            if (change.type === "removed") {
+              if (blockWorld.blocks.has(id)) {
+                blockWorld.blocks.delete(id);
+                syncBlockObject(id);
+                touched = true;
+              }
+              return;
+            }
+            const data = parseCloudBlock(id, change.doc.data());
+            if (!data) return;
+            const existing = blockWorld.blocks.get(id);
+            if (blockSame(existing, data)) return;
+            blockWorld.blocks.set(id, data);
+            syncBlockObject(id);
+            touched = true;
+          });
+          if (touched) {
+            if (blockWorld.selectedId && !blockWorld.blocks.has(blockWorld.selectedId)) selectBlock(null);
+            updateBlockInspectorUi();
+          }
+        }
+      }, (error) => handleBlockSyncError(error));
+
+      blockWorld.playerUnsub = fs.onSnapshot(fs.collection(db, "blockWorldPlayers"), (snapshot) => {
+        if (blockWorld.syncUid !== uid || !blockWorld.syncing) return;
+        snapshot.docs.forEach((docSnap) => {
+          const key = docSnap.id;
+          if (key !== "girl" && key !== "boy") return;
+          const raw = docSnap.data();
+          if (raw?.key !== key) return;
+          const x = Number(raw.x), y = Number(raw.y), z = Number(raw.z), ry = Number(raw.ry);
+          if (![x, y, z, ry].every(Number.isFinite)) return;
+          if (key === blockWorld.activeKey) {
+            blockWorld.playerDocs[key] = { x, y, z, ry };
+            return;
+          }
+          const p = blockWorld.players[key];
+          if (!p) return;
+          const wasRemote = p.hasRemote;
+          p.hasRemote = true;
+          p.tx = blockClamp(x, -32, 32);
+          p.ty = blockClamp(y, 0, 30);
+          p.tz = blockClamp(z, -32, 32);
+          p.try = ry;
+          p.remoteMoving = Boolean(raw.moving);
+          p.lastSeen = blockMillis(raw.updatedAt) || Date.now();
+          p.online = true;
+          if (!wasRemote) {
+            p.x = p.tx;
+            p.y = p.ty;
+            p.z = p.tz;
+            p.ry = p.try;
+          }
+          updateBlockPresenceUi();
+        });
+      }, (error) => handleBlockSyncError(error));
+    }
+
+    function blockMillis(value) {
+      if (!value) return 0;
+      if (typeof value.toMillis === "function") return value.toMillis();
+      if (typeof value.toDate === "function") return value.toDate().getTime();
+      if (typeof value === "number") return value;
+      return 0;
+    }
+
+    function blockCabinKitEntries(offsetX, offsetZ, base) {
+      const entries = blockBlueprintEntries(base, offsetX, offsetZ);
+      const boxes = [];
+      const players = ["girl", "boy"].map((key) => blockWorld.players[key]).filter(Boolean).map((p) => ({
+        minX: p.x - .32, maxX: p.x + .32, minY: p.y, maxY: p.y + 1.62, minZ: p.z - .32, maxZ: p.z + .32,
+      }));
+      for (const entry of entries) {
+        if (!BLOCK_TYPE_IDS.has(entry.type)) return null;
+        const data = blockNormalize(entry, entry.id);
+        if (data.x !== entry.x || data.y !== entry.y || data.z !== entry.z || data.w !== entry.w || data.h !== entry.h || data.d !== entry.d || data.rot !== entry.rot) return null;
+        const box = blockAabb(data);
+        if (box.minX < -30 - 1e-6 || box.maxX > 32 + 1e-6 || box.minZ < -30 - 1e-6 || box.maxZ > 32 + 1e-6 || box.maxY > 26 + 1e-6) return null;
+        for (const collider of blockWorld.colliders.values()) {
+          if (blockOverlap(box, collider)) return null;
+        }
+        for (const other of boxes) {
+          if (blockOverlap(box, other)) return null;
+        }
+        for (const playerBox of players) {
+          if (blockOverlap(box, playerBox)) return null;
+        }
+        boxes.push(box);
+      }
+      return entries;
+    }
+
+    function addBlockCabinKit() {
+      if (blockWorld.blocks.size + BLOCK_BLUEPRINT.length > BLOCK_LIMIT) {
+        showBhStatus(copyText("blockStatusLimit", "The world is full. Remove a block first."));
+        return;
+      }
+      const base = `cabin-${Date.now().toString(36)}-${(blockWorld.localSeq++).toString(36)}`;
+      const offsets = [[0, 0], [18, 0], [-18, 0], [0, 18], [0, -18], [18, 18], [-18, 18], [18, -18], [-18, -18]];
+      let picked = null;
+      for (const [ox, oz] of offsets) {
+        const entries = blockCabinKitEntries(ox, oz, base);
+        if (entries) {
+          picked = entries;
+          break;
+        }
+      }
+      if (!picked) {
+        showBhStatus(copyText("blockStatusCabinNoSpace", "No free space near the cabin for another kit."));
+        return;
+      }
+      const uid = user?.uid || "local";
+      const records = [];
+      picked.forEach((entry) => {
+        const data = blockNormalize(entry, entry.id);
+        data.createdBy = uid;
+        blockWorld.blocks.set(data.id, data);
+        syncBlockObject(data.id);
+        records.push(data);
+      });
+      if (blockWorld.mode === "cloud" && blockWorld.syncing && user && fs) {
+        const batch = fs.writeBatch(db);
+        records.forEach((record) => batch.set(fs.doc(db, "blockWorldBlocks", record.id), blockCloudPayload(record, uid)));
+        batch.commit().catch(() => {
+          records.forEach((record) => {
+            if (blockSame(blockWorld.blocks.get(record.id), record)) {
+              blockWorld.blocks.delete(record.id);
+              syncBlockObject(record.id);
+            }
+          });
+          showBhStatus(copyText("blockStatusSaveError", "That change could not reach the shared world."));
+        });
+      }
+      showBhStatus(copyText("blockStatusCabinAdded", "A cabin kit appeared. Resize and add anything you like!"), 3000);
+    }
+
+    function resetBlockWorld() {
+      if (role !== "admin") return;
+      const removed = new Map(blockWorld.blocks);
+      removed.forEach((_, id) => {
+        blockWorld.blocks.delete(id);
+        syncBlockObject(id);
+      });
+      selectBlock(null);
+      hideBlockGhost();
+      blockWorld.ghostDirty = true;
+      if (blockWorld.mode === "cloud" && blockWorld.syncing && user && fs && removed.size) {
+        const batch = fs.writeBatch(db);
+        removed.forEach((_, id) => batch.delete(fs.doc(db, "blockWorldBlocks", id)));
+        batch.commit().catch(() => {
+          removed.forEach((record, id) => {
+            if (!blockWorld.blocks.has(id)) {
+              blockWorld.blocks.set(id, record);
+              syncBlockObject(id);
+            }
+          });
+          showBhStatus(copyText("blockStatusSaveError", "That change could not reach the shared world."));
+        });
+      }
+      showBhStatus(copyText("blockStatusWorldReset", "World cleared. Ready for a new build."), 3000);
+    }
+
+    function requestBlockWorldReset() {
+      if (role !== "admin") return;
+      const button = document.getElementById("bh-reset");
+      const now = performance.now();
+      if (now > blockWorld.resetConfirmUntil) {
+        blockWorld.resetConfirmUntil = now + 3200;
+        if (button) {
+          button.classList.add("confirm");
+          button.textContent = copyText("blockActionResetConfirm", "Tap again to reset");
+        }
+        clearTimeout(blockWorld.resetTimer);
+        blockWorld.resetTimer = setTimeout(() => {
+          blockWorld.resetConfirmUntil = 0;
+          if (button) {
+            button.classList.remove("confirm");
+            button.textContent = copyText("blockActionReset", "Reset world");
+          }
+        }, 3300);
+        showBhStatus(copyText("blockStatusResetConfirm", "Tap reset again to clear every block."), 3000);
+        return;
+      }
+      clearTimeout(blockWorld.resetTimer);
+      blockWorld.resetConfirmUntil = 0;
+      if (button) {
+        button.classList.remove("confirm");
+        button.textContent = copyText("blockActionReset", "Reset world");
+      }
+      resetBlockWorld();
+    }
+    initScene3D();
+    initBlockBuilder();
     renderSlimeStyleControls();
     initHouseControls();
     initWeddingControls();
